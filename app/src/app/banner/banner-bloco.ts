@@ -1,13 +1,24 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { TipoDoSelo, diaIso, momentoDoBloco } from '../dados/agenda';
 import { acharLocal } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
-import { artistaEstaNoNome, textoDoHorario } from '../dados/formato';
+import { horarioDoCartao } from '../dados/formato';
 import { Bloco } from '../dados/tipos';
 import { BotaoFavorito } from '../favoritos/botao-favorito';
 import { Relogio } from '../relogio/relogio';
+import { ARTISTAS_NO_CARTAO, CorDosArtistas, artistasDoCartao, caberEmDuasLinhas } from './artistas-no-cartao';
 import { DataDoDia } from './data-do-dia';
 
 @Component({
@@ -23,6 +34,32 @@ export class BannerBloco {
   readonly mostrarLugar = input(false);
   /** Num cartão com os blocos de um dia, a data fica no cartão, e não em cada bloco. */
   readonly mostrarData = input(true);
+  /** A cor das etiquetas dos artistas: a tela passa uma diferente para cada bloco (veja coresDosArtistas). */
+  readonly corDosArtistas = input<CorDosArtistas>('roxo');
+
+  private readonly caixaDosArtistas = viewChild<ElementRef<HTMLElement>>('artistas');
+
+  constructor() {
+    // Nunca mais de duas linhas de artistas. Mede de novo só quando a largura muda (o celular virou):
+    // tirar etiquetas muda a altura, e medir de novo por causa disso não acabaria nunca.
+    const destruicao = inject(DestroyRef);
+    afterNextRender(() => {
+      const caixa = this.caixaDosArtistas()?.nativeElement;
+      if (!caixa || typeof ResizeObserver === 'undefined') {
+        return;
+      }
+      let largura = -1;
+      const observador = new ResizeObserver(([mudanca]) => {
+        if (mudanca.contentRect.width !== largura) {
+          largura = mudanca.contentRect.width;
+          // No quadro seguinte: mexer no tamanho dentro do aviso do ResizeObserver vira erro no console.
+          requestAnimationFrame(() => caberEmDuasLinhas(caixa));
+        }
+      });
+      observador.observe(caixa);
+      destruicao.onDestroy(() => observador.disconnect());
+    });
+  }
 
   private readonly relogio = inject(Relogio);
 
@@ -30,16 +67,15 @@ export class BannerBloco {
   protected readonly faixa = computed(() => faixaDoBloco(this.bloco()));
   protected readonly lugar = computed(() => (this.mostrarLugar() ? acharLocal(this.bloco().localId)?.nome : undefined));
   /**
-   * "Começa às 9h", ou só "Das 9h às 14h" quando o bloco está rolando (só depois de saber a hora: o
-   * aviso "Rolando agora" fica ao lado do nome). Um bloco corrigido diz o que mudou: "Cancelado" ou
-   * "Novo horário: começa às 9h".
+   * O horário curto: "15h · até 18h" ou, rolando, "11h às 17h" (o aviso "Rolando agora" fica ao lado
+   * do nome). Um bloco corrigido diz o que mudou: "Cancelado" ou "Novo horário: 9h · até 14h".
    */
   protected readonly horario = computed(() => {
     const bloco = this.bloco();
     if (bloco.cancelado) {
       return 'Cancelado';
     }
-    const texto = textoDoHorario(bloco, momentoDoBloco(bloco, this.relogio.agora()));
+    const texto = horarioDoCartao(bloco, momentoDoBloco(bloco, this.relogio.agora()));
     return bloco.horarioMudou ? `Novo horário: ${texto.charAt(0).toLowerCase()}${texto.slice(1)}` : texto;
   });
   /**
@@ -61,11 +97,8 @@ export class BannerBloco {
     }
     return momento === 'rolando' ? 'agora' : 'acabou';
   });
-  /** Os artistas, sem quem já está no nome do bloco. */
-  protected readonly atracoes = computed(() =>
-    this.bloco()
-      .atracoes.map((atracao) => atracao.nome)
-      .filter((nome) => !artistaEstaNoNome(this.bloco(), nome))
-      .join(', '),
-  );
+  /** Os artistas, cada um na sua etiqueta, sem quem já está no nome do bloco (até duas linhas). */
+  protected readonly atracoes = computed(() => artistasDoCartao(this.bloco()).slice(0, ARTISTAS_NO_CARTAO));
+  /** Ficaram artistas de fora: o "…" aparece no fim das etiquetas. */
+  protected readonly sobra = computed(() => artistasDoCartao(this.bloco()).length > ARTISTAS_NO_CARTAO);
 }

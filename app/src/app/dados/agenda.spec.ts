@@ -1,7 +1,7 @@
 import { CartaoDoLugar, blocosDaAba, cartoesDaAba, diaIso, diaSeguinte, horaIso, momentoDoBloco } from './agenda';
 import { BLOCOS } from './blocos';
 import { faixaDoLocal } from './cores';
-import { textoDoHorario } from './formato';
+import { horarioDoCartao, textoDoHorario } from './formato';
 import { LOCAIS } from './locais';
 
 /** Os selos de cada lugar, no formato { id: selo }, para os testes ficarem fáceis de ler. */
@@ -247,6 +247,14 @@ describe('agenda', () => {
     // Carnafacul - Quem Pede, Pede: sábado, 07/02/2026, das 9h às 14h.
     const ivete = BLOCOS.find((bloco) => bloco.id === 'carnafacul-quem-pede-pede')!;
     const sabado7 = (hora: number) => new Date(2026, 1, 7, hora, 0);
+
+    it('no cartão, curto: "15h · até 18h", "11h às 17h" rolando e "acabou às" depois', () => {
+      expect(horarioDoCartao(ivete, 'antes')).toBe('9h · até 14h');
+      expect(horarioDoCartao(ivete, 'rolando')).toBe('9h às 14h');
+      expect(horarioDoCartao(ivete, 'acabou')).toBe('9h · acabou às 14h');
+      expect(horarioDoCartao({ ...ivete, fim: undefined }, 'antes')).toBe('9h');
+      expect(horarioDoCartao({ ...ivete, fim: undefined }, 'rolando')).toBe('Desde as 9h');
+    });
 
     it('antes de começar: "Começa às"', () => {
       expect(momentoDoBloco(ivete, sabado7(8))).toBe('antes');

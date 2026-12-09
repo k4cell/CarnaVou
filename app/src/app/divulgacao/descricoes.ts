@@ -54,6 +54,19 @@ export function descricaoDoBloco(bloco: Bloco, local?: Local): string {
   return `${bloco.cancelado ? 'Cancelado. ' : ''}${partes.join(' · ')}. Bloco do ${CARNAVAL}.`;
 }
 
+/**
+ * O texto que vai junto do link quando alguém manda o bloco no grupo:
+ * "Bloco Skol · domingo, 8 de fevereiro, das 11h às 17h · Rua da Consolação e Baixo Augusta".
+ */
+export function textoParaCompartilhar(bloco: Bloco, local?: Local): string {
+  const dia = dataPorExtenso(bloco.data);
+  const horario = bloco.fim
+    ? `das ${formatarHora(bloco.inicio)} às ${formatarHora(bloco.fim)}`
+    : `a partir das ${formatarHora(bloco.inicio)}`;
+  const partes = [bloco.nome, `${dia.charAt(0).toLowerCase()}${dia.slice(1)}, ${horario}`, ...(local ? [local.nome] : [])];
+  return `${bloco.cancelado ? 'Cancelado: ' : ''}${partes.join(' · ')}`;
+}
+
 export const descricaoDaRotaDoLocal: ResolveFn<string> = (rota) => {
   const local = acharLocal(rota.params['local']);
   return local ? descricaoDoLocal(local) : DESCRICAO_DO_SITE;

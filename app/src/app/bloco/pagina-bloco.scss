@@ -121,3 +121,31 @@
   );
   color: var(--cartao);
 }
+
+// O botão do WhatsApp: no meio do pé da tela, logo acima do menu de baixo, enquanto a página rola. Verde
+// do WhatsApp com texto escuro (o verde só como fundo, para ler no sol).
+.mandar {
+  position: sticky;
+  bottom: calc(var(--altura-menu) + 8px);
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  pointer-events: none;
+
+  .whatsapp {
+    flex: none;
+    gap: 8px;
+    padding: 0 18px;
+    border-color: var(--whatsapp);
+    background: var(--whatsapp);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+    pointer-events: auto;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: currentcolor;
+  }
+}

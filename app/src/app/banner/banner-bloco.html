@@ -17,16 +17,20 @@
         <span class="rolando">Rolando agora</span>
       }
     </span>
-    @if (atracoes()) {
-      <span class="atracoes">{{ atracoes() }}</span>
+    <!-- Cada artista na sua etiqueta, na cor do bloco; no máximo duas linhas, e o "…" quando sobra. -->
+    @if (atracoes().length > 0) {
+      <span #artistas class="atracoes" [attr.data-cor]="corDosArtistas()" [attr.aria-label]="atracoes().join(', ')">
+        @for (nome of atracoes(); track nome) {
+          <span class="artista" aria-hidden="true">{{ nome }}</span>
+        }
+        <span class="artista mais" aria-hidden="true" [class.visivel]="sobra()" [attr.data-sobra]="sobra() ? 'sim' : null">…</span>
+      </span>
     }
     <span class="horario" [attr.data-selo]="selo()">{{ horario() }}</span>
     @if (lugar(); as onde) {
       <span class="lugar">{{ onde }}</span>
     }
   </span>
-
-  <span class="seta" aria-hidden="true">›</span>
 </a>
 <!-- Fora do link: tocar na estrela marca o bloco, sem abrir a página dele. -->
 <app-botao-favorito [bloco]="bloco()" />

@@ -49,6 +49,20 @@ test('a aba Blocos abre com os cartões dos blocos', async ({ page }) => {
   await page.getByRole('button', { name: 'Geral' }).click();
   await expect(page.locator('app-banner-bloco').first()).toBeVisible();
   await expect(page).toHaveTitle(/CarnaVou/);
+  // As etiquetas dos artistas nunca passam de duas linhas.
+  await expect
+    .poll(() =>
+      page.$$eval('app-banner-bloco .atracoes', (caixas) =>
+        Math.max(
+          0,
+          ...caixas.map((caixa) => {
+            const visiveis = [...caixa.querySelectorAll<HTMLElement>('.artista')].filter((e) => getComputedStyle(e).display !== 'none');
+            return new Set(visiveis.map((e) => e.offsetTop)).size;
+          }),
+        ),
+      ),
+    )
+    .toBeLessThanOrEqual(2);
   expect(erros).toEqual([]);
 });
 

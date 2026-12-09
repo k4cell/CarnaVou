@@ -7,6 +7,7 @@ import {
   afterNextRender,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
@@ -64,7 +65,7 @@ type Resultado = 'nenhum' | 'copiado' | 'falhou';
 
 /**
  * O botão de mandar a página para o grupo: no celular, abre o menu de compartilhar; onde não tem
- * esse menu, copia o link. A página pronta sai com o "Copiar link", e o botão vira "Compartilhar"
+ * esse menu, copia o link (com o texto, quando a página dá um). A página pronta sai com o "Copiar link", e o botão vira "Compartilhar"
  * depois que o app entra no navegador.
  */
 @Component({
@@ -74,6 +75,9 @@ type Resultado = 'nenhum' | 'copiado' | 'falhou';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopiarLink {
+  /** O texto que vai junto do link, como "Bloco Skol · domingo, 8 de fevereiro, das 11h às 17h". */
+  readonly texto = input<string>();
+
   private readonly copiarTexto = inject(COPIAR_TEXTO);
   private readonly compartilhar = inject(COMPARTILHAR);
   private readonly router = inject(Router);
@@ -104,7 +108,8 @@ export class CopiarLink {
   protected async tocar(): Promise<void> {
     if (this.compartilhar && this.podeCompartilhar()) {
       try {
-        await this.compartilhar({ title: this.titulo.getTitle(), url: this.endereco() });
+        const texto = this.texto();
+        await this.compartilhar({ title: this.titulo.getTitle(), url: this.endereco(), ...(texto ? { text: texto } : {}) });
         return;
       } catch (erro) {
         // Fechar o menu sem escolher um app não é erro. Outro problema cai no copiar o link.
@@ -117,7 +122,8 @@ export class CopiarLink {
   }
 
   private async copiar(): Promise<void> {
-    const copiou = await this.copiarTexto(this.endereco());
+    const texto = this.texto();
+    const copiou = await this.copiarTexto(texto ? `${texto}\n${this.endereco()}` : this.endereco());
     this.resultado.set(copiou ? 'copiado' : 'falhou');
     clearTimeout(this.temporizador);
     this.temporizador = setTimeout(() => this.resultado.set('nenhum'), SEGUNDOS_DO_AVISO * 1000);

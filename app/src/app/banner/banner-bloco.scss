@@ -1,4 +1,5 @@
-// A estrela e a seta ficam numa coluna à direita do cartão.
+// A estrela fica no canto de cima, à direita: o cartão inteiro abre o bloco. Só a linha do nome
+// deixa o espaço dela; os artistas e o horário, embaixo, vão até a borda.
 :host {
   position: relative;
   display: block;
@@ -6,18 +7,6 @@
 
 .banner {
   position: relative;
-  // A altura mínima deixa a seta longe da estrela mesmo no cartão mais baixo (só o nome e o horário).
-  min-height: 88px;
-  padding-right: 52px;
-}
-
-// A estrela no canto de cima e a seta encostada embaixo: o dedo que toca a seta para abrir o bloco
-// não pega a estrela.
-.seta {
-  position: absolute;
-  right: 18px;
-  bottom: 4px;
-  line-height: 1;
 }
 
 app-botao-favorito {
@@ -44,6 +33,7 @@ app-data-do-dia {
   gap: 2px 10px;
   align-items: baseline;
   min-width: 0;
+  padding-right: 36px;
 }
 
 .nome {
@@ -53,10 +43,51 @@ app-data-do-dia {
   overflow-wrap: anywhere;
 }
 
-// Quem toca é o que mais chama para o bloco: em negrito, logo abaixo do nome.
+// Quem toca é o que mais chama para o bloco: cada artista numa etiqueta, em negrito, sobre a cor do
+// bloco bem clarinha (cada bloco tem a sua, em rodízio). No máximo duas linhas (artistas-no-cartao.ts).
 .atracoes {
-  font-size: 1.0625rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  --cor-dos-artistas: var(--roxo);
+
+  &[data-cor='azul'] {
+    --cor-dos-artistas: var(--azul);
+  }
+
+  &[data-cor='laranja'] {
+    --cor-dos-artistas: var(--laranja);
+  }
+
+  &[data-cor='rosa'] {
+    --cor-dos-artistas: var(--rosa);
+  }
+}
+
+.artista {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cor-dos-artistas) 12%, transparent);
   font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &.cortado {
+    display: none;
+  }
+
+  // O "…" aparece quando sobra artista ou quando caberEmDuasLinhas tira etiquetas para caber.
+  &.mais {
+    display: none;
+    padding: 1px 2px;
+    background: none;
+
+    &.visivel {
+      display: block;
+    }
+  }
 }
 
 .horario {

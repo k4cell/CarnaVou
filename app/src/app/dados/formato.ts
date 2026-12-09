@@ -105,6 +105,23 @@ export function horariosDoBloco(bloco: Bloco): string {
 }
 
 /**
+ * O horário curto dos cartões: "15h · até 18h" antes de começar, "11h às 17h" enquanto rola (o
+ * "Rolando agora" e a cor do horário já dizem em que pé o bloco está) e "11h · acabou às 17h" depois.
+ * Sem a hora do fim: "15h" (ou "Desde as 13h", rolando).
+ */
+export function horarioDoCartao(bloco: Bloco, momento: MomentoDoBloco = 'antes'): string {
+  const inicio = formatarHora(bloco.inicio);
+  if (!bloco.fim) {
+    return momento === 'rolando' ? `Desde as ${inicio}` : inicio;
+  }
+  const fim = formatarHora(bloco.fim);
+  if (momento === 'rolando') {
+    return `${inicio} às ${fim}`;
+  }
+  return `${inicio} · ${momento === 'acabou' ? 'acabou às' : 'até'} ${fim}`;
+}
+
+/**
  * "Começa às 13h" e, quando a gente sabe, "Começa às 13h · vai até 20h". Enquanto o bloco está
  * rolando, só o horário: "Das 13h às 20h" (ou "Desde as 13h"), porque a tela já avisa que é agora.
  * Depois que acabou, "Começou às 13h · acabou às 20h".

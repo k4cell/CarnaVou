@@ -13,6 +13,8 @@ import { itinerarioDoBloco } from '../dados/itinerario';
 import { Atracao } from '../dados/tipos';
 import { trajetoDoBloco } from '../dados/trajetos';
 import { dadosDoEvento, textoDoScript } from '../divulgacao/dados-do-evento';
+import { textoParaCompartilhar } from '../divulgacao/descricoes';
+import { enderecoCompleto } from '../divulgacao/endereco-do-site';
 import { BotaoFavorito } from '../favoritos/botao-favorito';
 import { Relogio } from '../relogio/relogio';
 import { ZonaTag } from '../zona/zona-tag';
@@ -155,6 +157,25 @@ export class PaginaBloco {
     });
     inject(DestroyRef).onDestroy(() => script.remove());
   }
+
+  /** O texto que vai junto do link no WhatsApp e no menu de compartilhar. */
+  protected readonly paraCompartilhar = computed(() => {
+    const bloco = this.achado();
+    return bloco ? textoParaCompartilhar(bloco, this.lugar()) : '';
+  });
+
+  /**
+   * Abre o WhatsApp com o texto e o endereço oficial do bloco, para a pessoa escolher a conversa. É o
+   * jeito que o rolê se combina no grupo.
+   */
+  protected readonly linkDoWhatsApp = computed(() => {
+    const bloco = this.achado();
+    if (!bloco) {
+      return '';
+    }
+    const endereco = enderecoCompleto(`/local/${bloco.localId}/${bloco.id}`);
+    return `https://wa.me/?text=${encodeURIComponent(`${this.paraCompartilhar()}\n${endereco}`)}`;
+  });
 
   protected readonly instagram = computed(() =>
     (this.achado()?.atracoes ?? [])

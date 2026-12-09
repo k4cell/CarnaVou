@@ -61,6 +61,14 @@ describe('CopiarLink', () => {
     expect(copiados[0]).not.toContain('hoje');
   });
 
+  it('copia o texto junto com o link, quando a página dá um', async () => {
+    const { fixture, copiados, tocar } = await renderizar({ endereco: '/local/consolacao/bloco-skol-08-02' });
+    fixture.componentRef.setInput('texto', 'Bloco Skol · domingo, 8 de fevereiro');
+    await fixture.whenStable();
+    await tocar();
+    expect(copiados).toEqual([`Bloco Skol · domingo, 8 de fevereiro\n${new URL('/local/consolacao/bloco-skol-08-02', document.location.origin).href}`]);
+  });
+
   it('avisa "Link copiado!" quando consegue', async () => {
     const { aviso, tocar } = await renderizar();
     await tocar();
@@ -99,6 +107,20 @@ describe('CopiarLink', () => {
       expect(compartilhados[0].url).toBe(new URL('/local/consolacao', document.location.origin).href);
       expect(compartilhados[0].title).toBeDefined();
       expect(copiados).toEqual([]);
+    });
+
+    it('manda junto o texto da página, quando ela dá um', async () => {
+      const compartilhados: ShareData[] = [];
+      const { fixture, tocar } = await renderizar({
+        endereco: '/local/consolacao/bloco-skol-08-02',
+        compartilhar: async (dados) => {
+          compartilhados.push(dados);
+        },
+      });
+      fixture.componentRef.setInput('texto', 'Bloco Skol · domingo, 8 de fevereiro, das 11h às 17h');
+      await fixture.whenStable();
+      await tocar();
+      expect(compartilhados[0].text).toBe('Bloco Skol · domingo, 8 de fevereiro, das 11h às 17h');
     });
 
     it('não faz nada quando a pessoa fecha o menu sem escolher', async () => {

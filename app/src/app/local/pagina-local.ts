@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
+import { CorDosArtistas, coresDosArtistas } from '../banner/artistas-no-cartao';
 import { BannerBloco } from '../banner/banner-bloco';
 import { DataDoDia } from '../banner/data-do-dia';
 import { CopiarLink } from '../copiar-link/copiar-link';
@@ -40,6 +41,15 @@ export class PaginaLocal {
 
   protected readonly lugar = computed(() => acharLocal(this.local()));
   /** A cor de um dia: a do cartão do primeiro bloco dele na aba Blocos. */
+  /** A cor das etiquetas de artistas de cada bloco, em rodízio: os destaques e depois os dias. */
+  private readonly cores = computed(() =>
+    coresDosArtistas([...this.destaques(), ...this.dias().flatMap((dia) => dia.blocos)]),
+  );
+
+  protected corDosArtistas(bloco: Bloco): CorDosArtistas {
+    return this.cores().get(bloco.id) ?? 'roxo';
+  }
+
   protected faixaDoDia(blocos: Bloco[]): string {
     return faixaDoBloco(blocos[0]);
   }

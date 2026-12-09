@@ -45,14 +45,14 @@ describe('PaginaLocal', () => {
     const tela = await renderizar('ibirapuera');
     const horarios = Array.from(tela.querySelectorAll('.horario')).map((h) => h.textContent ?? '');
     expect(horarios.length).toBeGreaterThan(0);
-    expect(horarios.every((h) => /^Começa às \d+h(\d\d)? · vai até \d+h(\d\d)?$/.test(h))).toBe(true);
+    expect(horarios.every((h) => /^\d+h(\d\d)? · até \d+h(\d\d)?$/.test(h))).toBe(true);
   });
 
   it('só mostra a linha de artistas nos blocos que têm artista', async () => {
     const tela = await renderizar('ibirapuera');
     const comArtista = tela.querySelector('a[href="/local/ibirapuera/forrozin"] .atracoes');
     const semArtista = tela.querySelector('a[href="/local/ibirapuera/carna-lau"] .atracoes');
-    expect(comArtista?.textContent).toBe('Mariana Aydar');
+    expect(comArtista?.getAttribute('aria-label')).toBe('Mariana Aydar');
     expect(semArtista).toBeNull();
   });
 
@@ -118,7 +118,7 @@ describe('PaginaLocal', () => {
       expect(primeiroDia.querySelector('.data-do-grupo time')).not.toBeNull();
       expect(banners.some((banner) => banner.querySelector('time'))).toBe(false);
       for (const banner of banners) {
-        expect(banner.querySelector('.horario')?.textContent).toContain('Começa às');
+        expect(banner.querySelector('.horario')?.textContent).toMatch(/^\d+h(\d\d)? · até /);
         expect(banner.querySelector('a')?.getAttribute('href')).toMatch(/^\/local\/ibirapuera\//);
       }
     });
@@ -180,8 +180,8 @@ describe('PaginaLocal', () => {
       const { tela } = await renderizarNoDia('ibirapuera', 'hoje');
       const horario = (id: string) => tela.querySelector(`a[href="/local/ibirapuera/${id}"] .horario`)?.textContent;
       // Às 14h: o Carna Lau começou ao meio-dia e vai até as 16h; o Agrada Gregos, à uma.
-      expect(horario('carna-lau')).toBe('Das 12h às 16h');
-      expect(horario('agrada-gregos')).toBe('Das 13h às 18h');
+      expect(horario('carna-lau')).toBe('12h às 16h');
+      expect(horario('agrada-gregos')).toBe('13h às 18h');
     });
 
     it('sem bloco no dia da aba, avisa e já mostra os próximos dias do lugar', async () => {

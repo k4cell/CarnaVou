@@ -34,7 +34,7 @@ describe('BannerBloco', () => {
     it('fica verde quando já começou, só com o horário, e o nome ganha o aviso "Rolando agora"', async () => {
       const tela = await renderizar('forrozin', new Date(2026, 1, 7, 13, 0));
       expect(horario(tela)?.getAttribute('data-selo')).toBe('agora');
-      expect(horario(tela)?.textContent).toBe('Das 12h às 15h');
+      expect(horario(tela)?.textContent).toBe('12h às 15h');
       expect(tela.querySelector('.linha-do-nome .rolando')?.textContent).toBe('Rolando agora');
       // O aviso fica fora do nome, que continua só com o nome do bloco.
       expect(tela.querySelector('.nome')?.textContent).toBe('Forrozin');
@@ -49,7 +49,7 @@ describe('BannerBloco', () => {
     it('fica amarelo quando ainda vai começar hoje', async () => {
       const tela = await renderizar('forrozin', new Date(2026, 1, 7, 10, 0));
       expect(horario(tela)?.getAttribute('data-selo')).toBe('em-breve');
-      expect(horario(tela)?.textContent).toContain('Começa às 12h');
+      expect(horario(tela)?.textContent).toBe('12h · até 15h');
     });
 
     it('fica cinza quando já acabou hoje', async () => {
@@ -73,6 +73,31 @@ describe('BannerBloco', () => {
 
     it('mostra os outros artistas', async () => {
       expect((await renderizar('forrozin', null)).querySelector('.atracoes')?.textContent).toContain('Mariana Aydar');
+    });
+
+    const etiquetas = (tela: HTMLElement) =>
+      Array.from(tela.querySelectorAll('.atracoes .artista:not(.mais)')).map((etiqueta) => etiqueta.textContent);
+    const sobra = (tela: HTMLElement) => tela.querySelector('.atracoes .mais')?.getAttribute('data-sobra');
+
+    it('põe cada artista na sua etiqueta, sem vírgula, até dez; com mais, o "…"', async () => {
+      const forrozin = BLOCOS.find(({ id }) => id === 'forrozin')!;
+      const atracoes = 'ABCDEFGHIJKL'.split('').map((letra) => ({ nome: `Artista ${letra}` }));
+      const tela = await renderizar('forrozin', null, { bloco: { ...forrozin, atracoes } });
+      expect(etiquetas(tela)).toEqual(atracoes.slice(0, 10).map(({ nome }) => nome));
+      expect(sobra(tela)).toBe('sim');
+      // O leitor de tela lê os nomes de uma vez, separados por vírgula.
+      expect(tela.querySelector('.atracoes')?.getAttribute('aria-label')).toBe('Artista A, Artista B, Artista C, Artista D, Artista E, Artista F, Artista G, Artista H, Artista I, Artista J');
+      TestBed.resetTestingModule();
+      const dez = await renderizar('forrozin', null, { bloco: { ...forrozin, atracoes: atracoes.slice(0, 10) } });
+      expect(etiquetas(dez).length).toBe(10);
+      expect(sobra(dez)).toBeNull();
+    });
+
+    it('as etiquetas levam a cor que a tela passa (roxo, se nenhuma)', async () => {
+      expect((await renderizar('forrozin', null)).querySelector('.atracoes')?.getAttribute('data-cor')).toBe('roxo');
+      TestBed.resetTestingModule();
+      const azul = await renderizar('forrozin', null, { corDosArtistas: 'azul' });
+      expect(azul.querySelector('.atracoes')?.getAttribute('data-cor')).toBe('azul');
     });
   });
 
@@ -102,8 +127,12 @@ describe('BannerBloco', () => {
 
     it('com horário mudado: diz que o horário é novo', async () => {
       const tela = await comEntradas({ horarioMudou: true, inicio: '18:00', fim: '20:00' });
-      expect(horario(tela)?.textContent).toBe('Novo horário: começa às 18h · vai até 20h');
+      expect(horario(tela)?.textContent).toBe('Novo horário: 18h · até 20h');
     });
+  });
+
+  it('não tem a seta: o cartão inteiro abre o bloco', async () => {
+    expect((await renderizar('forrozin', null)).querySelector('.seta')).toBeNull();
   });
 
   it('tem a estrela de favorito fora do link, para o toque não abrir o bloco', async () => {

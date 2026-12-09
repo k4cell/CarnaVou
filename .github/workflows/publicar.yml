@@ -1,6 +1,11 @@
 # Publica o CarnaVou a cada push na main, no GitHub Pages (https://k4cell.github.io/CarnaVou/), na
 # Cloudflare Pages (https://carnavou-teste.pages.dev/) e nos Workers da Cloudflare (o site definitivo).
 # Roda os testes antes: se algum falhar, os sites no ar continuam os anteriores.
+#
+# Para voltar para uma versão antiga (uma versão nova quebrou algo): aba Actions → "Publicar o site" →
+# Run workflow, com a etiqueta da versão boa (por exemplo, v0.40.1). Ela vai para os três endereços com
+# as correções de última hora de agora (o correcoes.json da main), e não com as daquela época. O
+# próximo push na main publica a main de novo.
 name: Publicar o site
 
 on:
@@ -8,6 +13,11 @@ on:
     branches: [main]
   # Também dá para publicar na mão, pela aba Actions do GitHub.
   workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Para voltar para uma versão antiga, a etiqueta dela (por exemplo, v0.40.1). Em branco, publica a main.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -28,8 +38,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # A versão pedida para voltar ou, sem ela, o que veio no push (a main).
+          ref: ${{ inputs.versao || github.ref }}
           # A data dos dados vem do histórico: o último commit que mexeu neles.
           fetch-depth: 0
+
+      # Voltando para uma versão antiga, as correções de última hora continuam as de agora.
+      - name: Manter as correções de agora
+        if: github.event_name == 'workflow_dispatch' && inputs.versao != ''
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          git show origin/main:app/public/correcoes.json > public/correcoes.json
+          echo "Voltando para a $VERSAO, com o correcoes.json da main."
 
       - uses: actions/setup-node@v4
         with:
@@ -61,18 +82,23 @@ jobs:
         run: |
           cp dist/app/browser/index.csr.html dist/app/browser/404.html
           touch dist/app/browser/.nojekyll
-          node ../scripts/publicar/mapa-do-site.mjs dist/app/browser
+          if [ -f ../scripts/publicar/mapa-do-site.mjs ]; then
+            node ../scripts/publicar/mapa-do-site.mjs dist/app/browser
+          fi
 
       # O teste no navegador: o site montado acima, num Chrome de verdade com a tela de um celular (o
       # mapa desenhando, sem internet, a localização e o relógio de verdade). Se falhar, nada vai para o ar.
+      # (Uma versão antiga, de antes do teste no navegador, segue sem ele.)
       - name: Instalar o navegador do teste
+        if: hashFiles('app/playwright.config.ts') != ''
         run: npx playwright install --with-deps chromium
 
       - name: Teste no navegador
+        if: hashFiles('app/playwright.config.ts') != ''
         run: npx playwright test
 
       - name: Guardar o que o teste no navegador viu, se ele falhou
-        if: failure()
+        if: failure() && hashFiles('app/playwright.config.ts') != ''
         uses: actions/upload-artifact@v4
         with:
           name: teste-no-navegador

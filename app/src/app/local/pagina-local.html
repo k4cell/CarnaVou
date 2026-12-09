@@ -23,7 +23,7 @@
     <h3 class="secao">Destaques</h3>
     <ul class="lista destaques">
       @for (bloco of destaques(); track bloco.id) {
-        <li><app-banner-bloco [bloco]="bloco" /></li>
+        <li><app-banner-bloco [bloco]="bloco" [corDosArtistas]="corDosArtistas(bloco)" /></li>
       }
     </ul>
     @if (dias().length > 0) {
@@ -41,7 +41,7 @@
         </a>
         <div class="blocos-do-grupo">
           @for (bloco of dia.blocos; track bloco.id) {
-            <app-banner-bloco [bloco]="bloco" [mostrarData]="false" />
+            <app-banner-bloco [bloco]="bloco" [mostrarData]="false" [corDosArtistas]="corDosArtistas(bloco)" />
           }
         </div>
       </li>

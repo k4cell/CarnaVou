@@ -1,0 +1,27 @@
+# Confere de 15 em 15 minutos se o CarnaVou está no ar (scripts/publicar/conferir-no-ar.sh). Quando
+# algum endereço cai, este trabalho falha e o GitHub manda e-mail para quem mexeu por último neste
+# arquivo. O GitHub às vezes atrasa os horários marcados em alguns minutos, e desliga os horários de
+# um repositório público depois de 60 dias sem nenhum commit: um commit qualquer liga de novo.
+name: Monitor do site
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  # Também dá para conferir na mão, pela aba Actions do GitHub.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/publicar/conferir-no-ar.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Conferir os endereços
+        run: bash scripts/publicar/conferir-no-ar.sh

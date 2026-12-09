@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signa
 import { RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
+import { CorDosArtistas, coresDosArtistas } from '../banner/artistas-no-cartao';
 import { BannerBloco } from '../banner/banner-bloco';
 import { DataDoDia } from '../banner/data-do-dia';
 import { DadosAtualizados } from '../correcoes/dados-atualizados';
@@ -130,7 +131,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
             </a>
             <div class="blocos-do-grupo">
               @for (bloco of grupo; track bloco.id) {
-                <app-banner-bloco [bloco]="bloco" [mostrarData]="false" />
+                <app-banner-bloco [bloco]="bloco" [mostrarData]="false" [corDosArtistas]="corDosArtistas(bloco)" />
               }
             </div>
           </li>
@@ -369,6 +370,15 @@ export class PaginaBlocos {
     if (focoNaLista) {
       this.botaoDoLugar().nativeElement.focus();
     }
+  }
+
+  /** A cor das etiquetas de artistas de cada bloco, em rodízio, na ordem dos cartões. */
+  private readonly cores = computed(() =>
+    coresDosArtistas(this.secoes().flatMap((secao) => secao.grupos.flatMap((grupo) => grupo))),
+  );
+
+  protected corDosArtistas(bloco: Bloco): CorDosArtistas {
+    return this.cores().get(bloco.id) ?? 'roxo';
   }
 
   protected localDo(bloco: Bloco): Local | undefined {

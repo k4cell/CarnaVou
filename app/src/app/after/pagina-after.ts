@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
+import { CorDosArtistas, coresDosArtistas } from '../banner/artistas-no-cartao';
 import { BannerBloco } from '../banner/banner-bloco';
 import { FAIXAS } from '../dados/cores';
 import { blocosDaNoite } from '../dados/lista-de-blocos';
+import { Bloco } from '../dados/tipos';
 import { LUGARES_DO_AFTER } from '../dados/lugares-do-after';
 import { distanciaEmMetros, fraseDaDistancia } from '../localizacao/distancia';
 import { Localizacao } from '../localizacao/localizacao';
@@ -39,6 +41,13 @@ export class PaginaAfter {
     const agora = this.relogio.agora();
     return agora ? blocosDaNoite('hoje', agora) : null;
   });
+
+  /** A cor das etiquetas de artistas de cada bloco da noite, em rodízio. */
+  private readonly cores = computed(() => coresDosArtistas(this.blocos() ?? []));
+
+  protected corDosArtistas(bloco: Bloco): CorDosArtistas {
+    return this.cores().get(bloco.id) ?? 'roxo';
+  }
 
   /** Os lugares, do mais perto para o mais longe quando já se sabe onde a pessoa está. */
   protected readonly lugares = computed(() => {

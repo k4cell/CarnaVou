@@ -197,6 +197,17 @@ describe('PaginaBloco', () => {
     });
   });
 
+  it('tem o botão "Mandar no WhatsApp", com o nome, o dia, o horário, o lugar e o link do bloco', async () => {
+    const tela = await renderizar('ibirapuera', 'agrada-gregos');
+    const link = tela.querySelector<HTMLAnchorElement>('.mandar a')!;
+    expect(link.textContent).toContain('Mandar no WhatsApp');
+    const endereco = new URL(link.getAttribute('href')!);
+    expect(endereco.origin + endereco.pathname).toBe('https://wa.me/');
+    const texto = endereco.searchParams.get('text')!;
+    expect(texto).toMatch(/^Agrada Gregos · sábado, 14 de fevereiro, das 13h às 18h · Parque Ibirapuera\n/);
+    expect(texto).toMatch(/local\/ibirapuera\/agrada-gregos\/$/);
+  });
+
   describe('os dados de evento para o Google', () => {
     afterEach(() => definirCorrecoes([]));
 

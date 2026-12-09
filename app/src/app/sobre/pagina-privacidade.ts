@@ -64,7 +64,8 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
       Os botões Ir a pé, Metrô (Google Maps), Uber e Instagram abrem esses serviços. O CarnaVou passa
       para eles só o destino (o ponto do bloco ou do bar), e a partir dali valem as regras de privacidade
       de cada um. O botão de copiar o link só coloca o endereço da página na área de transferência do
-      seu celular.
+      seu celular. O botão "Mandar no WhatsApp" abre o WhatsApp já com o nome, o dia, o horário e o
+      link do bloco, para você escolher a conversa; o CarnaVou não fica sabendo para quem foi.
     </p>
 
     <h3 class="secao">Os seus direitos</h3>
