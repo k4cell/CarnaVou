@@ -2,15 +2,15 @@ import { Aba, CartaoDoLugar, diaIso, diaSeguinte, momentoDoBloco } from '../dado
 import { acharLocal, artistasPorFama, famaDoBloco } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { todosOsBlocos } from '../dados/correcoes';
-import { artistaEstaNoNome, NOMES_DOS_ESTILOS, partesDaData } from '../dados/formato';
+import { artistaEstaNoNome, partesDaData } from '../dados/formato';
 import { QuandoComeca, quandoComeca } from '../dados/quando';
-import { Bloco, Estilo, Local, Zona } from '../dados/tipos';
+import { Bloco, Local, Zona } from '../dados/tipos';
 import { textoDaDistancia, tempoAPe } from '../localizacao/distancia';
 
 /*
  * O que a vitrine do Descobrir mostra, a partir dos blocos da aba (Hoje, Amanhã ou Geral): o
- * destaque, os mais famosos, o que está rolando e começando (em Hoje), os blocos LGBTQIA+, os estilos
- * e os lugares juntos por zona. Não depende da tela: a página
+ * destaque, os mais famosos, o que está rolando e começando (em Hoje), os blocos LGBTQIA+ e os lugares
+ * juntos por zona. Não depende da tela: a página
  * pega isto pronto.
  */
 
@@ -28,15 +28,6 @@ export interface BlocoNaVitrine {
   /** O dia do bloco em partes ("sáb", "21", "fev"), para o quadradinho que destaca o dia. */
   data: { semana: string; dia: string; mes: string };
   caminho: string[];
-}
-
-/** Um estilo (ou os blocos LGBTQIA+) que tem bloco na aba: a pessoa toca e vê a lista na aba Blocos. */
-export interface EstiloNaVitrine {
-  estilo: Estilo | 'lgbt';
-  nome: string;
-  quantos: number;
-  /** O que vai para a busca da aba Blocos: o estilo e, em Hoje e Amanhã, o dia. */
-  busca: string;
 }
 
 /** Os lugares de uma zona, na ordem em que vieram (a da fama). */
@@ -124,32 +115,6 @@ export function proximosDaVitrine(blocos: Bloco[], destaque: Bloco | null, dista
 /** Os blocos LGBTQIA+ da aba (os que uma notícia chama assim), por horário. Podem incluir o destaque. */
 export function lgbtDaVitrine(blocos: Bloco[]): Bloco[] {
   return blocos.filter((bloco) => bloco.lgbt);
-}
-
-/**
- * Os estilos que têm bloco na aba, do que tem mais para o que tem menos. Os blocos LGBTQIA+ entram
- * junto, como se fossem um estilo (a busca acha eles por "LGBT").
- */
-export function estilosDaVitrine(blocos: Bloco[], aba: Aba): EstiloNaVitrine[] {
-  const quantos = new Map<Estilo | 'lgbt', number>();
-  const contar = (estilo: Estilo | 'lgbt') => quantos.set(estilo, (quantos.get(estilo) ?? 0) + 1);
-  for (const bloco of blocos) {
-    if (bloco.estilo) {
-      contar(bloco.estilo);
-    }
-    if (bloco.lgbt) {
-      contar('lgbt');
-    }
-  }
-  const dia = aba === 'hoje' ? ' hoje' : aba === 'amanha' ? ' amanhã' : '';
-  return [...quantos]
-    .sort(([, a], [, b]) => b - a)
-    .map(([estilo, total]) => ({
-      estilo,
-      nome: estilo === 'lgbt' ? 'LGBTQIA+' : NOMES_DOS_ESTILOS[estilo],
-      quantos: total,
-      busca: `${estilo === 'lgbt' ? 'LGBT' : NOMES_DOS_ESTILOS[estilo]}${dia}`,
-    }));
 }
 
 /** Os lugares juntos por zona. A zona do lugar mais famoso vem primeiro. */

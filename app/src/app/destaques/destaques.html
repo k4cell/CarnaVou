@@ -57,10 +57,6 @@
     <app-fileira-de-blocos [itens]="vitrine.lgbt" [destaque]="vitrine.destaqueDoLgbt" />
   }
 
-  @if (vitrine.estilos.length >= 2) {
-    <h3 class="secao com-marca">Por estilo</h3>
-    <app-estilos-do-dia [estilos]="vitrine.estilos" />
-  }
 }
 
 @if (explicando()) {

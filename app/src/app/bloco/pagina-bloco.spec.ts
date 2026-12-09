@@ -152,12 +152,9 @@ describe('PaginaBloco', () => {
     });
   });
 
-  it('mostra o estilo só quando alguma fonte diz', async () => {
-    const comEstilo = await renderizar('ibirapuera', 'galo-da-madrugada');
-    expect(comEstilo.textContent).toContain('Estilo: Frevo');
-    TestBed.resetTestingModule();
-    const semEstilo = await renderizar('ibirapuera', 'carna-lau');
-    expect(semEstilo.textContent).not.toContain('Estilo:');
+  it('não mostra o estilo: quase nenhum bloco tem, então a classificação saiu', async () => {
+    const tela = await renderizar('ibirapuera', 'galo-da-madrugada');
+    expect(tela.textContent).not.toContain('Estilo:');
   });
 
   describe('um bloco corrigido', () => {

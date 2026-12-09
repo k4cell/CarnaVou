@@ -1,11 +1,8 @@
 import { artistaEstaNoNome } from '../dados/formato';
 import { Bloco } from '../dados/tipos';
 
-/**
- * Quantos artistas entram no cartão, no máximo, antes de medir; o que manda mesmo são as duas linhas
- * (veja caberEmDuasLinhas). Com mais, o resto fica para a página do bloco.
- */
-export const ARTISTAS_NO_CARTAO = 10;
+/** No máximo cinco artistas no cartão, e nunca mais de duas linhas (veja caberEmDuasLinhas). */
+export const ARTISTAS_NO_CARTAO = 5;
 
 /**
  * As cores das etiquetas dos artistas, uma por bloco, em rodízio: dois blocos seguidos nunca ficam com

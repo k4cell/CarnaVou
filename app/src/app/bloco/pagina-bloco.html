@@ -19,7 +19,7 @@
       <span class="rolando">Rolando agora</span>
     }
   </div>
-  <!-- O dia, o lugar (que leva para a página dele), o horário, o itinerário e o estilo, juntos. -->
+  <!-- O dia, o lugar (que leva para a página dele), o horário e o itinerário, juntos. -->
   <div class="ficha">
     <p class="quando-e-onde">
       {{ dia() }}
@@ -31,9 +31,6 @@
     <p class="horario" [attr.data-selo]="situacao()">{{ horario() }}</p>
     @if (resumo()?.itinerario; as itinerario) {
       <p class="itinerario">Itinerário: {{ itinerario }}</p>
-    }
-    @if (resumo()?.estilo) {
-      <p class="estilo">Estilo: {{ resumo()?.estilo }}</p>
     }
   </div>
 

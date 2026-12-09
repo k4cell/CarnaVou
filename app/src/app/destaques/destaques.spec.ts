@@ -71,7 +71,6 @@ describe('Destaques', () => {
       const { tela } = await renderizar();
       expect(tela.querySelector('app-destaque-do-dia')).toBeNull();
       expect(tela.querySelector('app-fileira-de-blocos')).toBeNull();
-      expect(tela.querySelector('app-estilos-do-dia')).toBeNull();
     });
 
     it('mostra um cartão para cada lugar, juntos por zona, com o link e o nome', async () => {
@@ -265,29 +264,11 @@ describe('Destaques', () => {
       expect(fileira(tela, 'LGBTQIA+').length).toBeGreaterThan(lgbtDeHoje.length);
     });
 
-    it('o quadrado LGBTQIA+ do "Por estilo" abre a aba Blocos buscando "LGBT"', async () => {
+    it('não tem mais a parte "Por estilo"', async () => {
       const { tela, tocar } = await renderizar(SABADO_14H, true);
       await tocar('Geral');
-      const quadrado = Array.from(tela.querySelectorAll<HTMLButtonElement>('app-estilos-do-dia .estilo')).find(
-        (estilo) => estilo.querySelector('.nome-do-estilo')?.textContent === 'LGBTQIA+',
-      )!;
-      expect(quadrado.classList.contains('orgulho')).toBe(true);
-      expect(quadrado.querySelector('.quantos')?.textContent).toBe('3 blocos');
-      quadrado.click();
-      await new Promise((resolver) => setTimeout(resolver));
-      expect(TestBed.inject(FiltrosDaLista).busca()).toBe('LGBT');
-    });
-
-    it('na Geral, os estilos abrem a aba Blocos já com a busca do estilo', async () => {
-      const { tela, tocar } = await renderizar(SABADO_14H, true);
-      await tocar('Geral');
-      const estilos = Array.from(tela.querySelectorAll<HTMLButtonElement>('app-estilos-do-dia .estilo'));
-      expect(estilos.length).toBeGreaterThanOrEqual(2);
-      const nome = estilos[0].querySelector('.nome-do-estilo')!.textContent!;
-      estilos[0].click();
-      await new Promise((resolver) => setTimeout(resolver));
-      expect(TestBed.inject(FiltrosDaLista).busca()).toBe(nome);
-      expect(TestBed.inject(Router).url).toBe('/');
+      const partes = Array.from(tela.querySelectorAll('.secao')).map((titulo) => titulo.textContent);
+      expect(partes).not.toContain('Por estilo');
     });
 
     it('com favoritos, mostra o atalho que abre a aba Blocos só com eles', async () => {

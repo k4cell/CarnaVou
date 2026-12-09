@@ -17,13 +17,11 @@ import { Localizacao } from '../localizacao/localizacao';
 import { Relogio } from '../relogio/relogio';
 import { ZonaTag } from '../zona/zona-tag';
 import { DestaqueDoDia } from './destaque-do-dia';
-import { EstilosDoDia } from './estilos-do-dia';
 import { FileiraDeBlocos } from './fileira-de-blocos';
 import {
   DistanciaAte,
   blocosDaVitrine,
   destaqueDaVitrine,
-  estilosDaVitrine,
   famososDaVitrine,
   lgbtDaVitrine,
   lugaresPorZona,
@@ -35,8 +33,8 @@ const DIA_DA_ABA: Record<Aba, string> = { hoje: 'de hoje', amanha: 'de amanhã',
 
 /**
  * O Descobrir: a vitrine para quem ainda não decidiu aonde ir. A aba Blocos é a lista por horário;
- * aqui vêm o destaque, os mais famosos, o que está rolando e começando, os blocos LGBTQIA+, os
- * estilos e, embaixo, os bairros juntos por zona (cada um abre a página dele). Tudo segue a aba Hoje / Amanhã / Geral.
+ * aqui vêm o destaque, os mais famosos, o que está rolando e começando, os blocos LGBTQIA+ e,
+ * embaixo, os bairros juntos por zona (cada um abre a página dele). Tudo segue a aba Hoje / Amanhã / Geral.
  *
  * Em Hoje, "Perto de mim" põe o que está rolando e começando do mais perto para o mais longe, com a
  * distância e o tempo a pé em cada bloco. A posição é lida uma vez por toque, como no mapa.
@@ -49,7 +47,6 @@ const DIA_DA_ABA: Record<Aba, string> = { hoje: 'de hoje', amanha: 'de amanhã',
     AbasDoDia,
     CartaoDaFase,
     DestaqueDoDia,
-    EstilosDoDia,
     ExplicacaoDaLocalizacao,
     FileiraDeBlocos,
   ],
@@ -99,7 +96,7 @@ export class Destaques {
   protected readonly mensagemVazia = this.filtro.mensagemVazia;
   protected readonly zonas = computed(() => lugaresPorZona(this.cartoes()));
 
-  /** O destaque, os mais famosos e os estilos da aba. Nulo enquanto não se sabe o dia (na página pronta). */
+  /** O destaque, os mais famosos, o que está rolando e os LGBTQIA+ da aba. Nulo enquanto não se sabe o dia (na página pronta). */
   protected readonly vitrine = computed(() => {
     const agora = this.relogio.agora();
     if (!agora) {
@@ -123,7 +120,6 @@ export class Destaques {
       lgbt: lgbtDaVitrine(blocos).map(mostrar),
       // Em Hoje, todos são do mesmo dia: a fileira dos LGBTQIA+ destaca a hora; nas outras abas, o dia.
       destaqueDoLgbt: aba === 'hoje' ? ('hora' as const) : ('dia' as const),
-      estilos: estilosDaVitrine(blocos, aba),
     };
   });
 

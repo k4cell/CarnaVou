@@ -79,18 +79,18 @@ describe('BannerBloco', () => {
       Array.from(tela.querySelectorAll('.atracoes .artista:not(.mais)')).map((etiqueta) => etiqueta.textContent);
     const sobra = (tela: HTMLElement) => tela.querySelector('.atracoes .mais')?.getAttribute('data-sobra');
 
-    it('põe cada artista na sua etiqueta, sem vírgula, até dez; com mais, o "…"', async () => {
+    it('põe cada artista na sua etiqueta, sem vírgula, até cinco; com mais, o "…"', async () => {
       const forrozin = BLOCOS.find(({ id }) => id === 'forrozin')!;
-      const atracoes = 'ABCDEFGHIJKL'.split('').map((letra) => ({ nome: `Artista ${letra}` }));
+      const atracoes = 'ABCDEFG'.split('').map((letra) => ({ nome: `Artista ${letra}` }));
       const tela = await renderizar('forrozin', null, { bloco: { ...forrozin, atracoes } });
-      expect(etiquetas(tela)).toEqual(atracoes.slice(0, 10).map(({ nome }) => nome));
+      expect(etiquetas(tela)).toEqual(atracoes.slice(0, 5).map(({ nome }) => nome));
       expect(sobra(tela)).toBe('sim');
       // O leitor de tela lê os nomes de uma vez, separados por vírgula.
-      expect(tela.querySelector('.atracoes')?.getAttribute('aria-label')).toBe('Artista A, Artista B, Artista C, Artista D, Artista E, Artista F, Artista G, Artista H, Artista I, Artista J');
+      expect(tela.querySelector('.atracoes')?.getAttribute('aria-label')).toBe('Artista A, Artista B, Artista C, Artista D, Artista E');
       TestBed.resetTestingModule();
-      const dez = await renderizar('forrozin', null, { bloco: { ...forrozin, atracoes: atracoes.slice(0, 10) } });
-      expect(etiquetas(dez).length).toBe(10);
-      expect(sobra(dez)).toBeNull();
+      const cinco = await renderizar('forrozin', null, { bloco: { ...forrozin, atracoes: atracoes.slice(0, 5) } });
+      expect(etiquetas(cinco).length).toBe(5);
+      expect(sobra(cinco)).toBeNull();
     });
 
     it('as etiquetas levam a cor que a tela passa (roxo, se nenhuma)', async () => {

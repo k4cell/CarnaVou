@@ -49,6 +49,10 @@ app-data-do-dia {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  // Duas linhas de etiquetas, no máximo, mesmo antes de o navegador medir (cada etiqueta tem uma linha
+  // de texto e 1px em cima e embaixo; entre as linhas, 4px).
+  max-height: calc(2lh + 8px);
+  overflow: hidden;
   --cor-dos-artistas: var(--roxo);
 
   &[data-cor='azul'] {
@@ -90,29 +94,15 @@ app-data-do-dia {
   }
 }
 
+// O horário fica sem cor: o "Rolando agora", ao lado do nome, já diz o que está acontecendo. Só o
+// bloco cancelado ganha a pílula vermelha, para ninguém ir à toa.
 .horario {
   font-weight: 700;
 
-  // Em pílula, com texto escuro. O verde e o amarelo ficam bem claros, para não tirar o foco do nome.
-  &[data-selo] {
+  &[data-selo='cancelado'] {
     align-self: flex-start;
     padding: 2px 10px;
     border-radius: 999px;
-  }
-
-  &[data-selo='agora'] {
-    background: color-mix(in srgb, var(--verde) 22%, var(--cartao));
-  }
-
-  &[data-selo='em-breve'] {
-    background: color-mix(in srgb, var(--amarelo) 28%, var(--cartao));
-  }
-
-  &[data-selo='acabou'] {
-    background: var(--borda);
-  }
-
-  &[data-selo='cancelado'] {
     background: var(--vermelho);
     color: var(--cartao);
   }

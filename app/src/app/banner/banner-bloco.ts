@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  afterRenderEffect,
   computed,
   inject,
   input,
@@ -43,6 +44,14 @@ export class BannerBloco {
     // Nunca mais de duas linhas de artistas. Mede de novo só quando a largura muda (o celular virou):
     // tirar etiquetas muda a altura, e medir de novo por causa disso não acabaria nunca.
     const destruicao = inject(DestroyRef);
+    // Depois de cada pintura em que os artistas mudam (e na primeira), corta o que passar de duas linhas.
+    afterRenderEffect(() => {
+      this.atracoes();
+      const caixa = this.caixaDosArtistas()?.nativeElement;
+      if (caixa) {
+        caberEmDuasLinhas(caixa);
+      }
+    });
     afterNextRender(() => {
       const caixa = this.caixaDosArtistas()?.nativeElement;
       if (!caixa || typeof ResizeObserver === 'undefined') {
@@ -97,7 +106,7 @@ export class BannerBloco {
     }
     return momento === 'rolando' ? 'agora' : 'acabou';
   });
-  /** Os artistas, cada um na sua etiqueta, sem quem já está no nome do bloco (até duas linhas). */
+  /** Até cinco artistas, cada um na sua etiqueta, sem quem já está no nome do bloco (até duas linhas). */
   protected readonly atracoes = computed(() => artistasDoCartao(this.bloco()).slice(0, ARTISTAS_NO_CARTAO));
   /** Ficaram artistas de fora: o "…" aparece no fim das etiquetas. */
   protected readonly sobra = computed(() => artistasDoCartao(this.bloco()).length > ARTISTAS_NO_CARTAO);

@@ -8,7 +8,7 @@ import { TipoDoSelo, diaIso, diaSeguinte, momentoDoBloco } from '../dados/agenda
 import { acharBloco, acharLocal } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { faixaDoLocal } from '../dados/cores';
-import { NOMES_DOS_ESTILOS, dataPorExtenso, formatarHora, horariosDoBloco, textoDoHorario } from '../dados/formato';
+import { dataPorExtenso, formatarHora, horariosDoBloco, textoDoHorario } from '../dados/formato';
 import { itinerarioDoBloco } from '../dados/itinerario';
 import { Atracao } from '../dados/tipos';
 import { trajetoDoBloco } from '../dados/trajetos';
@@ -124,7 +124,6 @@ export class PaginaBloco {
     }
     return {
       itinerario: itinerarioDoBloco(bloco.id),
-      estilo: bloco.estilo ? NOMES_DOS_ESTILOS[bloco.estilo] : undefined,
       atracoes: atracoesPorHorario(bloco.atracoes),
     };
   });

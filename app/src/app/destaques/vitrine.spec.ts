@@ -5,7 +5,6 @@ import { montarBusca } from '../dados/busca';
 import {
   blocosDaVitrine,
   destaqueDaVitrine,
-  estilosDaVitrine,
   famososDaVitrine,
   lgbtDaVitrine,
   lugaresPorZona,
@@ -86,30 +85,6 @@ describe('A vitrine do Descobrir', () => {
       expect(naVitrine(c, AGORA, (x) => metros[x.id]).distancia).toBeNull();
       expect(naVitrine(d, AGORA).distancia).toBeNull();
     });
-  });
-
-  it('conta os estilos, do que tem mais para o que tem menos, com o dia na busca', () => {
-    const blocos = [
-      bloco('a', '15:00', '18:00', 0, 'axe'),
-      bloco('b', '15:00', '18:00', 0, 'pop'),
-      bloco('c', '15:00', '18:00', 0, 'axe'),
-      bloco('d', '15:00', '18:00'),
-    ];
-    expect(estilosDaVitrine(blocos, 'hoje')).toEqual([
-      { estilo: 'axe', nome: 'Axé', quantos: 2, busca: 'Axé hoje' },
-      { estilo: 'pop', nome: 'Pop', quantos: 1, busca: 'Pop hoje' },
-    ]);
-    expect(estilosDaVitrine(blocos, 'amanha')[0].busca).toBe('Axé amanhã');
-    expect(estilosDaVitrine(blocos, 'geral')[0].busca).toBe('Axé');
-  });
-
-  it('põe os blocos LGBTQIA+ junto dos estilos, com a busca por "LGBT"', () => {
-    const lgbt = { ...bloco('e', '15:00', '18:00', 0, 'pop'), lgbt: true };
-    const estilos = estilosDaVitrine([lgbt, bloco('f', '15:00', '18:00', 0, 'pop')], 'hoje');
-    expect(estilos).toEqual([
-      { estilo: 'pop', nome: 'Pop', quantos: 2, busca: 'Pop hoje' },
-      { estilo: 'lgbt', nome: 'LGBTQIA+', quantos: 1, busca: 'LGBT hoje' },
-    ]);
   });
 
   it('separa os blocos LGBTQIA+, que a busca também acha por "LGBT"', () => {
