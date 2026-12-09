@@ -1,9 +1,10 @@
-# Publica o CarnaVou a cada push na main, no GitHub Pages (https://k4cell.github.io/CarnaVou/), na
-# Cloudflare Pages (https://carnavou-teste.pages.dev/) e nos Workers da Cloudflare (o site definitivo).
+# Publica o CarnaVou a cada push na main: nos Workers da Cloudflare (https://carnavou.app/, o site) e
+# na cópia da Cloudflare Pages (https://carnavou-teste.pages.dev/). O endereço antigo, no GitHub Pages
+# (https://k4cell.github.io/CarnaVou/), só manda para o carnavou.app.
 # Roda os testes antes: se algum falhar, os sites no ar continuam os anteriores.
 #
 # Para voltar para uma versão antiga (uma versão nova quebrou algo): aba Actions → "Publicar o site" →
-# Run workflow, com a etiqueta da versão boa (por exemplo, v0.40.1). Ela vai para os três endereços com
+# Run workflow, com a etiqueta da versão boa (por exemplo, v0.40.1). Ela vai para os endereços com
 # as correções de última hora de agora (o correcoes.json da main), e não com as daquela época. O
 # próximo push na main publica a main de novo.
 name: Publicar o site
@@ -70,21 +71,10 @@ jobs:
       - name: Carimbar a data dos dados e o número da versão
         run: node ../scripts/publicar/carimbar.mjs
 
-      # O site mora em /CarnaVou/ (veja a configuração github-pages no angular.json).
-      - name: Montar o site
+      # Para o teste no navegador, o site montado numa pasta (/CarnaVou/, a configuração github-pages do
+      # angular.json), como no GitHub Pages: assim o teste também pega um caminho começando com "/".
+      - name: Montar o site para o teste no navegador
         run: npx ng build --configuration production,github-pages
-
-      # 404.html: endereço que não existe abre o site, que manda para o início.
-      # .nojekyll: o GitHub Pages entrega os arquivos como estão, sem processar.
-      # sitemap.xml e robots.txt: as páginas prontas, para os buscadores (a cópia da Cloudflare fica
-      # fora dos buscadores, então não precisa).
-      - name: Ajustes do GitHub Pages
-        run: |
-          cp dist/app/browser/index.csr.html dist/app/browser/404.html
-          touch dist/app/browser/.nojekyll
-          if [ -f ../scripts/publicar/mapa-do-site.mjs ]; then
-            node ../scripts/publicar/mapa-do-site.mjs dist/app/browser
-          fi
 
       # O teste no navegador: o site montado acima, num Chrome de verdade com a tela de um celular (o
       # mapa desenhando, sem internet, a localização e o relógio de verdade). Se falhar, nada vai para o ar.
@@ -105,22 +95,23 @@ jobs:
           path: app/test-results
           retention-days: 7
 
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: app/dist/app/browser
-
-      # Na Cloudflare o site mora na raiz do endereço, então a montagem é outra.
+      # O site que vai para o ar, na raiz do endereço.
       # 404.html: endereço que não existe abre o site, que manda para o início.
-      # _headers: o endereço .pages.dev fica fora dos buscadores, e os pedaços e as letras do mapa vão
-      # com o tipo de protobuf, que a Cloudflare comprime (como application/octet-stream, não comprime).
+      # sitemap.xml e robots.txt: as páginas prontas, para os buscadores.
+      # _headers: os endereços .workers.dev e .pages.dev ficam fora dos buscadores (só o carnavou.app
+      # entra), e os pedaços e as letras do mapa vão com o tipo de protobuf, que a Cloudflare comprime
+      # (como application/octet-stream, não comprime).
       - name: Montar o site para a Cloudflare
         run: |
           npx ng build --configuration production
           cp dist/app/browser/index.csr.html dist/app/browser/404.html
+          if [ -f ../scripts/publicar/mapa-do-site.mjs ]; then
+            node ../scripts/publicar/mapa-do-site.mjs dist/app/browser
+          fi
           printf '%s\n' \
-            '/*' '  X-Robots-Tag: noindex' \
+            'https://:versao.:conta.workers.dev/*' '  X-Robots-Tag: noindex' \
+            'https://:projeto.pages.dev/*' '  X-Robots-Tag: noindex' \
+            'https://:copia.:projeto.pages.dev/*' '  X-Robots-Tag: noindex' \
             '/mapa/pedacos/*' '  Content-Type: application/x-protobuf' \
             '/mapa/letras/*' '  Content-Type: application/x-protobuf' \
             > dist/app/browser/_headers
@@ -159,8 +150,8 @@ jobs:
       - name: Publicar na Cloudflare
         run: npx --yes "$WRANGLER" pages deploy site --project-name "$PROJETO" --branch main --commit-dirty=true
 
-  # O site definitivo, nos Workers da Cloudflare (a configuração fica no wrangler.jsonc, na raiz do
-  # projeto). Enquanto o domínio não entra, ele mora no endereço .workers.dev, fora dos buscadores.
+  # O site, nos Workers da Cloudflare, no carnavou.app (a configuração fica no wrangler.jsonc, na raiz
+  # do projeto). Também responde no endereço .workers.dev, fora dos buscadores.
   publicar-nos-workers:
     needs: montar
     runs-on: ubuntu-latest
@@ -189,12 +180,39 @@ jobs:
       - name: Publicar nos Workers da Cloudflare
         run: npx --yes "$WRANGLER" deploy
 
-  publicar:
-    needs: montar
+  # O endereço antigo (https://k4cell.github.io/CarnaVou/) só manda para o carnavou.app, no mesmo
+  # caminho (scripts/publicar/github-io). Lá não tem o ngsw.json, e o ngsw-worker.js é o service worker
+  # de segurança do Angular: o app de quem abriu ou instalou pelo endereço antigo apaga a cópia
+  # guardada e passa a ir para o carnavou.app. Vem sempre da main, mesmo voltando para uma versão
+  # antiga, e só depois de o carnavou.app responder, para ninguém ir para um endereço fora do ar.
+  publicar-no-github-io:
+    needs: publicar-nos-workers
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.publicacao.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/publicar/github-io
+            scripts/publicar/conferir-no-ar.sh
+          sparse-checkout-cone-mode: false
+
+      # Na primeira vez, a Cloudflare leva alguns minutos para criar o certificado do domínio.
+      - name: Esperar o carnavou.app responder
+        env:
+          TENTATIVAS: 20
+          ESPERA: 30
+        run: bash scripts/publicar/conferir-no-ar.sh "carnavou.app|https://carnavou.app/"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: scripts/publicar/github-io
+
       - id: publicacao
         uses: actions/deploy-pages@v4

@@ -3,8 +3,6 @@
 // - sitemap.xml: todas as páginas prontas (cada index.html), menos as que só redirecionam (/blocos).
 // - robots.txt: deixa os buscadores entrarem e diz onde está o mapa do site.
 // O endereço do site vem de src/app/divulgacao/endereco-do-site.ts, o mesmo da prévia dos links.
-// Os buscadores só leem o robots.txt na raiz do domínio: no github.io (o site mora em /CarnaVou/), ele
-// só vale quando o domínio próprio entrar. Até lá, o mapa do site pode ser enviado ao Google na mão.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 

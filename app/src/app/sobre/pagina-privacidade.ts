@@ -46,13 +46,14 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
 
     <h3 class="secao">O que chega até o site</h3>
     <p>
-      O CarnaVou não tem servidor próprio nem banco de dados. As páginas ficam hospedadas no
-      <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a>
-      e na
+      O CarnaVou não tem servidor próprio nem banco de dados. As páginas ficam hospedadas na
       <a href="https://www.cloudflare.com/pt-br/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>,
-      que, como acontece com qualquer site, recebem o endereço de internet (IP) e dados técnicos do
-      navegador para entregar as páginas, conforme as políticas de privacidade deles. O CarnaVou não usa
-      esses dados.
+      que, como acontece com qualquer site, recebe o endereço de internet (IP) e dados técnicos do
+      navegador para entregar as páginas, conforme a política de privacidade dela. O endereço antigo do
+      app, no
+      <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a>,
+      só leva para o novo, e o GitHub recebe os mesmos dados técnicos de quem abre esse endereço. O
+      CarnaVou não usa esses dados.
     </p>
     <p>
       De vez em quando, o app faz um pedido bem pequeno ao próprio site, para saber se a internet está

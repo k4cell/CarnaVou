@@ -4,9 +4,9 @@ export const NOME_DO_SITE = 'CarnaVou';
 /**
  * O endereço do site no ar, com a barra no fim. Vai na prévia dos links (og:url e og:image), no
  * endereço canônico de cada página e no mapa do site (scripts/publicar/mapa-do-site.mjs lê daqui).
- * Quando o domínio próprio entrar, é só trocar aqui.
+ * Para mudar de domínio, é só trocar aqui.
  */
-export const ENDERECO_DO_SITE = 'https://k4cell.github.io/CarnaVou/';
+export const ENDERECO_DO_SITE = 'https://carnavou.app/';
 
 /** A imagem da prévia dos links (1200 × 630), em app/public. */
 export const IMAGEM_DA_PREVIA = `${ENDERECO_DO_SITE}compartilhar.jpg`;

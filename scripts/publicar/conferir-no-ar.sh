@@ -12,7 +12,7 @@ if [ "$#" -gt 0 ]; then
   SITES=("$@")
 else
   SITES=(
-    "GitHub Pages|https://k4cell.github.io/CarnaVou/"
+    "carnavou.app|https://carnavou.app/"
     "Workers da Cloudflare|https://carnavou.carnavou.workers.dev/"
     "Cloudflare Pages|https://carnavou-teste.pages.dev/"
   )

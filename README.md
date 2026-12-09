@@ -7,7 +7,7 @@
 <p align="center">
   O aplicativo para encontrar os blocos do carnaval de rua de São Paulo.
   <br>
-  <a href="https://k4cell.github.io/CarnaVou/"><strong>Abrir o CarnaVou</strong></a>
+  <a href="https://carnavou.app/"><strong>Abrir o CarnaVou</strong></a>
 </p>
 
 O CarnaVou responde à pergunta que todo grupo faz no carnaval: **pra onde a gente vai agora?** Ele mostra o

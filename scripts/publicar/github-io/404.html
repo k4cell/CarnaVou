@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  O endereço antigo do CarnaVou (https://k4cell.github.io/CarnaVou/) manda para o carnavou.app, no
+  mesmo caminho: /CarnaVou/local/ibirapuera?hoje=… vira https://carnavou.app/local/ibirapuera?hoje=….
+  O 404.html é uma cópia deste arquivo, para valer em qualquer endereço antigo.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>O CarnaVou mudou para carnavou.app</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      location.replace(
+        'https://carnavou.app/' + location.pathname.replace(/^\/CarnaVou\/?/, '') + location.search + location.hash,
+      );
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://carnavou.app/"></noscript>
+    <style>
+      html {
+        background: #130a29;
+      }
+
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        color: #fff;
+        font: 1.125rem/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+
+      a {
+        color: #ffc200;
+      }
+    </style>
+  </head>
+  <body>
+    <p>O CarnaVou mudou para <a href="https://carnavou.app/">carnavou.app</a>.</p>
+  </body>
+</html>

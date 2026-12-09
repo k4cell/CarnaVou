@@ -4,6 +4,11 @@
 {
   "name": "carnavou",
   "compatibility_date": "2026-10-26",
+  // O endereço do site: a Cloudflare cria o DNS e o certificado do carnavou.app na publicação.
+  "routes": [{ "pattern": "carnavou.app", "custom_domain": true }],
+  // Com o domínio, o endereço .workers.dev deixaria de existir; ele continua, fora dos buscadores (o
+  // _headers da publicação), para o monitor e para conferir.
+  "workers_dev": true,
   "assets": {
     "directory": "./app/dist/app/browser",
     // Endereço que não existe: o 404.html (a casca do app, que manda para o início), com o status 404.
