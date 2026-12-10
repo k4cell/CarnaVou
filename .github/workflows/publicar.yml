@@ -116,10 +116,12 @@ jobs:
             '/mapa/letras/*' '  Content-Type: application/x-protobuf' \
             > dist/app/browser/_headers
 
+      # include-hidden-files: sem isso, a pasta .well-known (o assetlinks.json do app Android) fica de fora.
       - uses: actions/upload-artifact@v4
         with:
           name: site-cloudflare
           path: app/dist/app/browser
+          include-hidden-files: true
 
   publicar-na-cloudflare:
     needs: montar

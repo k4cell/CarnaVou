@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Confere se o CarnaVou está no ar em cada endereço: a tela inicial abre, o número da versão vem no
-# ngsw.json, um pedaço do mapa chega e o correcoes.json é um JSON que vale. Cada endereço tem até 3
+# ngsw.json, um pedaço do mapa chega, e o correcoes.json e o assetlinks.json (do app Android) são JSON
+# que vale. Cada endereço tem até 3
 # tentativas, com 20 segundos entre elas, para um tropeço da rede não virar alarme.
 #
 # Uso: bash scripts/publicar/conferir-no-ar.sh ["Nome|https://endereço/" ...]
@@ -51,6 +52,9 @@ conferir_uma_vez() {
     || echo "o pedaço do mapa não chegou"
   [ "$(baixar "${base}correcoes.json" "$PASTA/correcoes.json")" = 200 ] && json_vale "$PASTA/correcoes.json" \
     || echo "o correcoes.json não veio ou não é um JSON que vale"
+  # Sem ele, o app Android abre o site com a barra do navegador.
+  [ "$(baixar "${base}.well-known/assetlinks.json" "$PASTA/assetlinks.json")" = 200 ] && json_vale "$PASTA/assetlinks.json" \
+    || echo "o .well-known/assetlinks.json (do app Android) não veio ou não é um JSON que vale"
 }
 
 resumo="| Endereço | Situação |\n|---|---|\n"
