@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.carnavou",
+      "sha256_cert_fingerprints": [
+        "3B:28:56:BE:EA:41:7D:93:4F:6E:FE:D2:A7:51:0A:AE:FF:62:9A:AA:C5:A0:D9:53:D6:0D:09:57:4C:85:8A:F6"
+      ]
+    }
+  }
+]
