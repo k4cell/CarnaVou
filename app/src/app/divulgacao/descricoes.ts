@@ -20,6 +20,7 @@ export const DESCRICOES = {
   privacidade:
     'O que o CarnaVou guarda no seu celular e o que ele não guarda nem envia, como a sua localização.',
   termos: 'As regras de uso do CarnaVou, um guia não oficial do carnaval de rua de São Paulo.',
+  guia: `Como funciona o ${CARNAVAL}, como chegar aos blocos, o que levar, segurança e onde ficam os megablocos.`,
 } as const;
 
 /** "A", "A e B", "A, B e C". */
@@ -70,6 +71,11 @@ export function textoParaCompartilhar(bloco: Bloco, local?: Local): string {
 export const descricaoDaRotaDoLocal: ResolveFn<string> = (rota) => {
   const local = acharLocal(rota.params['local']);
   return local ? descricaoDoLocal(local) : DESCRICAO_DO_SITE;
+};
+
+export const descricaoDaRotaDoArtigo: ResolveFn<string> = async (rota) => {
+  const { acharResumo } = await import('../guia/indice');
+  return acharResumo(rota.params['artigo'])?.descricao ?? DESCRICOES.guia;
 };
 
 export const descricaoDaRotaDoBloco: ResolveFn<string> = (rota) => {

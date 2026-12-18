@@ -41,7 +41,8 @@ describe('Destaques', () => {
     const tela = fixture.nativeElement as HTMLElement;
 
     const abaAtiva = () => tela.querySelector('.aba[aria-pressed="true"]')?.textContent?.trim();
-    const cartoes = () => Array.from(tela.querySelectorAll('.cartao'));
+    // Os cartões dos bairros (o do guia, no fim, não é de lugar).
+    const cartoes = () => Array.from(tela.querySelectorAll('.cartao:not(.cartao-do-guia)'));
     const selos = () => cartoes().map((c) => c.querySelector('.selo')?.textContent);
     const tocar = async (nome: string) => {
       const botao = Array.from(tela.querySelectorAll<HTMLButtonElement>('.aba')).find(
@@ -61,10 +62,11 @@ describe('Destaques', () => {
       expect(abaAtiva()).toBe('Geral');
     });
 
-    it('chama a lista dos lugares de "Bairros", sem prometer o que está em alta', async () => {
+    it('chama a lista dos lugares de "Bairros", sem prometer o que está em alta, e leva ao guia no fim', async () => {
       const { tela } = await renderizar();
       const partes = Array.from(tela.querySelectorAll('.secao')).map((titulo) => titulo.textContent);
-      expect(partes).toEqual(['Bairros']);
+      expect(partes).toEqual(['Bairros', 'Antes de ir']);
+      expect(tela.querySelector('a.cartao-do-guia')?.getAttribute('href')).toBe('/guia');
     });
 
     it('ainda sem o dia, mostra só os bairros, sem o destaque nem as fileiras', async () => {
@@ -77,7 +79,7 @@ describe('Destaques', () => {
       const { tela, cartoes } = await renderizar();
       expect(cartoes().length).toBe(LOCAIS.length);
       expect(cartoes()[0].getAttribute('href')).toBe(`/local/${LUGARES_POR_ZONA[0].id}`);
-      const nomes = Array.from(tela.querySelectorAll('.nome')).map((nome) => nome.textContent);
+      const nomes = Array.from(tela.querySelectorAll('.cartao:not(.cartao-do-guia) .nome')).map((nome) => nome.textContent);
       expect(nomes).toEqual(LUGARES_POR_ZONA.map((local) => local.nome));
       const zonas = Array.from(tela.querySelectorAll('.zona-do-grupo')).map((zona) => zona.textContent);
       expect(zonas).toEqual(ORDEM_DAS_ZONAS.map((zona) => NOMES_DAS_ZONAS[zona]));

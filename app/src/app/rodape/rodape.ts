@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** O fim de cada página: o aviso de que o app não é oficial e os links Sobre, Privacidade e Termos. */
+/** O fim de cada página: o aviso de que o app não é oficial e os links do guia, Sobre, Privacidade e Termos. */
 @Component({
   selector: 'app-rodape',
   imports: [RouterLink],
@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
     <footer class="rodape">
       <p class="aviso">O CarnaVou é independente e não é oficial. Os horários podem mudar.</p>
       <nav class="links" aria-label="Sobre o CarnaVou">
+        <a routerLink="/guia">Guia do carnaval</a>
         <a routerLink="/sobre">Sobre</a>
         <a routerLink="/privacidade">Privacidade</a>
         <a routerLink="/termos">Termos de uso</a>

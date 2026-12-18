@@ -54,6 +54,7 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO } from './contato';
 
     <h3 class="secao">Mais</h3>
     <ul>
+      <li><a routerLink="/guia">Guia do carnaval</a>: como funciona a festa, como chegar, o que levar e segurança.</li>
       <li><a routerLink="/privacidade">Privacidade</a>: o que o app guarda (quase nada) e o que nunca faz.</li>
       <li><a routerLink="/termos">Termos de uso</a>: as regras de uso do app.</li>
     </ul>

@@ -153,6 +153,7 @@ describe('App', () => {
       const rodape = await rodapeEm('/');
       expect(rodape?.textContent).toContain('não é oficial');
       expect(Array.from(rodape?.querySelectorAll('a') ?? []).map((link) => link.getAttribute('href'))).toEqual([
+        '/guia',
         '/sobre',
         '/privacidade',
         '/termos',

@@ -55,6 +55,23 @@ describe('caminhoDeVolta', () => {
     });
   });
 
+  describe('no guia', () => {
+    it('a lista do guia funciona como a página Sobre', () => {
+      expect(caminhoDeVolta('/guia')).toEqual({ url: '/', nome: 'Blocos', peloHistorico: false });
+      expect(caminhoDeVolta('/guia', '/descobrir')).toEqual({ url: '/descobrir', nome: 'Descobrir', peloHistorico: true });
+    });
+
+    it('do artigo, sem ter de onde voltar, sobe para a lista do guia', () => {
+      expect(caminhoDeVolta('/guia/megablocos')).toEqual({ url: '/guia', nome: 'Guia do carnaval', peloHistorico: false });
+    });
+
+    it('do artigo volta para a tela de onde a pessoa veio, até para outro artigo', () => {
+      expect(caminhoDeVolta('/guia/megablocos', '/guia')).toEqual({ url: '/guia', nome: 'Guia do carnaval', peloHistorico: true });
+      expect(caminhoDeVolta('/guia/megablocos', '/guia/como-chegar-aos-blocos')?.nome).toBe('o artigo do guia');
+      expect(caminhoDeVolta('/local/ibirapuera', '/guia/megablocos')?.peloHistorico).toBe(true);
+    });
+  });
+
   it('não tem seta nas abas do menu', () => {
     expect(caminhoDeVolta('/')).toBeNull();
     expect(caminhoDeVolta('/mapa?bloco=agrada-gregos')).toBeNull();

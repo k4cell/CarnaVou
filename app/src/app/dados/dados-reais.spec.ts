@@ -1,4 +1,5 @@
 import arquivoDeCorrecoes from '../../../public/correcoes.json';
+import { linksQueNaoExistem } from '../guia/links-do-guia';
 import { estaNaGrandeSP } from '../mapa/limites';
 import { BLOCOS } from './blocos';
 import { FAMA_DO_MEGABLOCO, blocosDoLocal, famaDoBloco } from './consultas';
@@ -15,6 +16,11 @@ import { trajetoDoBloco } from './trajetos';
 describe('os dados que vão para o ar', () => {
   it('o arquivo de correções está certo', () => {
     expect(problemasDoArquivo(arquivoDeCorrecoes)).toEqual([]);
+  });
+
+  // Quando os dados de um ano novo entram, um lugar citado no guia pode sumir: aí o texto precisa mudar.
+  it('os links do guia levam a lugares que existem nos dados', () => {
+    expect(linksQueNaoExistem()).toEqual([]);
   });
 
   describe('os lugares', () => {
