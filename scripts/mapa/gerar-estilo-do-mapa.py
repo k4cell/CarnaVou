@@ -165,8 +165,8 @@ def usar_o_nosso_mapa(estilo: dict) -> None:
 # Vêm de app/public/mapa/metro-e-trem.json, que o scripts/dados/gerar_dados.py grava a partir do
 # OpenStreetMap (com a cor que ele dá para cada linha), e que o app baixa só quando o mapa abre.
 METRO_E_TREM = "guardado://mapa/metro-e-trem.json"
-# A linha vai aparecendo com o zoom: clarinha de longe, mais forte e mais grossa de perto, sempre um pouco
-# transparente, para não esconder as ruas. Fica embaixo dos nomes das ruas.
+# A linha vai aparecendo com o zoom: clarinha de longe, mais forte e mais grossa de perto, mas sempre
+# transparente (no máximo metade da cor), para não esconder as ruas. Fica embaixo dos nomes das ruas.
 LINHAS = {
     "id": "metro-e-trem-linhas",
     "type": "line",
@@ -177,7 +177,7 @@ LINHAS = {
     "paint": {
         "line-color": ["get", "cor"],
         "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 13, 3, 16, 6],
-        "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.25, 12, 0.5, 14, 0.75],
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.2, 12, 0.35, 14, 0.5],
     },
 }
 # As estações, de perto (zoom 12 em diante): uma bolinha branca com a borda na cor da linha (escura na

@@ -7,8 +7,10 @@ cada linha, com o nome e o lugar. As paradas com o mesmo nome a menos de JUNTAR 
 estação só, com todas as linhas que param ali (a Luz, por exemplo, tem quatro). É mais confiável que
 as etiquetas das estações, que no OpenStreetMap de São Paulo vêm marcadas de muitos jeitos.
 
-O traçado de cada linha são os trilhos da relação (sem as plataformas), simplificado (SIMPLIFICAR metros)
-para pesar pouco no mapa, com a cor que o OpenStreetMap dá para a linha (a mais comum entre os sentidos).
+O traçado de cada linha são os trilhos de um sentido só (o mais comprido): cada sentido usa o seu trilho, e
+desenhar os dois deixava a linha dupla. Os pedaços de trilho são emendados (sem emenda, a linha
+transparente fica mais escura em cada junta) e simplificados (SIMPLIFICAR metros) para pesar pouco no
+mapa, com a cor que o OpenStreetMap dá para a linha (a mais comum entre os sentidos).
 
 Só entram as linhas que têm número ("Linha 9 - Esmeralda"): os expressos usam as mesmas estações. A
 data em que cada linha nova abriu fica em inauguracao-das-linhas.json, que o gerar_dados.py usa para
@@ -90,6 +92,38 @@ def simplificar(linha, tolerancia=SIMPLIFICAR):
     return simplificar(linha[: indice + 1], tolerancia)[:-1] + simplificar(linha[indice:], tolerancia)
 
 
+def emendar(pedacos):
+    """Junta os pedaços que se tocam pela ponta (o fim de um é o começo do outro) em linhas mais compridas."""
+    linhas = [list(p) for p in pedacos]
+    juntou = True
+    while juntou:
+        juntou = False
+        for i, a in enumerate(linhas):
+            for j in range(i + 1, len(linhas)):
+                b = linhas[j]
+                if a[-1] == b[0]:
+                    novo = a + b[1:]
+                elif a[-1] == b[-1]:
+                    novo = a + b[-2::-1]
+                elif a[0] == b[-1]:
+                    novo = b + a[1:]
+                elif a[0] == b[0]:
+                    novo = b[::-1] + a[1:]
+                else:
+                    continue
+                linhas[i] = novo
+                del linhas[j]
+                juntou = True
+                break
+            if juntou:
+                break
+    return linhas
+
+
+def comprimento(pontos):
+    return sum(distancia_em_metros(a, b) for a, b in zip(pontos, pontos[1:]))
+
+
 def nome_da_linha(rota):
     """"Linha 9 - Esmeralda: Varginha ⇒ Osasco" vira "Linha 9-Esmeralda"; o que não for linha, None."""
     achado = re.match(r"Linha (\d+)\s*[-–]\s*([A-Za-zÀ-ú]+)", rota.get("name", ""))
@@ -104,7 +138,7 @@ resposta = perguntar(
 )
 nos = {e["id"]: e for e in resposta["elements"] if e["type"] == "node"}
 vias = {e["id"]: e for e in resposta["elements"] if e["type"] == "way"}
-trilhos, cores = {}, {}  # linha -> {id da via}, linha -> [cores dos sentidos]
+trilhos, cores = {}, {}  # linha -> [ids das vias de cada sentido], linha -> [cores dos sentidos]
 paradas = []  # (nome, chave, [lng, lat], linha)
 for rota in (e for e in resposta["elements"] if e["type"] == "relation"):
     linha = nome_da_linha(rota["tags"])
@@ -112,9 +146,9 @@ for rota in (e for e in resposta["elements"] if e["type"] == "relation"):
         continue
     if rota["tags"].get("colour"):
         cores.setdefault(linha, []).append(rota["tags"]["colour"].upper())
-    for membro in rota["members"]:
-        if membro["type"] == "way" and not membro["role"].startswith("platform") and membro["ref"] in vias:
-            trilhos.setdefault(linha, set()).add(membro["ref"])
+    trilhos.setdefault(linha, []).append(
+        [m["ref"] for m in rota["members"] if m["type"] == "way" and not m["role"].startswith("platform") and m["ref"] in vias]
+    )
     for membro in rota["members"]:
         no = nos.get(membro["ref"]) if membro["type"] == "node" and membro["role"].startswith("stop") else None
         if no and no.get("tags", {}).get("name"):
@@ -151,11 +185,12 @@ for estacao in estacoes:
 saida.sort(key=lambda e: (chave(e["nome"]), e["ponto"]))
 linhas = []
 for linha in sorted(trilhos, key=numero):
-    tracado = []
-    for id_da_via in sorted(trilhos[linha]):
-        pontos = [[round(p["lon"], 5), round(p["lat"], 5)] for p in vias[id_da_via].get("geometry", [])]
-        if len(pontos) > 1:
-            tracado.append(simplificar(pontos))
+    sentidos = []
+    for ids in trilhos[linha]:
+        pedacos = [[[round(p["lon"], 5), round(p["lat"], 5)] for p in vias[i].get("geometry", [])] for i in dict.fromkeys(ids)]
+        sentidos.append([p for p in pedacos if len(p) > 1])
+    um_sentido = max(sentidos, key=lambda pedacos: (sum(comprimento(p) for p in pedacos), -len(pedacos)))
+    tracado = [simplificar(p) for p in emendar(um_sentido)]
     todas = cores.get(linha, [])
     cor = max(sorted(set(todas)), key=todas.count) if todas else None
     if not cor or not re.fullmatch(r"#[0-9A-F]{6}", cor):
