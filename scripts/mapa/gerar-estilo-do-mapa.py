@@ -165,8 +165,11 @@ def usar_o_nosso_mapa(estilo: dict) -> None:
 # Vêm de app/public/mapa/metro-e-trem.json, que o scripts/dados/gerar_dados.py grava a partir do
 # OpenStreetMap (com a cor que ele dá para cada linha), e que o app baixa só quando o mapa abre.
 METRO_E_TREM = "guardado://mapa/metro-e-trem.json"
-# A linha vai aparecendo com o zoom: clarinha de longe, mais forte e mais grossa de perto, mas sempre
-# transparente (no máximo metade da cor), para não esconder as ruas. Fica embaixo dos nomes das ruas.
+# A linha vai aparecendo com o zoom: clarinha de longe, mais forte e mais grossa de perto, mas sempre um
+# pouco transparente, para não esconder as ruas. Fica embaixo dos nomes das ruas. As linhas que dividem o
+# mesmo caminho ficam uma rente à outra: cada uma vai para o lado ("lado", que o gerar_dados.py calcula)
+# tantas vezes a grossura da linha.
+GROSSURA = [10, 1.5, 13, 3, 16, 6]  # zoom, pixels
 LINHAS = {
     "id": "metro-e-trem-linhas",
     "type": "line",
@@ -176,8 +179,12 @@ LINHAS = {
     "layout": {"line-join": "round", "line-cap": "round"},
     "paint": {
         "line-color": ["get", "cor"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 13, 3, 16, 6],
-        "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.2, 12, 0.35, 14, 0.5],
+        "line-width": ["interpolate", ["linear"], ["zoom"], *GROSSURA],
+        "line-offset": [
+            "interpolate", ["linear"], ["zoom"],
+            *[valor for zoom, grossura in zip(GROSSURA[::2], GROSSURA[1::2]) for valor in (zoom, ["*", ["coalesce", ["get", "lado"], 0], grossura])],
+        ],
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.3, 12, 0.5, 14, 0.7],
     },
 }
 # As estações, de perto (zoom 12 em diante): uma bolinha branca com a borda na cor da linha (escura na

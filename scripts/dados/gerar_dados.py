@@ -528,15 +528,90 @@ linhas += ["};", ""]
 open(f"{pasta}/estacoes-dos-blocos.ts", "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
 
 # ------------------------------------------------------------------ as linhas de metrô e trem do mapa
+# Onde duas linhas dividem o mesmo caminho (os trens perto da Luz e do Brás, por exemplo), elas ficam uma
+# rente à outra, como no mapa do metrô: cada linha ganha um "lado", que o estilo do mapa multiplica pela
+# grossura da linha para deslocá-la. É para ficar didático, não exato: a linha inteira vai um pouco para o
+# lado, mesmo onde passa sozinha. Duas linhas dividem o caminho quando uma passa a menos de PERTO_DO_CAMINHO
+# metros da outra por mais de CAMINHO_DIVIDIDO metros.
+PERTO_DO_CAMINHO = 40
+CAMINHO_DIVIDIDO = 300
+PASSO = 25
+CELULA = 200
+
+
+def no_plano(ponto):
+    """[lng, lat] em metros, num plano que vale para a Grande São Paulo."""
+    return (ponto[0] * math.cos(math.radians(-23.55)) * 111320, ponto[1] * 110540)
+
+
+def lados_das_linhas(tracados):
+    """{linha: [pedaços]} -> ({linha: lado}, {linha: {vizinha: 1 no mesmo sentido, -1 no contrário}})."""
+    segmentos, grades = {}, {}
+    for nome, pedacos in tracados.items():
+        segmentos[nome] = [(no_plano(a), no_plano(b)) for p in pedacos for a, b in zip(p, p[1:])]
+        grade = {}
+        for i, (a, b) in enumerate(segmentos[nome]):
+            for cx in range(int(min(a[0], b[0]) // CELULA), int(max(a[0], b[0]) // CELULA) + 1):
+                for cy in range(int(min(a[1], b[1]) // CELULA), int(max(a[1], b[1]) // CELULA) + 1):
+                    grade.setdefault((cx, cy), []).append(i)
+        grades[nome] = grade
+
+    def amostras(nome):
+        """Um ponto a cada PASSO metros da linha, com a direção do trecho."""
+        for a, b in segmentos[nome]:
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            tamanho = math.hypot(dx, dy)
+            for k in range(int(tamanho // PASSO) + 1 if tamanho else 0):
+                t = k * PASSO / tamanho
+                yield (a[0] + dx * t, a[1] + dy * t), (dx / tamanho, dy / tamanho)
+
+    def mais_perto(ponto, nome):
+        """A distância até a outra linha e a direção dela ali."""
+        cx, cy = int(ponto[0] // CELULA), int(ponto[1] // CELULA)
+        melhor = None
+        for i in {i for ox in (-1, 0, 1) for oy in (-1, 0, 1) for i in grades[nome].get((cx + ox, cy + oy), [])}:
+            a, b = segmentos[nome][i]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            tamanho = math.hypot(dx, dy)
+            if not tamanho:
+                continue
+            t = max(0, min(1, ((ponto[0] - a[0]) * dx + (ponto[1] - a[1]) * dy) / tamanho**2))
+            d = math.hypot(a[0] + dx * t - ponto[0], a[1] + dy * t - ponto[1])
+            if melhor is None or d < melhor[0]:
+                melhor = (d, (dx / tamanho, dy / tamanho))
+        return melhor
+
+    nomes = list(tracados)
+    vizinhas = {nome: {} for nome in nomes}
+    for i, a in enumerate(nomes):
+        for b in nomes[i + 1:]:
+            juntas, sentido = 0, 0.0
+            for ponto, direcao in amostras(a):
+                achado = mais_perto(ponto, b)
+                if achado and achado[0] <= PERTO_DO_CAMINHO:
+                    juntas += 1
+                    sentido += direcao[0] * achado[1][0] + direcao[1] * achado[1][1]
+            if juntas * PASSO > CAMINHO_DIVIDIDO:
+                vizinhas[a][b] = vizinhas[b][a] = 1 if sentido >= 0 else -1
+    # Quem divide o caminho com mais linhas escolhe primeiro. O lado de uma vizinha que vai no sentido
+    # contrário fica do outro lado (a direita dela é a minha esquerda).
+    lados = {}
+    for nome in sorted(nomes, key=lambda n: (-len(vizinhas[n]), nomes.index(n))):
+        ocupados = {vizinhas[nome][outra] * lados[outra] for outra in vizinhas[nome] if outra in lados}
+        lados[nome] = next(lado for lado in (0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5) if lado not in ocupados)
+    return lados, vizinhas
+
+
 # Um GeoJSON que o estilo do mapa desenha (scripts/mapa/gerar-estilo-do-mapa.py): o traçado de cada linha
 # na cor dela e as estações, com as mesmas regras da página do bloco (só o que já funcionava no primeiro
 # dia de festa). A estação de baldeação (mais de uma linha) fica marcada, para ganhar outro desenho.
 cor_da_linha = {l["linha"]: l["cor"] for l in metro_e_trem["linhas"]}
+linhas_abertas = [l for l in metro_e_trem["linhas"] if inauguracao.get(l["linha"], "") <= primeiro_dia]
+lado_da_linha, vizinhas_da_linha = lados_das_linhas({l["linha"]: l["tracado"] for l in linhas_abertas})
 pecas = []
-for linha in metro_e_trem["linhas"]:
-    if inauguracao.get(linha["linha"], "") <= primeiro_dia:
-        pecas.append({"type": "Feature", "properties": {"linha": linha["linha"], "cor": linha["cor"]},
-                      "geometry": {"type": "MultiLineString", "coordinates": linha["tracado"]}})
+for linha in linhas_abertas:
+    pecas.append({"type": "Feature", "properties": {"linha": linha["linha"], "cor": linha["cor"], "lado": lado_da_linha[linha["linha"]]},
+                  "geometry": {"type": "MultiLineString", "coordinates": linha["tracado"]}})
 for estacao in abertas:
     pecas.append({"type": "Feature",
                   "properties": {"nome": estacao["nome"], "cor": cor_da_linha.get(estacao["linhas"][0], "#000000"),

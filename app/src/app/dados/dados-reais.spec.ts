@@ -63,6 +63,8 @@ describe('os dados que vão para o ar', () => {
       expect(String(peca.properties['cor'])).toMatch(/^#[0-9A-F]{6}$/);
     }
     expect(linhas.every((peca) => peca.geometry.type === 'MultiLineString')).toBe(true);
+    // O lado, para as linhas que dividem o mesmo caminho ficarem uma rente à outra.
+    expect(linhas.every((peca) => Number.isInteger(peca.properties['lado']))).toBe(true);
     const nomes = new Set(estacoes.map((peca) => peca.properties['nome']));
     expect(ESTACOES.map(([nome]) => nome).filter((nome) => !nomes.has(nome))).toEqual([]);
   });
