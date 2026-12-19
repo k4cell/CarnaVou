@@ -18,6 +18,8 @@ O que ele faz, em ordem:
 2. Baixa as ruas do OpenStreetMap, só se ainda não tiver (baixar_ruas.py). Elas ficam fora do
    projeto, em ~/.cache/carnavou/ruas (uns 300 MB, que o OneDrive não precisa guardar), e valem
    para todos os anos. Baixar tudo leva perto de uma hora.
+   Baixa também as estações de metrô, trem e monotrilho, com as linhas (baixar_estacoes.py), para a
+   pasta do ano, só se ainda não tiver (estacoes.json).
 3. Acha o pino de cada bloco no mapa (a concentração) e a linha do trajeto (tracar.py), e grava
    tracados.json e relatorio.txt (os itinerários que não deram certo). É a etapa mais lenta:
    leva bem mais de 8 minutos. Os endereços e as rotas já procurados ficam em
@@ -86,6 +88,9 @@ if datas != {ano}:
 
 # 2. As ruas (uma vez só, para todos os anos: o script pula o que já baixou).
 rodar("baixar_ruas.py", RUAS)
+estacoes = os.path.join(pasta_do_ano, "estacoes.json")
+if not os.path.exists(estacoes):
+    rodar("baixar_estacoes.py", estacoes)
 
 # 3. O ponto e a linha de cada bloco.
 rodar(

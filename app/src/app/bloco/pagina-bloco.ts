@@ -8,6 +8,7 @@ import { TipoDoSelo, diaIso, diaSeguinte, momentoDoBloco } from '../dados/agenda
 import { acharBloco, acharLocal } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { faixaDoLocal } from '../dados/cores';
+import { estacoesPertoDoBloco } from '../dados/estacoes';
 import { dataPorExtenso, formatarHora, horariosDoBloco, textoDoHorario } from '../dados/formato';
 import { itinerarioDoBloco } from '../dados/itinerario';
 import { Atracao } from '../dados/tipos';
@@ -16,6 +17,7 @@ import { dadosDoEvento, textoDoScript } from '../divulgacao/dados-do-evento';
 import { textoParaCompartilhar } from '../divulgacao/descricoes';
 import { enderecoCompleto } from '../divulgacao/endereco-do-site';
 import { BotaoFavorito } from '../favoritos/botao-favorito';
+import { tempoAPe, textoDaDistancia } from '../localizacao/distancia';
 import { Relogio } from '../relogio/relogio';
 import { ZonaTag } from '../zona/zona-tag';
 
@@ -122,9 +124,16 @@ export class PaginaBloco {
     if (!bloco) {
       return undefined;
     }
+    // Quando o ponto da concentração é aproximado, a distância também é.
+    const cerca = trajetoDoBloco(bloco.id)?.aproximado ? 'cerca de ' : '';
     return {
       itinerario: itinerarioDoBloco(bloco.id),
       atracoes: atracoesPorHorario(bloco.atracoes),
+      estacoes: estacoesPertoDoBloco(bloco.id).map((estacao) => ({
+        nome: estacao.nome,
+        linhas: juntarNomes([...estacao.linhas]),
+        distancia: `${cerca}${textoDaDistancia(estacao.metros)}, ${tempoAPe(estacao.metros)}`,
+      })),
     };
   });
 

@@ -85,6 +85,10 @@
                 {
                   "replace": "src/app/dados/pontos-dos-blocos.ts",
                   "with": "src/app/dados/teste-2026/pontos-dos-blocos.ts"
+                },
+                {
+                  "replace": "src/app/dados/estacoes-dos-blocos.ts",
+                  "with": "src/app/dados/teste-2026/estacoes-dos-blocos.ts"
                 }
               ]
             }

@@ -82,12 +82,12 @@ describe('PaginaAfter', () => {
     expect(titulos(tela)).toEqual(['Bares e pontos de encontro']);
   });
 
-  it('mostra os bares e pontos de encontro, cada um com um botão só, "Mapa"', async () => {
+  it('mostra os bares e pontos de encontro, cada um com um botão só, "Onde é?"', async () => {
     const { tela } = await renderizar();
     expect(nomesDosLugares(tela)).toEqual(LUGARES_DO_AFTER.map((lugar) => lugar.nome));
     for (const [posicao, cartao] of Array.from(tela.querySelectorAll('.lugar-do-after')).entries()) {
       const links = Array.from(cartao.querySelectorAll<HTMLAnchorElement>('.acoes a'));
-      expect(links.map((link) => link.textContent?.trim())).toEqual(['Mapa']);
+      expect(links.map((link) => link.textContent?.trim())).toEqual(['Onde é?']);
       // O botão, e também o nome (que cobre o cartão todo), abrem o mapa do After já no lugar: é lá
       // que ficam Ir a pé, Uber e Metrô.
       const noMapa = `/mapa?after=${LUGARES_DO_AFTER[posicao].id}`;

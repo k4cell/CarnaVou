@@ -1,0 +1,15 @@
+{
+ "_sobre": "O dia em que cada linha nova de metrô, trem ou monotrilho abriu, com a fonte. O gerar_dados.py deixa de fora as estações das linhas que ainda não funcionavam no primeiro dia de festa do ano. Vale para todos os anos: ponha aqui cada linha nova que abrir.",
+ "linhas": [
+  {
+   "linha": "Linha 17-Ouro",
+   "inicio": "2026-03-31",
+   "fonte": "Diário do Transporte, 31/03/2026: https://diariodotransporte.com.br/2026/03/31/governador-tarcisio-de-freitas-inaugura-linha-17-ouro-de-monotrilho-e-afirma-que-estudo-da-linha-20-rosa-ficara-pronto-ao-final-de-2026/"
+  },
+  {
+   "linha": "Linha 6-Laranja",
+   "inicio": "2026-07-02",
+   "fonte": "Diário do Transporte, 30/06/2026: https://diariodotransporte.com.br/2026/06/30/tarcisio-entrega-linha-6-laranja-de-metro-nesta-quinta-feira-02-marcando-inicio-da-operacao-assistida-em-seis-estacoes/"
+  }
+ ]
+}

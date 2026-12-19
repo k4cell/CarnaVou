@@ -34,6 +34,22 @@
     }
   </div>
 
+  <!-- As estações mais perto da concentração: o que todo mundo pergunta antes de sair de casa. -->
+  @if (resumo()?.estacoes?.length) {
+    <div class="estacoes">
+      <p class="rotulo">Metrô e trem perto</p>
+      <ul>
+        @for (estacao of resumo()?.estacoes; track estacao.nome) {
+          <li class="estacao">
+            <span class="nome-da-estacao">Estação {{ estacao.nome }}</span>
+            <span class="linhas">{{ estacao.linhas }}</span>
+            <span class="distancia">{{ estacao.distancia }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
   <div class="acoes-da-pagina">
     <!-- O bloco cancelado sai do mapa. -->
     @if (!bloco.cancelado) {

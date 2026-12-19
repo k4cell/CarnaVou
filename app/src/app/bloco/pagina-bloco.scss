@@ -55,6 +55,43 @@
   color: var(--texto-suave);
 }
 
+// As estações perto, embaixo da ficha: o nome em destaque e, ao lado, as linhas e a distância.
+.estacoes {
+  margin: 10px 0 4px;
+
+  .rotulo {
+    margin: 0 0 2px;
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .estacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-items: baseline;
+    padding: 2px 0;
+  }
+
+  .nome-da-estacao {
+    font-weight: 700;
+  }
+
+  .linhas,
+  .distancia {
+    color: var(--texto-suave);
+  }
+
+  .linhas::after {
+    content: ' ·';
+  }
+}
+
 // Um cartão só na cor do lugar, com uma linha por horário, no mesmo jeito dos cartões das listas.
 .atracoes {
   margin: 0;

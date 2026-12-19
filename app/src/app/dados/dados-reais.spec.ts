@@ -4,6 +4,7 @@ import { estaNaGrandeSP } from '../mapa/limites';
 import { BLOCOS } from './blocos';
 import { FAMA_DO_MEGABLOCO, blocosDoLocal, famaDoBloco } from './consultas';
 import { problemasDoArquivo } from './correcoes';
+import { ESTACOES, ESTACOES_DO_BLOCO } from './estacoes-dos-blocos';
 import { itinerarioDoBloco } from './itinerario';
 import { LOCAIS } from './locais';
 import { trajetoDoBloco } from './trajetos';
@@ -19,6 +20,38 @@ describe('os dados que vão para o ar', () => {
   });
 
   // Quando os dados de um ano novo entram, um lugar citado no guia pode sumir: aí o texto precisa mudar.
+  it('as estações perto de cada bloco estão certas', () => {
+    const ids = new Set(BLOCOS.map((bloco) => bloco.id));
+    const problemas: string[] = [];
+    for (const [id, perto] of Object.entries(ESTACOES_DO_BLOCO)) {
+      if (!ids.has(id)) {
+        problemas.push(`${id}: não é um bloco dos dados`);
+      }
+      if (!trajetoDoBloco(id)) {
+        problemas.push(`${id}: tem estação, mas não tem ponto no mapa`);
+      }
+      if (perto.length === 0 || perto.length > 2) {
+        problemas.push(`${id}: ${perto.length} estações`);
+      }
+      perto.forEach(([indice, metros], i) => {
+        if (!ESTACOES[indice]) {
+          problemas.push(`${id}: estação ${indice} não existe`);
+        }
+        if (metros < 0 || metros > 1500 || (i > 0 && metros < perto[i - 1][1])) {
+          problemas.push(`${id}: distância fora da ordem ou longe demais (${metros} m)`);
+        }
+      });
+    }
+    for (const [nome, linhas] of ESTACOES) {
+      if (!nome.trim() || linhas.length === 0 || linhas.some((linha) => !/^Linha \d+-\p{L}+$/u.test(linha))) {
+        problemas.push(`estação com nome ou linha estranha: ${nome} (${linhas.join(', ')})`);
+      }
+    }
+    expect(problemas).toEqual([]);
+    // Quase todo bloco do centro tem metrô perto: se muitos ficarem sem, a lista das estações veio errada.
+    expect(Object.keys(ESTACOES_DO_BLOCO).length).toBeGreaterThan(BLOCOS.filter((bloco) => trajetoDoBloco(bloco.id)).length / 2);
+  });
+
   it('os links do guia levam a lugares que existem nos dados', () => {
     expect(linksQueNaoExistem()).toEqual([]);
   });

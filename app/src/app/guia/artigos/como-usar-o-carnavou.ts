@@ -39,7 +39,7 @@ export const COMO_USAR_O_CARNAVOU: ConteudoDoArtigo = {
 
     titulo('O After: depois do bloco'),
     paragrafo(
-      'Como os blocos terminam até as 18h, a aba [After](/after) mostra bares e pontos de encontro para continuar a festa, e os blocos da noite, quando tem. Cada lugar tem o botão Mapa, com o caminho até ele.',
+      'Como os blocos terminam até as 18h, a aba [After](/after) mostra bares e pontos de encontro para continuar a festa, e os blocos da noite, quando tem. Cada lugar tem o botão "Onde é?", que abre o mapa com o caminho até ele.',
     ),
 
     titulo('Sem internet'),

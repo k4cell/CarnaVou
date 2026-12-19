@@ -50,6 +50,36 @@ describe('PaginaBloco', () => {
     );
   });
 
+  describe('as estações perto', () => {
+    function estacoesDe(tela: HTMLElement) {
+      return Array.from(tela.querySelectorAll('.estacao')).map((estacao) => [
+        estacao.querySelector('.nome-da-estacao')?.textContent,
+        estacao.querySelector('.linhas')?.textContent,
+        estacao.querySelector('.distancia')?.textContent,
+      ]);
+    }
+
+    it('mostra as estações mais perto da concentração, com as linhas e o tempo a pé', async () => {
+      const tela = await renderizar('ipiranga-sao-joao', 'bloco-bahia-sampa');
+      expect(tela.querySelector('.estacoes .rotulo')?.textContent).toBe('Metrô e trem perto');
+      expect(estacoesDe(tela)).toEqual([
+        ['Estação República', 'Linha 3-Vermelha e Linha 4-Amarela', '120 m, uns 2 min a pé'],
+        ['Estação Anhangabaú', 'Linha 3-Vermelha', '570 m, uns 10 min a pé'],
+      ]);
+    });
+
+    it('com o ponto aproximado, a distância é "cerca de"', async () => {
+      const tela = await renderizar('consolacao', 'bloco-skol');
+      expect(estacoesDe(tela)[0]).toEqual(['Estação Higienópolis-Mackenzie', 'Linha 4-Amarela', 'cerca de 270 m, uns 5 min a pé']);
+    });
+
+    it('longe de qualquer estação, a parte some', async () => {
+      const tela = await renderizar('jacana-tremembe', 'bloco-do-salve');
+      expect(tela.querySelector('.titulo')?.textContent).toBeTruthy();
+      expect(tela.querySelector('.estacoes')).toBeNull();
+    });
+  });
+
   it('tem o botão de copiar o link do bloco', async () => {
     const tela = await renderizar('ibirapuera', 'agrada-gregos');
     expect(tela.querySelector('app-copiar-link button')?.textContent).toContain('Copiar link');

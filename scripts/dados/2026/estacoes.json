@@ -1,0 +1,1864 @@
+{
+ "fonte": "© OpenStreetMap contributors (ODbL), pela Overpass API: as paradas das linhas de metrô, trem e monotrilho",
+ "baixado_em": "2026-12-17",
+ "estacoes": [
+  {
+   "nome": "AACD-Servidor",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.65231,
+    -23.59782
+   ]
+  },
+  {
+   "nome": "Adolfo Pinheiro-Unisa",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.70421,
+    -23.65007
+   ]
+  },
+  {
+   "nome": "Aeroporto de Congonhas",
+   "linhas": [
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.6619,
+    -23.627
+   ]
+  },
+  {
+   "nome": "Aeroporto-Guarulhos",
+   "linhas": [
+    "Linha 13-Jade"
+   ],
+   "ponto": [
+    -46.49371,
+    -23.43268
+   ]
+  },
+  {
+   "nome": "Água Branca",
+   "linhas": [
+    "Linha 6-Laranja",
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.68842,
+    -23.52094
+   ]
+  },
+  {
+   "nome": "Alto da Boa Vista",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.69953,
+    -23.64181
+   ]
+  },
+  {
+   "nome": "Alto do Ipiranga",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.61253,
+    -23.60225
+   ]
+  },
+  {
+   "nome": "Ana Rosa",
+   "linhas": [
+    "Linha 1-Azul",
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.63843,
+    -23.58136
+   ]
+  },
+  {
+   "nome": "Anhangabaú",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.63901,
+    -23.54797
+   ]
+  },
+  {
+   "nome": "Antonio Gianetti Neto",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.38368,
+    -23.55443
+   ]
+  },
+  {
+   "nome": "Antônio João",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.85889,
+    -23.51678
+   ]
+  },
+  {
+   "nome": "Aracaré",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.33909,
+    -23.49996
+   ]
+  },
+  {
+   "nome": "Armênia",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.62937,
+    -23.52549
+   ]
+  },
+  {
+   "nome": "Artur Alvim",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.48467,
+    -23.54025
+   ]
+  },
+  {
+   "nome": "Autódromo",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.68832,
+    -23.706
+   ]
+  },
+  {
+   "nome": "Baltazar Fidélis",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.72315,
+    -23.31026
+   ]
+  },
+  {
+   "nome": "Barueri",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.87509,
+    -23.51261
+   ]
+  },
+  {
+   "nome": "Belém",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.58955,
+    -23.54289
+   ]
+  },
+  {
+   "nome": "Berrini-Casas Bahia",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.69674,
+    -23.60458
+   ]
+  },
+  {
+   "nome": "Borba Gato",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.6929,
+    -23.63353
+   ]
+  },
+  {
+   "nome": "Botujuru",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.76756,
+    -23.23593
+   ]
+  },
+  {
+   "nome": "Brás",
+   "linhas": [
+    "Linha 3-Vermelha",
+    "Linha 10-Turquesa",
+    "Linha 11-Coral",
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.61618,
+    -23.54593
+   ]
+  },
+  {
+   "nome": "Braz Cubas",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.22542,
+    -23.53635
+   ]
+  },
+  {
+   "nome": "Bresser-Mooca",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.60705,
+    -23.54634
+   ]
+  },
+  {
+   "nome": "Brigadeiro",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.64773,
+    -23.56861
+   ]
+  },
+  {
+   "nome": "Brooklin",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.68829,
+    -23.62708
+   ]
+  },
+  {
+   "nome": "Brooklin Paulista",
+   "linhas": [
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.67359,
+    -23.62955
+   ]
+  },
+  {
+   "nome": "Butantã",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.70806,
+    -23.57184
+   ]
+  },
+  {
+   "nome": "Caieiras",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.75169,
+    -23.36621
+   ]
+  },
+  {
+   "nome": "Calmon Viana",
+   "linhas": [
+    "Linha 11-Coral",
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.33264,
+    -23.52549
+   ]
+  },
+  {
+   "nome": "Camilo Haddad",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.53761,
+    -23.5955
+   ]
+  },
+  {
+   "nome": "Campo Belo",
+   "linhas": [
+    "Linha 5-Lilás",
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.68282,
+    -23.61866
+   ]
+  },
+  {
+   "nome": "Campo Limpo",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.75898,
+    -23.64927
+   ]
+  },
+  {
+   "nome": "Campo Limpo Paulista",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.78536,
+    -23.20674
+   ]
+  },
+  {
+   "nome": "Capão Redondo",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.76805,
+    -23.65925
+   ]
+  },
+  {
+   "nome": "Capuava",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.48996,
+    -23.65829
+   ]
+  },
+  {
+   "nome": "Carandiru",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.62495,
+    -23.50916
+   ]
+  },
+  {
+   "nome": "Carapicuíba",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.83528,
+    -23.51859
+   ]
+  },
+  {
+   "nome": "Carrão-Assaí Atacadista",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.56428,
+    -23.53787
+   ]
+  },
+  {
+   "nome": "Ceasa",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.74237,
+    -23.53763
+   ]
+  },
+  {
+   "nome": "Chácara Klabin",
+   "linhas": [
+    "Linha 2-Verde",
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.63081,
+    -23.5927
+   ]
+  },
+  {
+   "nome": "Chucri Zaidan",
+   "linhas": [
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.6955,
+    -23.61399
+   ]
+  },
+  {
+   "nome": "Cidade Jardim",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.69118,
+    -23.58519
+   ]
+  },
+  {
+   "nome": "Cidade Universitária",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.71194,
+    -23.55758
+   ]
+  },
+  {
+   "nome": "Clínicas",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.67094,
+    -23.554
+   ]
+  },
+  {
+   "nome": "Comandante Sampaio",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.79628,
+    -23.52565
+   ]
+  },
+  {
+   "nome": "Comendador Ermelino",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.48229,
+    -23.48513
+   ]
+  },
+  {
+   "nome": "Conceição",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.6413,
+    -23.63499
+   ]
+  },
+  {
+   "nome": "Consolação",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.66054,
+    -23.5578
+   ]
+  },
+  {
+   "nome": "Corinthians-Itaquera",
+   "linhas": [
+    "Linha 3-Vermelha",
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.47111,
+    -23.54214
+   ]
+  },
+  {
+   "nome": "Dom Bosco",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.44819,
+    -23.54177
+   ]
+  },
+  {
+   "nome": "Domingos de Moraes",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.72147,
+    -23.51879
+   ]
+  },
+  {
+   "nome": "Engenheiro Cardoso",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.92861,
+    -23.53523
+   ]
+  },
+  {
+   "nome": "Engenheiro Goulart",
+   "linhas": [
+    "Linha 12-Safira",
+    "Linha 13-Jade"
+   ],
+   "ponto": [
+    -46.51976,
+    -23.49805
+   ]
+  },
+  {
+   "nome": "Engenheiro Manoel Feio",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.36757,
+    -23.4792
+   ]
+  },
+  {
+   "nome": "Estudantes",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.18521,
+    -23.5158
+   ]
+  },
+  {
+   "nome": "Eucaliptos",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.66853,
+    -23.60974
+   ]
+  },
+  {
+   "nome": "Faria Lima-PagBank",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.69403,
+    -23.56724
+   ]
+  },
+  {
+   "nome": "Fazenda da Juta",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.48746,
+    -23.6118
+   ]
+  },
+  {
+   "nome": "Ferraz de Vasconcelos",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.36829,
+    -23.54076
+   ]
+  },
+  {
+   "nome": "Fradique Coutinho",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.68417,
+    -23.56625
+   ]
+  },
+  {
+   "nome": "Francisco Morato",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.74246,
+    -23.28207
+   ]
+  },
+  {
+   "nome": "Franco da Rocha",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.72648,
+    -23.32995
+   ]
+  },
+  {
+   "nome": "Freguesia do Ó",
+   "linhas": [
+    "Linha 6-Laranja"
+   ],
+   "ponto": [
+    -46.69365,
+    -23.50175
+   ]
+  },
+  {
+   "nome": "General Miguel Costa",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.81581,
+    -23.52346
+   ]
+  },
+  {
+   "nome": "Giovanni Gronchi",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.73404,
+    -23.64396
+   ]
+  },
+  {
+   "nome": "Grajaú",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.6969,
+    -23.73625
+   ]
+  },
+  {
+   "nome": "Granja Julieta",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.71208,
+    -23.62763
+   ]
+  },
+  {
+   "nome": "Guaianases",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.4155,
+    -23.54234
+   ]
+  },
+  {
+   "nome": "Guapituba",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.44884,
+    -23.69191
+   ]
+  },
+  {
+   "nome": "Guarulhos-Cecap",
+   "linhas": [
+    "Linha 13-Jade"
+   ],
+   "ponto": [
+    -46.49373,
+    -23.44737
+   ]
+  },
+  {
+   "nome": "Guilhermina-Esperança",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.51664,
+    -23.52934
+   ]
+  },
+  {
+   "nome": "Hebraica-Rebouças",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.69856,
+    -23.57368
+   ]
+  },
+  {
+   "nome": "Higienópolis-Mackenzie",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.65229,
+    -23.54895
+   ]
+  },
+  {
+   "nome": "Hospital São Paulo",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.64557,
+    -23.59819
+   ]
+  },
+  {
+   "nome": "Imperatriz Leopoldina",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.73754,
+    -23.52368
+   ]
+  },
+  {
+   "nome": "Ipiranga",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.59669,
+    -23.58235
+   ]
+  },
+  {
+   "nome": "Itaim Paulista",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.40217,
+    -23.494
+   ]
+  },
+  {
+   "nome": "Itapevi",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.9352,
+    -23.54561
+   ]
+  },
+  {
+   "nome": "Itaquaquecetuba",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.34806,
+    -23.48602
+   ]
+  },
+  {
+   "nome": "Jabaquara-Comitê Paralímpico Brasileiro",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.64105,
+    -23.64634
+   ]
+  },
+  {
+   "nome": "Jandira",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.90233,
+    -23.52759
+   ]
+  },
+  {
+   "nome": "Japão-Liberdade",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63574,
+    -23.55496
+   ]
+  },
+  {
+   "nome": "Jaraguá",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.73887,
+    -23.4551
+   ]
+  },
+  {
+   "nome": "Jardim Belval",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.88926,
+    -23.51388
+   ]
+  },
+  {
+   "nome": "Jardim Colonial",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.46896,
+    -23.59913
+   ]
+  },
+  {
+   "nome": "Jardim Helena-Vila Mara",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.42159,
+    -23.49269
+   ]
+  },
+  {
+   "nome": "Jardim Planalto",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.50764,
+    -23.60653
+   ]
+  },
+  {
+   "nome": "Jardim Romano",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.3859,
+    -23.4851
+   ]
+  },
+  {
+   "nome": "Jardim São Paulo-Ayrton Senna",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.61711,
+    -23.49242
+   ]
+  },
+  {
+   "nome": "Jardim Silveira",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.89352,
+    -23.52347
+   ]
+  },
+  {
+   "nome": "João Dias",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.72344,
+    -23.63988
+   ]
+  },
+  {
+   "nome": "João Paulo I",
+   "linhas": [
+    "Linha 6-Laranja"
+   ],
+   "ponto": [
+    -46.69142,
+    -23.49359
+   ]
+  },
+  {
+   "nome": "José Bonifácio",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.43158,
+    -23.5391
+   ]
+  },
+  {
+   "nome": "Júlio Prestes",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.6405,
+    -23.53306
+   ]
+  },
+  {
+   "nome": "Jundiaí",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.87248,
+    -23.19477
+   ]
+  },
+  {
+   "nome": "Jundiapeba",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.25823,
+    -23.54271
+   ]
+  },
+  {
+   "nome": "Jurubatuba-Senac",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.70208,
+    -23.67758
+   ]
+  },
+  {
+   "nome": "Lapa",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.70422,
+    -23.51748
+   ]
+  },
+  {
+   "nome": "Lapa-Senac",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.6992,
+    -23.51999
+   ]
+  },
+  {
+   "nome": "Largo Treze",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.71012,
+    -23.65445
+   ]
+  },
+  {
+   "nome": "Luz",
+   "linhas": [
+    "Linha 1-Azul",
+    "Linha 4-Amarela",
+    "Linha 10-Turquesa",
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.63475,
+    -23.5359
+   ]
+  },
+  {
+   "nome": "Marechal Deodoro",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.65578,
+    -23.53391
+   ]
+  },
+  {
+   "nome": "Mauá",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.46152,
+    -23.66822
+   ]
+  },
+  {
+   "nome": "Mendes-Vila Natal",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.70924,
+    -23.75423
+   ]
+  },
+  {
+   "nome": "Moema",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.66219,
+    -23.60384
+   ]
+  },
+  {
+   "nome": "Mogi das Cruzes",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.19801,
+    -23.52156
+   ]
+  },
+  {
+   "nome": "Morumbi",
+   "linhas": [
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.70277,
+    -23.62241
+   ]
+  },
+  {
+   "nome": "Morumbi-Claro",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.7015,
+    -23.6214
+   ]
+  },
+  {
+   "nome": "Oratório",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.56184,
+    -23.58215
+   ]
+  },
+  {
+   "nome": "Osasco",
+   "linhas": [
+    "Linha 8-Diamante",
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.77587,
+    -23.52776
+   ]
+  },
+  {
+   "nome": "Oscar Freire",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.67194,
+    -23.56071
+   ]
+  },
+  {
+   "nome": "Palmeiras-Barra Funda",
+   "linhas": [
+    "Linha 3-Vermelha",
+    "Linha 7-Rubi",
+    "Linha 8-Diamante",
+    "Linha 10-Turquesa",
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.66731,
+    -23.5256
+   ]
+  },
+  {
+   "nome": "Parada Inglesa",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.60884,
+    -23.48698
+   ]
+  },
+  {
+   "nome": "Paraíso",
+   "linhas": [
+    "Linha 1-Azul",
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.64085,
+    -23.57534
+   ]
+  },
+  {
+   "nome": "Patriarca-Vila Ré",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.50152,
+    -23.53112
+   ]
+  },
+  {
+   "nome": "Paulista",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.66229,
+    -23.55525
+   ]
+  },
+  {
+   "nome": "Pedro II",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.62594,
+    -23.54969
+   ]
+  },
+  {
+   "nome": "Penha-Lojas Besni",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.54251,
+    -23.53352
+   ]
+  },
+  {
+   "nome": "Perdizes",
+   "linhas": [
+    "Linha 6-Laranja"
+   ],
+   "ponto": [
+    -46.67662,
+    -23.53209
+   ]
+  },
+  {
+   "nome": "Perus",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.75366,
+    -23.40496
+   ]
+  },
+  {
+   "nome": "Pinheiros",
+   "linhas": [
+    "Linha 4-Amarela",
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.70246,
+    -23.56695
+   ]
+  },
+  {
+   "nome": "Piqueri",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.71497,
+    -23.50311
+   ]
+  },
+  {
+   "nome": "Pirituba",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.72643,
+    -23.48835
+   ]
+  },
+  {
+   "nome": "Poá",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.34327,
+    -23.52523
+   ]
+  },
+  {
+   "nome": "Portuguesa-Tietê",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.62516,
+    -23.51609
+   ]
+  },
+  {
+   "nome": "Praça da Árvore",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63792,
+    -23.61044
+   ]
+  },
+  {
+   "nome": "Prefeito Celso Daniel-Santo André",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.52814,
+    -23.65208
+   ]
+  },
+  {
+   "nome": "Prefeito Saladino",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.53671,
+    -23.63838
+   ]
+  },
+  {
+   "nome": "Presidente Altino",
+   "linhas": [
+    "Linha 8-Diamante",
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.76177,
+    -23.53126
+   ]
+  },
+  {
+   "nome": "Primavera-Interlagos",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.69178,
+    -23.72289
+   ]
+  },
+  {
+   "nome": "Quitaúna",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.80707,
+    -23.5227
+   ]
+  },
+  {
+   "nome": "República",
+   "linhas": [
+    "Linha 3-Vermelha",
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.64279,
+    -23.54407
+   ]
+  },
+  {
+   "nome": "Ribeirão Pires",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.41433,
+    -23.71415
+   ]
+  },
+  {
+   "nome": "Rio Grande da Serra",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.39173,
+    -23.74343
+   ]
+  },
+  {
+   "nome": "Sacomã",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.60258,
+    -23.60128
+   ]
+  },
+  {
+   "nome": "Sagrado Coração",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.91727,
+    -23.52914
+   ]
+  },
+  {
+   "nome": "Santa Cecília",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.64895,
+    -23.53932
+   ]
+  },
+  {
+   "nome": "Santa Cruz",
+   "linhas": [
+    "Linha 1-Azul",
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.63696,
+    -23.59879
+   ]
+  },
+  {
+   "nome": "Santa Marina",
+   "linhas": [
+    "Linha 6-Laranja"
+   ],
+   "ponto": [
+    -46.69167,
+    -23.51408
+   ]
+  },
+  {
+   "nome": "Santa Terezinha",
+   "linhas": [
+    "Linha 8-Diamante"
+   ],
+   "ponto": [
+    -46.84803,
+    -23.51662
+   ]
+  },
+  {
+   "nome": "Santana",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.62476,
+    -23.50256
+   ]
+  },
+  {
+   "nome": "Santo Amaro",
+   "linhas": [
+    "Linha 5-Lilás",
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.72,
+    -23.65596
+   ]
+  },
+  {
+   "nome": "Santos-Imigrantes",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.62065,
+    -23.59594
+   ]
+  },
+  {
+   "nome": "Santuário Nossa Senhora de Fátima-Sumaré",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.67768,
+    -23.55097
+   ]
+  },
+  {
+   "nome": "São Bento",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63416,
+    -23.5441
+   ]
+  },
+  {
+   "nome": "São Caetano do Sul",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.57005,
+    -23.61002
+   ]
+  },
+  {
+   "nome": "São Joaquim",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63861,
+    -23.56159
+   ]
+  },
+  {
+   "nome": "São Judas",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.64092,
+    -23.62579
+   ]
+  },
+  {
+   "nome": "São Lucas",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.54464,
+    -23.58894
+   ]
+  },
+  {
+   "nome": "São Mateus",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.4773,
+    -23.61227
+   ]
+  },
+  {
+   "nome": "São Miguel Paulista",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.44373,
+    -23.49056
+   ]
+  },
+  {
+   "nome": "São Paulo-Morumbi",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.72381,
+    -23.58624
+   ]
+  },
+  {
+   "nome": "Sapopemba",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.50084,
+    -23.6147
+   ]
+  },
+  {
+   "nome": "Saúde-Ultrafarma",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63919,
+    -23.61823
+   ]
+  },
+  {
+   "nome": "Sé",
+   "linhas": [
+    "Linha 1-Azul",
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.63289,
+    -23.55062
+   ]
+  },
+  {
+   "nome": "SESC-Pompeia",
+   "linhas": [
+    "Linha 6-Laranja"
+   ],
+   "ponto": [
+    -46.68326,
+    -23.52728
+   ]
+  },
+  {
+   "nome": "Socorro",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.71114,
+    -23.66294
+   ]
+  },
+  {
+   "nome": "Suzano",
+   "linhas": [
+    "Linha 11-Coral"
+   ],
+   "ponto": [
+    -46.30788,
+    -23.53416
+   ]
+  },
+  {
+   "nome": "Tamanduateí",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.58955,
+    -23.59281
+   ]
+  },
+  {
+   "nome": "Tatuapé",
+   "linhas": [
+    "Linha 3-Vermelha",
+    "Linha 11-Coral",
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.57651,
+    -23.54027
+   ]
+  },
+  {
+   "nome": "Tiradentes",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.6322,
+    -23.53095
+   ]
+  },
+  {
+   "nome": "Trianon-Masp",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.65423,
+    -23.5633
+   ]
+  },
+  {
+   "nome": "Tucuruvi",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.60327,
+    -23.48007
+   ]
+  },
+  {
+   "nome": "USP Leste",
+   "linhas": [
+    "Linha 12-Safira"
+   ],
+   "ponto": [
+    -46.50032,
+    -23.48548
+   ]
+  },
+  {
+   "nome": "Utinga",
+   "linhas": [
+    "Linha 10-Turquesa"
+   ],
+   "ponto": [
+    -46.54411,
+    -23.62623
+   ]
+  },
+  {
+   "nome": "Varginha",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.71195,
+    -23.77019
+   ]
+  },
+  {
+   "nome": "Várzea Paulista",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.8292,
+    -23.20889
+   ]
+  },
+  {
+   "nome": "Vereador José Diniz",
+   "linhas": [
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.67889,
+    -23.62204
+   ]
+  },
+  {
+   "nome": "Vergueiro-Sebrae",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63992,
+    -23.56871
+   ]
+  },
+  {
+   "nome": "Vila Aurora",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.74734,
+    -23.43757
+   ]
+  },
+  {
+   "nome": "Vila Clarice",
+   "linhas": [
+    "Linha 7-Rubi"
+   ],
+   "ponto": [
+    -46.7446,
+    -23.46961
+   ]
+  },
+  {
+   "nome": "Vila Cordeiro",
+   "linhas": [
+    "Linha 17-Ouro"
+   ],
+   "ponto": [
+    -46.68858,
+    -23.61558
+   ]
+  },
+  {
+   "nome": "Vila das Belezas",
+   "linhas": [
+    "Linha 5-Lilás"
+   ],
+   "ponto": [
+    -46.7458,
+    -23.64027
+   ]
+  },
+  {
+   "nome": "Vila Madalena",
+   "linhas": [
+    "Linha 2-Verde"
+   ],
+   "ponto": [
+    -46.69079,
+    -23.54644
+   ]
+  },
+  {
+   "nome": "Vila Mariana",
+   "linhas": [
+    "Linha 1-Azul"
+   ],
+   "ponto": [
+    -46.63467,
+    -23.58919
+   ]
+  },
+  {
+   "nome": "Vila Matilde",
+   "linhas": [
+    "Linha 3-Vermelha"
+   ],
+   "ponto": [
+    -46.53085,
+    -23.5319
+   ]
+  },
+  {
+   "nome": "Vila Olímpia",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.69268,
+    -23.59328
+   ]
+  },
+  {
+   "nome": "Vila Prudente",
+   "linhas": [
+    "Linha 2-Verde",
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.58268,
+    -23.58453
+   ]
+  },
+  {
+   "nome": "Vila Sônia-Professora Elizabeth Tenreiro",
+   "linhas": [
+    "Linha 4-Amarela"
+   ],
+   "ponto": [
+    -46.73481,
+    -23.59343
+   ]
+  },
+  {
+   "nome": "Vila Tolstói",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.52734,
+    -23.60074
+   ]
+  },
+  {
+   "nome": "Vila União",
+   "linhas": [
+    "Linha 15-Prata"
+   ],
+   "ponto": [
+    -46.51554,
+    -23.60296
+   ]
+  },
+  {
+   "nome": "Villa Lobos-Jaguaré",
+   "linhas": [
+    "Linha 9-Esmeralda"
+   ],
+   "ponto": [
+    -46.73291,
+    -23.54594
+   ]
+  }
+ ]
+}

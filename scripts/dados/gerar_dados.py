@@ -1,4 +1,4 @@
-"""Gera os dados do app (locais.ts, blocos.ts, itinerarios.ts e pontos-dos-blocos.ts).
+"""Gera os dados do app (locais.ts, blocos.ts, itinerarios.ts, pontos-dos-blocos.ts e estacoes-dos-blocos.ts).
 
 Uso: python -I gerar_dados.py pasta_do_ano pasta_dos_dados_do_app
 (o atualizar.py roda este script junto com os outros; normalmente é só ele que se usa)
@@ -19,8 +19,9 @@ Da pasta do ano (scripts/dados/2026, por exemplo) vêm:
   só quando uma fonte escreve assim. O id do bloco continua vindo do nome oficial.
 - pinos-conferidos.json (se tiver): os pinos que eu conferi à mão na ferramenta (conferir_pinos.py).
   Valem por cima do que o tracar.py achou e nenhum script apaga.
-E de scripts/dados vem seguidores.json: os seguidores no Instagram de cada artista, para ordenar
-por fama. Ele vale para todos os anos.
+- estacoes.json (se tiver): as estações de metrô, trem e monotrilho, com as linhas (baixar_estacoes.py).
+E de scripts/dados vêm seguidores.json, os seguidores no Instagram de cada artista, para ordenar por
+fama, e inauguracao-das-linhas.json, o dia em que cada linha nova abriu. Eles valem para todos os anos.
 
 Entram os blocos que têm atração divulgada, que desfilam num circuito de megabloco (os trajetos
 que a CET fecha), que as notícias chamam de megabloco ou de destaque da região. Os outros ficam de
@@ -195,6 +196,8 @@ artistas = {nome: dados for nome, dados in ler(f"{design}/seguidores.json").item
 seguidores = {nome: dados["seguidores"] for nome, dados in artistas.items()}
 # O perfil de cada artista no Instagram (sem o @), para a página do bloco levar até ele.
 perfis = {nome: dados["perfil"] for nome, dados in artistas.items() if dados.get("perfil")}
+estacoes = ler(f"{pasta_do_ano}/estacoes.json", {"estacoes": []})["estacoes"]
+inauguracao = {d["linha"]: d["inicio"] for d in ler(f"{design}/inauguracao-das-linhas.json")["linhas"]}
 
 
 def antigo_do(bloco):
@@ -361,7 +364,7 @@ for bloco in ordem:
         saidas.append(inicio)
         numero = len(saidas) - 1
     ponto_do_bloco[id(bloco)] = numero
-trajetos, indice_do_trajeto, trajeto_do_bloco, linha_do_codigo = [], {}, {}, {}
+trajetos, indice_do_trajeto, trajeto_do_bloco, linha_do_codigo, inicio_do_bloco = [], {}, {}, {}, {}
 itinerarios, indice_do_itinerario, itinerario_do_bloco = [], {}, {}
 linhas = [
     "import { Bloco } from './tipos';",
@@ -428,6 +431,7 @@ for bloco in ordem:
             indice_do_trajeto[(codigo, aproximado)] = len(trajetos)
             trajetos.append((codigo, aproximado))
         trajeto_do_bloco[identificador] = indice_do_trajeto[(codigo, aproximado)]
+        inicio_do_bloco[identificador] = tracado["linha"][0]
 linhas += ["];", ""]
 open(f"{pasta}/blocos.ts", "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
 
@@ -475,6 +479,52 @@ for identificador, indice in trajeto_do_bloco.items():
 linhas += ["};", ""]
 open(f"{pasta}/pontos-dos-blocos.ts", "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
 
+# ------------------------------------------------------------------ as estações perto de cada bloco
+# As estações mais perto da concentração, em linha reta: até ESTACOES_POR_BLOCO, a menos de
+# RAIO_DAS_ESTACOES metros (uns 30 minutos a pé, com o desvio das ruas). Só valem as linhas que já
+# funcionavam no primeiro dia de festa: a estação de uma linha que ainda não tinha aberto fica de fora.
+RAIO_DAS_ESTACOES = 1500
+ESTACOES_POR_BLOCO = 2
+primeiro_dia = min(bloco["data"] for bloco in ordem)
+abertas = []
+for estacao in estacoes:
+    linhas_abertas = [linha for linha in estacao["linhas"] if inauguracao.get(linha, "") <= primeiro_dia]
+    if linhas_abertas:
+        abertas.append({**estacao, "linhas": linhas_abertas})
+usadas, indice_da_estacao, estacoes_do_bloco = [], {}, {}
+for identificador, inicio in inicio_do_bloco.items():
+    perto = sorted((distancia_em_metros(inicio, e["ponto"]), e["nome"], i) for i, e in enumerate(abertas))
+    perto = [(metros, i) for metros, _, i in perto if metros <= RAIO_DAS_ESTACOES][:ESTACOES_POR_BLOCO]
+    if not perto:
+        continue
+    for _, i in perto:
+        if i not in indice_da_estacao:
+            indice_da_estacao[i] = len(usadas)
+            usadas.append(abertas[i])
+    estacoes_do_bloco[identificador] = [(indice_da_estacao[i], round(metros / 10) * 10) for metros, i in perto]
+linhas = [
+    "/**",
+    " * As estações de metrô, trem e monotrilho mais perto de onde cada bloco se concentra, para a página",
+    f" * do bloco: até {ESTACOES_POR_BLOCO}, a menos de {RAIO_DAS_ESTACOES} m em linha reta. Fica fora de blocos.ts para só ser",
+    " * baixado na página do bloco.",
+    " *",
+    " * As estações e as linhas vêm do OpenStreetMap (as paradas de cada linha), e só entram as linhas que",
+    " * já funcionavam no primeiro dia de festa. A distância vale do ponto da concentração (o mesmo do",
+    " * mapa) até o meio da estação, arredondada de 10 em 10 metros.",
+    " * Arquivo gerado por scripts/dados/gerar_dados.py: não mude à mão.",
+    " */",
+    "export const ESTACOES: readonly (readonly [string, readonly string[]])[] = [",
+]
+for estacao in usadas:
+    linhas.append(f"  [{ts(estacao['nome'])}, [{', '.join(ts(linha) for linha in estacao['linhas'])}]],")
+linhas += ["];", "",
+           "/** As estações perto de cada bloco (pelo id do bloco): [estação, metros], da mais perto para a mais longe. */",
+           "export const ESTACOES_DO_BLOCO: Readonly<Record<string, readonly (readonly [number, number])[]>> = {"]
+for identificador, perto in estacoes_do_bloco.items():
+    linhas.append(f"  {ts(identificador)}: [{', '.join(f'[{i}, {metros}]' for i, metros in perto)}],")
+linhas += ["};", ""]
+open(f"{pasta}/estacoes-dos-blocos.ts", "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
+
 print(len(lugares), "lugares;", len(ordem), "blocos;", len(trajeto_do_bloco), "com ponto;", len(trajetos), "trajetos diferentes")
 print("com artistas:", sum(1 for b in ordem if atracoes_do(b)), "· destaques sem artista:", sum(1 for b in ordem if destaque(b) and not atracoes_do(b)),
       "· megablocos:", sum(1 for b in ordem if e_megabloco(b)))
@@ -482,6 +532,8 @@ por_zona = {}
 for bloco in ordem:
     por_zona[lugar_do(bloco)[2]] = por_zona.get(lugar_do(bloco)[2], 0) + 1
 print("por zona:", ", ".join(f"{zona} {n}" for zona, n in sorted(por_zona.items())))
+print("com estação a menos de", RAIO_DAS_ESTACOES, "m:", len(estacoes_do_bloco), "de", len(inicio_do_bloco), "blocos com ponto;",
+      len(usadas), "estações")
 
 # ------------------------------------------------------------------ conferências
 # Os testes do app usam uma cópia congelada dos dados de 2026 (app/src/app/dados/teste-2026), então
@@ -498,6 +550,12 @@ for linha in linha_do_codigo.values():
     # O retângulo da Grande São Paulo, o mesmo de app/src/app/mapa/limites.ts.
     if not all(-47.2 <= lng <= -46.2 and -23.95 <= lat <= -23.2 for lng, lat in linha):
         avisos.append(f"trajeto fora da Grande São Paulo: {linha[0]}")
+if not estacoes:
+    avisos.append(f"sem estacoes.json na pasta do ano: rode python -I scripts/dados/baixar_estacoes.py {pasta_do_ano}/estacoes.json")
+# Uma linha nova costuma abrir só em alguns horários e dias úteis: vale conferir se ela funciona no carnaval.
+for linha, inicio in sorted(inauguracao.items()):
+    if inicio <= primeiro_dia and (int(primeiro_dia[:4]) - int(inicio[:4])) * 12 + int(primeiro_dia[5:7]) - int(inicio[5:7]) < 12:
+        avisos.append(f"a {linha} abriu em {inicio}, menos de um ano antes da festa: confira se ela funciona nos dias de carnaval")
 # Uma sigla dentro de um nome em maiúsculas perde as maiúsculas: vale conferir à mão.
 for oficial in sorted({bloco["nome"].strip(" .") for bloco in ordem}):
     if nome_do_bloco(oficial) != oficial:
