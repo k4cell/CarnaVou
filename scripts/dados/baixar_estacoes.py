@@ -1,4 +1,4 @@
-"""Baixa do OpenStreetMap (Overpass) as estações de metrô, trem e monotrilho da Grande SP, com as linhas.
+"""Baixa do OpenStreetMap (Overpass) as estações de metrô, trem e monotrilho da Grande SP, e o traçado das linhas.
 
 Uso: python -I baixar_estacoes.py arquivo_de_saida.json
 
@@ -6,6 +6,9 @@ As estações vêm das próprias linhas (as relações route=subway, train e mon
 cada linha, com o nome e o lugar. As paradas com o mesmo nome a menos de JUNTAR metros viram uma
 estação só, com todas as linhas que param ali (a Luz, por exemplo, tem quatro). É mais confiável que
 as etiquetas das estações, que no OpenStreetMap de São Paulo vêm marcadas de muitos jeitos.
+
+O traçado de cada linha são os trilhos da relação (sem as plataformas), simplificado (SIMPLIFICAR metros)
+para pesar pouco no mapa, com a cor que o OpenStreetMap dá para a linha (a mais comum entre os sentidos).
 
 Só entram as linhas que têm número ("Linha 9 - Esmeralda"): os expressos usam as mesmas estações. A
 data em que cada linha nova abriu fica em inauguracao-das-linhas.json, que o gerar_dados.py usa para
@@ -28,6 +31,8 @@ QUEM_PEDE = {"User-Agent": "CarnaVou (https://github.com/k4cell/CarnaVou)"}
 CAIXA = "-23.85,-46.86,-23.33,-46.33"
 # Paradas com o mesmo nome a menos disso são a mesma estação (as duas plataformas, ou duas linhas).
 JUNTAR = 800
+# Quanto o traçado pode se afastar dos trilhos de verdade, em metros, para ter menos pontos.
+SIMPLIFICAR = 5
 
 
 def perguntar(consulta):
@@ -63,6 +68,28 @@ def distancia_em_metros(a, b):
     return math.hypot(x, y)
 
 
+def simplificar(linha, tolerancia=SIMPLIFICAR):
+    """Douglas-Peucker: tira os pontos que ficam a menos de `tolerancia` metros do caminho."""
+    if len(linha) < 3:
+        return linha
+    inicio, fim = linha[0], linha[-1]
+    base = distancia_em_metros(inicio, fim)
+    maior, indice = 0, 0
+    for i in range(1, len(linha) - 1):
+        if base == 0:
+            d = distancia_em_metros(linha[i], inicio)
+        else:
+            # A distância do ponto até a reta entre o começo e o fim (área do triângulo / base).
+            a, b, c = distancia_em_metros(inicio, linha[i]), distancia_em_metros(linha[i], fim), base
+            semi = (a + b + c) / 2
+            d = 2 * math.sqrt(max(semi * (semi - a) * (semi - b) * (semi - c), 0)) / base
+        if d > maior:
+            maior, indice = d, i
+    if maior <= tolerancia:
+        return [inicio, fim]
+    return simplificar(linha[: indice + 1], tolerancia)[:-1] + simplificar(linha[indice:], tolerancia)
+
+
 def nome_da_linha(rota):
     """"Linha 9 - Esmeralda: Varginha ⇒ Osasco" vira "Linha 9-Esmeralda"; o que não for linha, None."""
     achado = re.match(r"Linha (\d+)\s*[-–]\s*([A-Za-zÀ-ú]+)", rota.get("name", ""))
@@ -73,14 +100,21 @@ if len(sys.argv) != 2:
     sys.exit("Uso: python -I baixar_estacoes.py arquivo_de_saida.json")
 resposta = perguntar(
     f'[out:json][timeout:180][bbox:{CAIXA}];rel["route"~"^(subway|train|monorail)$"]->.linhas;'
-    ".linhas out body;node(r.linhas);out;"
+    ".linhas out body;node(r.linhas);out;way(r.linhas);out geom;"
 )
 nos = {e["id"]: e for e in resposta["elements"] if e["type"] == "node"}
+vias = {e["id"]: e for e in resposta["elements"] if e["type"] == "way"}
+trilhos, cores = {}, {}  # linha -> {id da via}, linha -> [cores dos sentidos]
 paradas = []  # (nome, chave, [lng, lat], linha)
 for rota in (e for e in resposta["elements"] if e["type"] == "relation"):
     linha = nome_da_linha(rota["tags"])
     if not linha:
         continue
+    if rota["tags"].get("colour"):
+        cores.setdefault(linha, []).append(rota["tags"]["colour"].upper())
+    for membro in rota["members"]:
+        if membro["type"] == "way" and not membro["role"].startswith("platform") and membro["ref"] in vias:
+            trilhos.setdefault(linha, set()).add(membro["ref"])
     for membro in rota["members"]:
         no = nos.get(membro["ref"]) if membro["type"] == "node" and membro["role"].startswith("stop") else None
         if no and no.get("tags", {}).get("name"):
@@ -115,12 +149,37 @@ for estacao in estacoes:
         "ponto": [round(sum(p[0] for p in pontos) / len(pontos), 5), round(sum(p[1] for p in pontos) / len(pontos), 5)],
     })
 saida.sort(key=lambda e: (chave(e["nome"]), e["ponto"]))
+linhas = []
+for linha in sorted(trilhos, key=numero):
+    tracado = []
+    for id_da_via in sorted(trilhos[linha]):
+        pontos = [[round(p["lon"], 5), round(p["lat"], 5)] for p in vias[id_da_via].get("geometry", [])]
+        if len(pontos) > 1:
+            tracado.append(simplificar(pontos))
+    todas = cores.get(linha, [])
+    cor = max(sorted(set(todas)), key=todas.count) if todas else None
+    if not cor or not re.fullmatch(r"#[0-9A-F]{6}", cor):
+        sys.exit(f"A {linha} está sem cor no OpenStreetMap ({cor}).")
+    linhas.append({"linha": linha, "cor": cor, "tracado": tracado})
 documento = {
-    "fonte": "© OpenStreetMap contributors (ODbL), pela Overpass API: as paradas das linhas de metrô, trem e monotrilho",
+    "fonte": "© OpenStreetMap contributors (ODbL), pela Overpass API: as paradas e os trilhos das linhas de metrô, trem e monotrilho",
     "baixado_em": datetime.date.today().isoformat(),
     "estacoes": saida,
+    "linhas": linhas,
 }
 with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as arquivo:
-    json.dump(documento, arquivo, ensure_ascii=False, indent=1)
+    # Uma estação ou um trecho de trilho por linha: dá para ler e não pesa tanto quanto com recuo em tudo.
+    arquivo.write("{\n")
+    arquivo.write(f' "fonte": {json.dumps(documento["fonte"], ensure_ascii=False)},\n')
+    arquivo.write(f' "baixado_em": {json.dumps(documento["baixado_em"])},\n')
+    arquivo.write(' "estacoes": [\n  ')
+    arquivo.write(",\n  ".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in saida))
+    arquivo.write('\n ],\n "linhas": [\n')
+    arquivo.write(",\n".join(
+        f'  {{"linha":{json.dumps(l["linha"], ensure_ascii=False)},"cor":"{l["cor"]}","tracado":[\n   '
+        + ",\n   ".join(json.dumps(t, separators=(",", ":")) for t in l["tracado"]) + "\n  ]}"
+        for l in linhas
+    ))
+    arquivo.write("\n ]\n}")
     arquivo.write("\n")
-print(len(saida), "estações;", len({l for e in saida for l in e["linhas"]}), "linhas")
+print(len(saida), "estações;", len(linhas), "linhas;", sum(len(t) for l in linhas for t in l["tracado"]), "pontos de trilho")

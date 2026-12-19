@@ -5,8 +5,8 @@ O estilo é só o desenho: os pedaços do mapa e as letras são nossos e ficam n
 "positron" está em https://github.com/openmaptiles/positron-gl-style.
 
 Pinta o mapa de lilás (as cores da marca), tira o que uma cidade não precisa (fronteiras,
-países, aeroportos, geleiras), põe as estações de metrô e de trem e grava o resultado em
-app/public/mapa/estilo-carnavou.json.
+países, aeroportos, geleiras), põe as linhas e as estações de metrô e de trem, cada linha na cor
+dela, e grava o resultado em app/public/mapa/estilo-carnavou.json.
 
 Para pesar menos, o mapa não usa o sprite (a imagem com os ícones, uns
 120 kB) e usa uma letra só, a normal: a itálica (uns 46 kB) e o negrito não são baixados.
@@ -161,46 +161,53 @@ def usar_o_nosso_mapa(estilo: dict) -> None:
         if "text-field" in layout:
             layout["text-field"] = nome_em_letras_latinas(layout["text-field"])
 
-# As estações de metrô e de trem (CPTM), de perto (zoom 13 em diante): uma bolinha escura com "M"
-# (metrô) ou "T" (trem) e o nome embaixo. Vêm do próprio mapa da OpenFreeMap (camada "poi"), sem
-# nada a mais para baixar. Ficam por último, para o nome ganhar dos nomes das ruas quando não cabe
-# tudo.
-_ESTACAO = {
-    "source": "openmaptiles",
-    "source-layer": "poi",
-    "minzoom": 13,
-    "filter": ["all", ["==", ["get", "class"], "railway"], ["match", ["get", "subclass"], ["subway", "station"], True, False]],
+# As linhas de metrô, trem e monotrilho, cada uma na cor dela, como no mapa do metrô, e as estações.
+# Vêm de app/public/mapa/metro-e-trem.json, que o scripts/dados/gerar_dados.py grava a partir do
+# OpenStreetMap (com a cor que ele dá para cada linha), e que o app baixa só quando o mapa abre.
+METRO_E_TREM = "guardado://mapa/metro-e-trem.json"
+# A linha vai aparecendo com o zoom: clarinha de longe, mais forte e mais grossa de perto, sempre um pouco
+# transparente, para não esconder as ruas. Fica embaixo dos nomes das ruas.
+LINHAS = {
+    "id": "metro-e-trem-linhas",
+    "type": "line",
+    "source": "metro-e-trem",
+    "minzoom": 10,
+    "filter": ["has", "linha"],
+    "layout": {"line-join": "round", "line-cap": "round"},
+    "paint": {
+        "line-color": ["get", "cor"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 13, 3, 16, 6],
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.25, 12, 0.5, 14, 0.75],
+    },
 }
+# As estações, de perto (zoom 12 em diante): uma bolinha branca com a borda na cor da linha (escura na
+# estação de baldeação, que tem mais de uma linha) e, do zoom 13, o nome embaixo. Ficam por último, para o
+# nome ganhar dos nomes das ruas quando não cabe tudo.
+_ESTACAO = {"source": "metro-e-trem", "filter": ["has", "nome"]}
 ESTACOES = [
     {
         **_ESTACAO,
         "id": "estacoes-ponto",
         "type": "circle",
-        "paint": {"circle-radius": 8, "circle-color": COR["texto"], "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5},
-    },
-    {
-        **_ESTACAO,
-        "id": "estacoes-letra",
-        "type": "symbol",
-        "layout": {
-            "text-field": ["match", ["get", "subclass"], "subway", "M", "T"],
-            "text-font": LETRA,
-            "text-size": 11,
-            "text-allow-overlap": True,
-            "text-ignore-placement": True,
+        "minzoom": 12,
+        "paint": {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3, 15, 6.5],
+            "circle-color": COR["via"],
+            "circle-stroke-color": ["case", ["has", "baldeacao"], COR["texto"], ["get", "cor"]],
+            "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 15, 3],
         },
-        "paint": {"text-color": "#ffffff"},
     },
     {
         **_ESTACAO,
         "id": "estacoes-nome",
         "type": "symbol",
+        "minzoom": 13,
         "layout": {
-            "text-field": ["coalesce", ["get", "name"], ""],
+            "text-field": ["get", "nome"],
             "text-font": LETRA,
             "text-size": 12,
             "text-anchor": "top",
-            "text-offset": [0, 0.9],
+            "text-offset": [0, 0.7],
             "text-max-width": 8,
         },
         "paint": {"text-color": COR["texto"], "text-halo-color": COR["halo"], "text-halo-width": 1.5},
@@ -229,7 +236,11 @@ def main() -> None:
             layout["text-font"] = LETRA
         camadas.append(camada)
 
+    # As linhas entram antes da primeira camada de nomes; as estações, por último.
+    primeiro_nome = next(i for i, camada in enumerate(camadas) if camada["type"] == "symbol")
+    camadas.insert(primeiro_nome, LINHAS)
     camadas.extend(ESTACOES)
+    estilo["sources"]["metro-e-trem"] = {"type": "geojson", "data": METRO_E_TREM}
 
     estilo["layers"] = camadas
     estilo["name"] = "CarnaVou"

@@ -4,7 +4,8 @@ import { enderecoNoSite } from './maplibre';
 
 /**
  * O mapa é nosso: os pedaços e as letras ficam no próprio site, em `mapa/pedacos/` e `mapa/letras/`
- * (gerados por scripts/mapa/gerar-pedacos-do-mapa.py). O estilo chama esses arquivos com este
+ * (gerados por scripts/mapa/gerar-pedacos-do-mapa.py), assim como as linhas de metrô e trem
+ * (`mapa/metro-e-trem.json`, gravado pelo scripts/dados/gerar_dados.py). O estilo chama esses arquivos com este
  * endereço de mentira ("guardado://mapa/pedacos/14/6068/9286.pbf") por dois motivos: o site pode
  * morar numa pasta (no GitHub Pages, /CarnaVou/), e o MapLibre pede os pedaços de dentro de um
  * worker, que o service worker não vê. Com o endereço de mentira, quem baixa é a página, a partir
@@ -23,5 +24,6 @@ export const baixarPedaco: AddProtocolAction = async (pedido, controle) => {
   if (!resposta.ok) {
     throw new Error(`Não consegui baixar ${caminho} (${resposta.status}).`);
   }
-  return { data: await resposta.arrayBuffer() };
+  // As linhas de metrô e trem são um GeoJSON: o MapLibre recebe o objeto já lido.
+  return { data: pedido.type === 'json' ? await resposta.json() : await resposta.arrayBuffer() };
 };

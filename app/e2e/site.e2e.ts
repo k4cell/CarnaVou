@@ -86,8 +86,11 @@ test('um cartão abre a página do bloco, com os dados de evento, e a seta volta
 test('o mapa abre e desenha o mapa guardado no site', async ({ page }) => {
   const erros = anotarErros(page);
   const pedaco = page.waitForResponse((resposta) => /\/mapa\/pedacos\/\d+\/\d+\/\d+\.pbf$/.test(resposta.url()) && resposta.ok());
+  // As linhas de metrô e trem, que o estilo desenha por cima das ruas.
+  const linhas = page.waitForResponse((resposta) => /\/mapa\/metro-e-trem\.json$/.test(resposta.url()) && resposta.ok());
   await page.goto('mapa');
   await pedaco;
+  await linhas;
   await expect(page.locator('app-mapa-base canvas')).toBeVisible();
   await expect(page.locator('.mapa-carregando')).toHaveCount(0);
   await expect(page.locator('.mapa-erro')).toHaveCount(0);

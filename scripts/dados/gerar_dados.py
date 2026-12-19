@@ -1,4 +1,5 @@
-"""Gera os dados do app (locais.ts, blocos.ts, itinerarios.ts, pontos-dos-blocos.ts e estacoes-dos-blocos.ts).
+"""Gera os dados do app (locais.ts, blocos.ts, itinerarios.ts, pontos-dos-blocos.ts e estacoes-dos-blocos.ts)
+e as linhas de metrô e trem do mapa (app/public/mapa/metro-e-trem.json).
 
 Uso: python -I gerar_dados.py pasta_do_ano pasta_dos_dados_do_app
 (o atualizar.py roda este script junto com os outros; normalmente é só ele que se usa)
@@ -19,7 +20,7 @@ Da pasta do ano (scripts/dados/2026, por exemplo) vêm:
   só quando uma fonte escreve assim. O id do bloco continua vindo do nome oficial.
 - pinos-conferidos.json (se tiver): os pinos que eu conferi à mão na ferramenta (conferir_pinos.py).
   Valem por cima do que o tracar.py achou e nenhum script apaga.
-- estacoes.json (se tiver): as estações de metrô, trem e monotrilho, com as linhas (baixar_estacoes.py).
+- estacoes.json (se tiver): as estações de metrô, trem e monotrilho e o traçado das linhas (baixar_estacoes.py).
 E de scripts/dados vêm seguidores.json, os seguidores no Instagram de cada artista, para ordenar por
 fama, e inauguracao-das-linhas.json, o dia em que cada linha nova abriu. Eles valem para todos os anos.
 
@@ -196,7 +197,8 @@ artistas = {nome: dados for nome, dados in ler(f"{design}/seguidores.json").item
 seguidores = {nome: dados["seguidores"] for nome, dados in artistas.items()}
 # O perfil de cada artista no Instagram (sem o @), para a página do bloco levar até ele.
 perfis = {nome: dados["perfil"] for nome, dados in artistas.items() if dados.get("perfil")}
-estacoes = ler(f"{pasta_do_ano}/estacoes.json", {"estacoes": []})["estacoes"]
+metro_e_trem = ler(f"{pasta_do_ano}/estacoes.json", {"estacoes": [], "linhas": []})
+estacoes = metro_e_trem["estacoes"]
 inauguracao = {d["linha"]: d["inicio"] for d in ler(f"{design}/inauguracao-das-linhas.json")["linhas"]}
 
 
@@ -524,6 +526,24 @@ for identificador, perto in estacoes_do_bloco.items():
     linhas.append(f"  {ts(identificador)}: [{', '.join(f'[{i}, {metros}]' for i, metros in perto)}],")
 linhas += ["};", ""]
 open(f"{pasta}/estacoes-dos-blocos.ts", "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
+
+# ------------------------------------------------------------------ as linhas de metrô e trem do mapa
+# Um GeoJSON que o estilo do mapa desenha (scripts/mapa/gerar-estilo-do-mapa.py): o traçado de cada linha
+# na cor dela e as estações, com as mesmas regras da página do bloco (só o que já funcionava no primeiro
+# dia de festa). A estação de baldeação (mais de uma linha) fica marcada, para ganhar outro desenho.
+cor_da_linha = {l["linha"]: l["cor"] for l in metro_e_trem["linhas"]}
+pecas = []
+for linha in metro_e_trem["linhas"]:
+    if inauguracao.get(linha["linha"], "") <= primeiro_dia:
+        pecas.append({"type": "Feature", "properties": {"linha": linha["linha"], "cor": linha["cor"]},
+                      "geometry": {"type": "MultiLineString", "coordinates": linha["tracado"]}})
+for estacao in abertas:
+    pecas.append({"type": "Feature",
+                  "properties": {"nome": estacao["nome"], "cor": cor_da_linha.get(estacao["linhas"][0], "#000000"),
+                                 **({"baldeacao": 1} if len(estacao["linhas"]) > 1 else {})},
+                  "geometry": {"type": "Point", "coordinates": estacao["ponto"]}})
+with open(os.path.join(projeto, "app", "public", "mapa", "metro-e-trem.json"), "w", encoding="utf-8", newline="\n") as arquivo:
+    json.dump({"type": "FeatureCollection", "features": pecas}, arquivo, ensure_ascii=False, separators=(",", ":"))
 
 print(len(lugares), "lugares;", len(ordem), "blocos;", len(trajeto_do_bloco), "com ponto;", len(trajetos), "trajetos diferentes")
 print("com artistas:", sum(1 for b in ordem if atracoes_do(b)), "· destaques sem artista:", sum(1 for b in ordem if destaque(b) and not atracoes_do(b)),

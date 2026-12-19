@@ -1,4 +1,5 @@
 import arquivoDeCorrecoes from '../../../public/correcoes.json';
+import metroETrem from '../../../public/mapa/metro-e-trem.json';
 import { linksQueNaoExistem } from '../guia/links-do-guia';
 import { estaNaGrandeSP } from '../mapa/limites';
 import { BLOCOS } from './blocos';
@@ -50,6 +51,20 @@ describe('os dados que vão para o ar', () => {
     expect(problemas).toEqual([]);
     // Quase todo bloco do centro tem metrô perto: se muitos ficarem sem, a lista das estações veio errada.
     expect(Object.keys(ESTACOES_DO_BLOCO).length).toBeGreaterThan(BLOCOS.filter((bloco) => trajetoDoBloco(bloco.id)).length / 2);
+  });
+
+  it('o mapa tem as linhas de metrô e trem, cada uma com a cor dela, e as mesmas estações da página do bloco', () => {
+    const pecas = metroETrem.features as { properties: Record<string, unknown>; geometry: { type: string } }[];
+    const linhas = pecas.filter((peca) => 'linha' in peca.properties);
+    const estacoes = pecas.filter((peca) => 'nome' in peca.properties);
+    expect(linhas.length).toBeGreaterThanOrEqual(10);
+    expect(estacoes.length).toBeGreaterThan(100);
+    for (const peca of pecas) {
+      expect(String(peca.properties['cor'])).toMatch(/^#[0-9A-F]{6}$/);
+    }
+    expect(linhas.every((peca) => peca.geometry.type === 'MultiLineString')).toBe(true);
+    const nomes = new Set(estacoes.map((peca) => peca.properties['nome']));
+    expect(ESTACOES.map(([nome]) => nome).filter((nome) => !nomes.has(nome))).toEqual([]);
   });
 
   it('os links do guia levam a lugares que existem nos dados', () => {

@@ -25,6 +25,13 @@ describe('os arquivos do mapa', () => {
     expect(baixar.mock.calls[0]).toEqual([new URL('mapa/letras/noto-sans/0-255.pbf', document.baseURI).href, expect.anything()]);
   });
 
+  it('as linhas de metrô e trem vêm do site, já lidas', async () => {
+    const baixar = baixarCom(new Response('{"type":"FeatureCollection","features":[]}'));
+    const resposta = await baixarPedaco({ url: 'guardado://mapa/metro-e-trem.json', type: 'json' }, new AbortController());
+    expect(baixar.mock.calls[0]).toEqual([new URL('mapa/metro-e-trem.json', document.baseURI).href, expect.anything()]);
+    expect(resposta.data).toEqual({ type: 'FeatureCollection', features: [] });
+  });
+
   it('um pedaço que não existe é um pedaço vazio', async () => {
     baixarCom(new Response('', { status: 404 }));
     const resposta = await baixarPedaco({ url: 'guardado://mapa/pedacos/14/1/2.pbf' }, new AbortController());
