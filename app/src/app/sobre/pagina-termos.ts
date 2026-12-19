@@ -13,7 +13,8 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
 
     <h3 class="secao">O que é o CarnaVou</h3>
     <p>
-      Um serviço gratuito de informação sobre o carnaval de rua de São Paulo, ainda em versão de teste.
+      Um serviço gratuito de informação sobre o carnaval de rua de São Paulo. Enquanto a lista oficial do
+      próximo carnaval não sai, o app mostra os blocos do último.
       Ao usar o app, você concorda com estes termos.
     </p>
 

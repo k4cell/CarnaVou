@@ -39,28 +39,28 @@ describe('App', () => {
     expect(compiled.querySelector('h1 img[alt="CarnaVou"]')).not.toBeNull();
   });
 
-  it('avisa no cabeçalho de toda página, numa linha só, que é uma versão de teste, com o ano dos dados', async () => {
+  it('avisa no cabeçalho de toda página, numa linha só, de que carnaval são os blocos', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const aviso = compiled.querySelector('header app-aviso-de-teste');
-    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(/^Teste Blocos de 2026/);
+    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(/^Carnaval 2026/);
   });
 
-  it('põe a data de teste no mesmo aviso, quando "hoje" não vem do relógio do celular', async () => {
+  it('põe o dia que o app mostra no mesmo aviso, quando "hoje" não vem do relógio do celular', async () => {
     // Sem nada no endereço, vale a data de demonstração do app: domingo, 8/2/2026, meio-dia.
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const aviso = (fixture.nativeElement as HTMLElement).querySelector('header app-aviso-de-teste');
-    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Teste Blocos de 2026 · hoje é dom, 8/2/2026, 12h');
+    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Carnaval 2026 como se hoje fosse dom, 8/2, 12h');
   });
 
-  it('não põe a data de teste quando é o relógio de verdade', async () => {
+  it('não põe o dia quando é o relógio de verdade', async () => {
     TestBed.overrideProvider(DATA_DE_DEMONSTRACAO, { useValue: null });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const aviso = (fixture.nativeElement as HTMLElement).querySelector('header app-aviso-de-teste');
-    expect(aviso?.textContent).not.toContain('hoje é');
+    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Carnaval 2026');
   });
 
   describe('a seta de voltar, no canto do cabeçalho', () => {

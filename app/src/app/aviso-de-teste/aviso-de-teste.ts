@@ -5,19 +5,18 @@ import { BLOCOS } from '../dados/blocos';
 import { dataPorExtenso, formatarHora } from '../dados/formato';
 import { Relogio } from '../relogio/relogio';
 
-/** O ano dos dados de teste, tirado dos próprios blocos (hoje, 2026). */
+/** O ano dos blocos, tirado dos próprios dados (hoje, 2026). */
 const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
 
 /**
- * O aviso de que o site é uma versão de teste: os blocos são de um carnaval que já passou. É uma
- * linha fina no cabeçalho, em todas as páginas (quem chega por um link cai direto num lugar ou num
- * bloco), e diz também a data de teste quando "hoje" não vem do relógio do celular. Sai quando
- * vierem os dados de 2027.
+ * O aviso de que os blocos são de um carnaval que já passou: "Carnaval 2026", numa linha fina no
+ * cabeçalho, em todas as páginas (quem chega por um link cai direto num lugar ou num bloco). Quando
+ * "hoje" não vem do relógio do celular, diz também o dia que o app está mostrando, como se fosse hoje.
  */
 @Component({
   selector: 'app-aviso-de-teste',
   template: `<p class="aviso">
-    <span class="selo-teste">Teste</span> Blocos de {{ ano }}@if (dataDeTeste(); as data) {<span class="data"> · {{ data }}</span>}
+    <span class="selo-do-ano">Carnaval {{ ano }}</span>@if (dataDeTeste(); as data) {<span class="data"> como se hoje fosse {{ data }}</span>}
   </p>`,
   styles: `
     .aviso {
@@ -30,7 +29,7 @@ const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
     }
 
     // Amarelo só como fundo, com texto escuro.
-    .selo-teste {
+    .selo-do-ano {
       margin-right: 4px;
       padding: 1px 6px;
       border-radius: 4px;
@@ -49,8 +48,8 @@ export class AvisoDeTeste {
   protected readonly ano = ANO_DOS_DADOS;
 
   /**
-   * "sáb, 7/2/2026, 12h": só aparece quando a data não vem do relógio do celular. O ano fica à
-   * vista, para ninguém achar que é o carnaval que vem.
+   * "sáb, 7/2, 12h": só aparece quando a data não vem do relógio do celular. O ano fica à vista no
+   * selo, para ninguém achar que é o carnaval que vem.
    */
   protected readonly dataDeTeste = computed(() => {
     const agora = this.relogio.agora();
@@ -58,7 +57,6 @@ export class AvisoDeTeste {
       return '';
     }
     const semana = dataPorExtenso(diaIso(agora)).split(',')[0].slice(0, 3).toLowerCase();
-    const data = `${agora.getDate()}/${agora.getMonth() + 1}/${agora.getFullYear()}`;
-    return `hoje é ${semana}, ${data}, ${formatarHora(horaIso(agora))}`;
+    return `${semana}, ${agora.getDate()}/${agora.getMonth() + 1}, ${formatarHora(horaIso(agora))}`;
   });
 }
