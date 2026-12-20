@@ -133,6 +133,27 @@ describe('Localizacao', () => {
       expect(localizacao.estado()).toBe('sem-sinal');
     });
 
+    it('sem o GPS a tempo, tenta uma vez a posição aproximada (Wi-Fi e rede do celular)', async () => {
+      const { localizacao, falsa } = criar({ resposta: { erro: 3 } });
+      const aproximada = { ok: { lat: -23.56, lng: -46.65, precisao: 900 } } satisfies Resposta;
+      // O GPS não responde a tempo; a posição aproximada vem.
+      const pedir = falsa.api.getCurrentPosition.bind(falsa.api);
+      falsa.api.getCurrentPosition = (sucesso, erro, opcoes) => {
+        falsa.responder(opcoes?.enableHighAccuracy ? { erro: 3 } : aproximada);
+        pedir(sucesso, erro, opcoes);
+      };
+      await localizacao.procurar();
+      expect(falsa.chamadas.map((opcoes) => opcoes.enableHighAccuracy)).toEqual([true, false]);
+      expect(localizacao.estado()).toBe('ligada');
+      expect(localizacao.posicao()).toEqual(aproximada.ok);
+    });
+
+    it('quando a pessoa diz não, não tenta de novo', async () => {
+      const { localizacao, falsa } = criar({ resposta: { erro: 1 } });
+      await localizacao.procurar();
+      expect(falsa.chamadas.length).toBe(1);
+    });
+
     it('vira "sem sinal" quando demora demais', async () => {
       const { localizacao } = criar({ resposta: { erro: 3 } });
       await localizacao.procurar();

@@ -10,8 +10,12 @@ const DIAS_SEM_AVISAR = 7;
 /** O aviso aparece 10 segundos depois de o app carregar. */
 const ESPERA = 10_000;
 
-/** O jeito de instalar: o botão do próprio navegador (Android) ou o passo a passo do iPhone. */
-export type JeitoDeInstalar = 'botao' | 'iphone';
+/**
+ * O jeito de instalar: o botão do próprio navegador (Android), o passo a passo do iPhone ou, no
+ * navegador de dentro de outro app (Instagram, TikTok…), que não instala, abrir antes no Safari ou no
+ * Chrome.
+ */
+export type JeitoDeInstalar = 'botao' | 'iphone' | 'abrir-no-safari' | 'abrir-no-chrome';
 
 /** O pedido de instalar que o Chrome do Android entrega ao site (o `beforeinstallprompt`). */
 interface PedidoDeInstalar extends Event {
@@ -97,6 +101,8 @@ export class Instalacao {
     }
     if (this.pedido) {
       this.aviso.set('botao');
+    } else if (this.aparelho.dentroDeOutroApp) {
+      this.aviso.set(this.aparelho.ehIphone ? 'abrir-no-safari' : 'abrir-no-chrome');
     } else if (this.aparelho.ehIphone) {
       this.aviso.set('iphone');
     }

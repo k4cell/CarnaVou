@@ -25,7 +25,7 @@ describe('O convite para instalar o app', () => {
     await TestBed.configureTestingModule({
       imports: [AvisoDeInstalar],
       providers: [
-        { provide: APARELHO, useValue: { instalado: false, ehIphone: false, ...aparelho } },
+        { provide: APARELHO, useValue: { instalado: false, ehIphone: false, dentroDeOutroApp: false, ...aparelho } },
         { provide: SwUpdate, useValue: { isEnabled: false } },
       ],
     }).compileComponents();
@@ -142,6 +142,33 @@ describe('O convite para instalar o app', () => {
     await atualizar();
     expect(tela.querySelector('.convite')).toBeNull();
     expect(Number(localStorage.getItem(CHAVE))).toBeGreaterThan(0);
+  });
+
+  it('no iPhone, o caminho começa pelo ⋯ do Safari (iOS 26), com a dica de abrir no Safari', async () => {
+    const { instalacao, tela, atualizar } = await montar({ ehIphone: true });
+    instalacao.iniciar();
+    await vi.advanceTimersByTimeAsync(10_000);
+    await atualizar();
+    const texto = tela.querySelector('.convite')?.textContent ?? '';
+    expect(texto).toContain('⋯');
+    expect(texto).toContain('Role para baixo');
+    expect(texto).toContain('Abra o carnavou.app direto no Safari');
+  });
+
+  it('no navegador de dentro de outro app, manda abrir no Safari (iPhone) ou no Chrome (Android)', async () => {
+    const iphone = await montar({ ehIphone: true, dentroDeOutroApp: true });
+    iphone.instalacao.iniciar();
+    await vi.advanceTimersByTimeAsync(10_000);
+    await iphone.atualizar();
+    expect(iphone.tela.querySelector('.convite')?.textContent).toContain('Abrir no Safari');
+    expect(iphone.tela.querySelector('.convite')?.textContent).not.toContain('Adicionar à Tela de Início');
+
+    TestBed.resetTestingModule();
+    const android = await montar({ dentroDeOutroApp: true });
+    android.instalacao.iniciar();
+    await vi.advanceTimersByTimeAsync(10_000);
+    await android.atualizar();
+    expect(android.tela.querySelector('.convite')?.textContent).toContain('Abrir no Chrome');
   });
 
   it('não aparece para quem já instalou, nem num navegador que não sabe instalar', async () => {

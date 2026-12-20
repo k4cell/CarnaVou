@@ -83,7 +83,7 @@ describe('PaginaMapa', () => {
         provideRouter([]),
         { provide: CARREGAR_MAPLIBRE, useValue: () => Promise.resolve(falso.biblioteca) },
         { provide: GEOLOCALIZACAO, useValue: celular.semLocalizacao ? null : geo.api },
-        { provide: APARELHO, useValue: { ehIphone: !!celular.iphone, instalado: !!celular.iphone?.instalado } },
+        { provide: APARELHO, useValue: { ehIphone: !!celular.iphone, instalado: !!celular.iphone?.instalado, dentroDeOutroApp: false } },
         {
           provide: CONSULTAR_PERMISSAO,
           useValue: async () => {

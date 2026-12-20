@@ -27,6 +27,14 @@ type Geolocalizacao = Pick<Geolocation, 'getCurrentPosition'>;
 
 const PERMISSAO_NEGADA = 1;
 
+/** Primeiro, a posição do GPS. */
+const POSICAO_PRECISA: PositionOptions = { enableHighAccuracy: true, timeout: 10_000, maximumAge: 10_000 };
+/**
+ * Sem o GPS a tempo (na multidão ou debaixo de prédio), vale a posição aproximada, do Wi-Fi e da
+ * rede do celular, que chega mais rápido.
+ */
+const POSICAO_APROXIMADA: PositionOptions = { enableHighAccuracy: false, timeout: 10_000, maximumAge: 60_000 };
+
 /** A localização do navegador. Fica nulo onde ela não existe (no servidor que gera as páginas, por exemplo). */
 export const GEOLOCALIZACAO = new InjectionToken<Geolocalizacao | null>('GEOLOCALIZACAO', {
   providedIn: 'root',
@@ -103,7 +111,10 @@ export class Localizacao {
     return permissao === 'granted' || permissao === 'denied' ? 'procurar' : 'explicar';
   }
 
-  /** Pede a posição ao celular, uma vez. É aqui que o aviso do celular aparece, na primeira vez. */
+  /**
+   * Pede a posição ao celular, uma vez (e, se o GPS não responder, mais uma, pela posição aproximada).
+   * É aqui que o aviso do celular aparece, na primeira vez.
+   */
   procurar(): Promise<void> {
     const api = this.api;
     if (!api) {
@@ -115,18 +126,24 @@ export class Localizacao {
     }
     this.estado.set('procurando');
     return new Promise((resolver) => {
-      api.getCurrentPosition(
-        ({ coords }) => {
-          this.posicao.set({ lat: coords.latitude, lng: coords.longitude, precisao: coords.accuracy });
-          this.estado.set('ligada');
-          resolver();
-        },
-        (erro) => {
-          this.estado.set(erro.code === PERMISSAO_NEGADA ? 'negada' : 'sem-sinal');
-          resolver();
-        },
-        { enableHighAccuracy: true, timeout: 15_000, maximumAge: 10_000 },
-      );
+      const pedir = (opcoes: PositionOptions) =>
+        api.getCurrentPosition(
+          ({ coords }) => {
+            this.posicao.set({ lat: coords.latitude, lng: coords.longitude, precisao: coords.accuracy });
+            this.estado.set('ligada');
+            resolver();
+          },
+          (erro) => {
+            if (erro.code !== PERMISSAO_NEGADA && opcoes === POSICAO_PRECISA) {
+              pedir(POSICAO_APROXIMADA);
+              return;
+            }
+            this.estado.set(erro.code === PERMISSAO_NEGADA ? 'negada' : 'sem-sinal');
+            resolver();
+          },
+          opcoes,
+        );
+      pedir(POSICAO_PRECISA);
     });
   }
 }

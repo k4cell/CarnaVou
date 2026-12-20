@@ -19,20 +19,31 @@ import { Instalacao } from './instalacao';
             <button type="button" class="agora-nao" (click)="instalacao.agoraNao()">Agora não</button>
             <button type="button" (click)="instalar()">Instalar</button>
           </div>
-        } @else {
+        } @else if (jeito === 'iphone') {
           <!-- No iPhone, a Apple não deixa o site se instalar: só pelo menu do navegador. -->
           <p>Para instalar o CarnaVou no iPhone:</p>
           <ol>
             <li>
-              Toque em Compartilhar
+              Toque em <strong>⋯</strong>, ao lado do endereço, e depois em Compartilhar
               <!-- O ícone de compartilhar do iPhone: Lucide (licença ISC). -->
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" />
               </svg>
-              (fica na barra do Safari ou no menu ⋯).
+              (no iPhone mais antigo, ele fica direto na barra).
             </li>
-            <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
+            <li>Role para baixo e escolha <strong>Adicionar à Tela de Início</strong>.</li>
           </ol>
+          <p class="dica">Não achou? Abra o carnavou.app direto no Safari.</p>
+          <div class="botoes">
+            <button type="button" (click)="instalacao.agoraNao()">Entendi</button>
+          </div>
+        } @else {
+          <!-- O navegador de dentro do Instagram, do TikTok etc. não instala: só o Safari ou o Chrome. -->
+          <p>
+            Para instalar o CarnaVou, abra no {{ jeito === 'abrir-no-safari' ? 'Safari' : 'Chrome' }}: toque em
+            <strong>{{ jeito === 'abrir-no-safari' ? '⋯' : '⋮' }}</strong>, no canto da tela, e escolha
+            <strong>Abrir no {{ jeito === 'abrir-no-safari' ? 'Safari' : 'Chrome' }}</strong> (ou "Abrir no navegador").
+          </p>
           <div class="botoes">
             <button type="button" (click)="instalacao.agoraNao()">Entendi</button>
           </div>
@@ -52,6 +63,12 @@ import { Instalacao } from './instalacao';
     ol {
       margin: 0;
       line-height: 1.4;
+    }
+
+    .dica {
+      margin-top: 4px;
+      font-size: 0.875rem;
+      opacity: 0.85;
     }
 
     ol {

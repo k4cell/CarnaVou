@@ -296,7 +296,7 @@ describe('Destaques', () => {
       const tela = await renderizar(SABADO_14H, true, [
         { provide: GEOLOCALIZACAO, useValue: geo.api },
         { provide: CONSULTAR_PERMISSAO, useValue: async () => permissao },
-        { provide: APARELHO, useValue: { ehIphone: false, instalado: false } },
+        { provide: APARELHO, useValue: { ehIphone: false, instalado: false, dentroDeOutroApp: false } },
       ]);
       const botao = () => tela.tela.querySelector<HTMLButtonElement>('.perto')!;
       return { ...tela, geo, botao };
