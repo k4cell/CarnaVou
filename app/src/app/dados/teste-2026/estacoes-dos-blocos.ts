@@ -112,3 +112,15 @@ export const ESTACOES_DO_BLOCO: Readonly<Record<string, readonly (readonly [numb
   'bloco-turminha-do-bem': [[18, 480]],
   'bloco-afro-da-vovo-zulma': [[19, 210]],
 };
+
+/** A cor de cada linha, a mesma do mapa (a que o OpenStreetMap dá para ela), para grifar o nome da linha. */
+export const CORES_DAS_LINHAS: Readonly<Record<string, string>> = {
+  'Linha 1-Azul': '#1266AF',
+  'Linha 2-Verde': '#008162',
+  'Linha 3-Vermelha': '#D9001C',
+  'Linha 4-Amarela': '#FFD500',
+  'Linha 5-Lilás': '#9200C3',
+  'Linha 7-Rubi': '#A8034F',
+  'Linha 9-Esmeralda': '#00A88E',
+  'Linha 12-Safira': '#1C146B',
+};

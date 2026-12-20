@@ -54,7 +54,7 @@ describe('PaginaBloco', () => {
     function estacoesDe(tela: HTMLElement) {
       return Array.from(tela.querySelectorAll('.estacao')).map((estacao) => [
         estacao.querySelector('.nome-da-estacao')?.textContent,
-        estacao.querySelector('.linhas')?.textContent,
+        Array.from(estacao.querySelectorAll('.linha'), (linha) => linha.textContent).join(' e '),
         estacao.querySelector('.distancia')?.textContent,
       ]);
     }
@@ -66,6 +66,9 @@ describe('PaginaBloco', () => {
         ['Estação República', 'Linha 3-Vermelha e Linha 4-Amarela', '120 m, uns 2 min a pé'],
         ['Estação Anhangabaú', 'Linha 3-Vermelha', '570 m, uns 10 min a pé'],
       ]);
+      // Cada linha grifada na cor dela, a mesma do mapa.
+      const linhas = Array.from(tela.querySelectorAll<HTMLElement>('.estacao:first-child .linha'));
+      expect(linhas.map((linha) => linha.style.getPropertyValue('--cor-da-linha'))).toEqual(['#D9001C', '#FFD500']);
     });
 
     it('com o ponto aproximado, a distância é "cerca de"', async () => {
@@ -85,13 +88,10 @@ describe('PaginaBloco', () => {
     expect(tela.querySelector('app-copiar-link button')?.textContent).toContain('Copiar link');
   });
 
-  it('mostra o dia, o lugar e o horário do bloco', async () => {
+  it('mostra o dia e o horário do bloco numa linha só', async () => {
     const tela = await renderizar('ibirapuera', 'agrada-gregos');
-    const texto = tela.textContent ?? '';
     expect(tela.querySelector('h2')?.textContent).toContain('Agrada Gregos');
-    expect(texto).toContain('Sábado, 14 de fevereiro');
-    expect(texto).toContain('Parque Ibirapuera');
-    expect(texto).toContain('Concentração às 13h · desfile às 14h · termina às 18h');
+    expect(tela.querySelector('.horario')?.textContent).toBe('Sáb, 14/2 · concentração às 13h · desfile às 14h · termina às 18h');
   });
 
   describe('em que pé o bloco está', () => {
@@ -112,26 +112,26 @@ describe('PaginaBloco', () => {
       expect(tela.querySelector('.linha-do-nome .rolando')?.textContent).toBe('Rolando agora');
       expect(tela.querySelector('h2')?.textContent).toBe('Agrada Gregos');
       expect(horario(tela)?.getAttribute('data-selo')).toBe('agora');
-      expect(tela.textContent).toContain('Hoje, sábado, 14 de fevereiro');
+      expect(horario(tela)?.textContent).toBe('Hoje · concentração às 13h · desfile às 14h · termina às 18h');
     });
 
     it('ainda hoje: o horário em amarelo, sem o aviso', async () => {
       const tela = await renderizarAs(new Date(2026, 1, 14, 10, 0));
       expect(tela.querySelector('.rolando')).toBeNull();
       expect(horario(tela)?.getAttribute('data-selo')).toBe('em-breve');
-      expect(horario(tela)?.textContent).toContain('Concentração às 13h');
+      expect(horario(tela)?.textContent).toContain('Hoje · concentração às 13h');
     });
 
     it('já acabou hoje: o horário em cinza, dizendo que acabou', async () => {
       const tela = await renderizarAs(new Date(2026, 1, 14, 20, 0));
       expect(tela.querySelector('.rolando')).toBeNull();
       expect(horario(tela)?.getAttribute('data-selo')).toBe('acabou');
-      expect(horario(tela)?.textContent).toBe('Começou às 13h · acabou às 18h');
+      expect(horario(tela)?.textContent).toBe('Hoje · começou às 13h · acabou às 18h');
     });
 
     it('amanhã: diz "Amanhã" no dia e o horário fica sem cor', async () => {
       const tela = await renderizarAs(new Date(2026, 1, 13, 12, 0));
-      expect(tela.textContent).toContain('Amanhã, sábado, 14 de fevereiro');
+      expect(horario(tela)?.textContent).toContain('Amanhã · concentração às 13h');
       expect(horario(tela)?.hasAttribute('data-selo')).toBe(false);
     });
 
@@ -139,7 +139,7 @@ describe('PaginaBloco', () => {
       const tela = await renderizar('ibirapuera', 'agrada-gregos');
       expect(tela.querySelector('.rolando')).toBeNull();
       expect(horario(tela)?.hasAttribute('data-selo')).toBe(false);
-      expect(tela.textContent).not.toContain('Hoje,');
+      expect(horario(tela)?.textContent).toMatch(/^Sáb, 14\/2 · /);
     });
   });
 
@@ -201,7 +201,7 @@ describe('PaginaBloco', () => {
       definirCorrecoes([{ id: 'agrada-gregos', inicio: '07:00', desfile: '07:30', fim: '10:00' }]);
       const tela = await renderizar('ibirapuera', 'agrada-gregos');
       expect(tela.querySelector('.correcao')?.textContent).toContain('O horário mudou.');
-      expect(tela.querySelector('.horario')?.textContent).toContain('Concentração às 7h');
+      expect(tela.querySelector('.horario')?.textContent).toContain('concentração às 7h');
       expect(tela.querySelector('.ver-no-mapa')).not.toBeNull();
     });
 

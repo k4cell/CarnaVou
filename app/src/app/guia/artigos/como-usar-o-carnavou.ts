@@ -26,7 +26,7 @@ export const COMO_USAR_O_CARNAVOU: ConteudoDoArtigo = {
 
     titulo('A página do bloco'),
     paragrafo(
-      'Cada bloco tem a sua página, com o dia, o horário da concentração, do desfile e do fim, o lugar, o itinerário oficial e as atrações divulgadas, com o botão do Instagram de cada artista. De lá, **Ver no mapa** mostra o ponto de saída e o trajeto, e os botões de compartilhar e **Mandar no WhatsApp** mandam o bloco para o grupo com o dia, o horário e o lugar.',
+      'Cada bloco tem a sua página, com o itinerário oficial, as estações de metrô e trem mais perto da concentração (com a linha e o tempo a pé), o dia e o horário da concentração, do desfile e do fim e as atrações divulgadas, com o botão do Instagram de cada artista. De lá, **Ver no mapa** mostra o ponto de saída e o trajeto, e os botões de compartilhar e **Mandar no WhatsApp** mandam o bloco para o grupo com o dia, o horário e o lugar.',
     ),
 
     titulo('O mapa'),

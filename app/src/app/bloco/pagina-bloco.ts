@@ -9,7 +9,7 @@ import { acharBloco, acharLocal } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { faixaDoLocal } from '../dados/cores';
 import { estacoesPertoDoBloco } from '../dados/estacoes';
-import { dataPorExtenso, formatarHora, horariosDoBloco, textoDoHorario } from '../dados/formato';
+import { formatarHora, horariosDoBloco, partesDaData, textoDoHorario } from '../dados/formato';
 import { itinerarioDoBloco } from '../dados/itinerario';
 import { Atracao } from '../dados/tipos';
 import { trajetoDoBloco } from '../dados/trajetos';
@@ -19,7 +19,6 @@ import { enderecoCompleto } from '../divulgacao/endereco-do-site';
 import { BotaoFavorito } from '../favoritos/botao-favorito';
 import { tempoAPe, textoDaDistancia } from '../localizacao/distancia';
 import { Relogio } from '../relogio/relogio';
-import { ZonaTag } from '../zona/zona-tag';
 
 /** "A, B e C" */
 function juntarNomes(nomes: string[]): string {
@@ -45,7 +44,7 @@ function atracoesPorHorario(atracoes: Atracao[]): { hora: string; nomes: string 
 
 @Component({
   selector: 'app-pagina-bloco',
-  imports: [BotaoFavorito, CopiarLink, DadosAtualizados, RouterLink, ZonaTag],
+  imports: [BotaoFavorito, CopiarLink, DadosAtualizados, RouterLink],
   templateUrl: './pagina-bloco.html',
   styleUrl: './pagina-bloco.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -92,31 +91,27 @@ export class PaginaBloco {
     return momento === 'rolando' ? 'agora' : momento === 'antes' ? 'em-breve' : 'acabou';
   });
 
-  /** "Hoje, sábado, 14 de fevereiro", "Amanhã, domingo, 15 de fevereiro" ou só a data. */
-  protected readonly dia = computed(() => {
-    const bloco = this.achado();
-    if (!bloco) {
-      return '';
-    }
-    const extenso = dataPorExtenso(bloco.data);
-    const agora = this.relogio.agora();
-    const quando = !agora
-      ? ''
-      : bloco.data === diaIso(agora)
-        ? 'Hoje'
-        : bloco.data === diaIso(diaSeguinte(agora))
-          ? 'Amanhã'
-          : '';
-    return quando ? `${quando}, ${extenso.charAt(0).toLowerCase()}${extenso.slice(1)}` : extenso;
-  });
-
-  /** O horário completo e, depois que o bloco acabou, "Começou às 13h · acabou às 18h". */
+  /**
+   * O dia e o horário numa linha só: "Hoje · concentração às 13h · desfile às 14h · termina às 18h", com
+   * "Amanhã" ou a data curta ("Sáb, 14/2") nos outros dias. Depois que o bloco acabou, "Hoje · começou às
+   * 13h · acabou às 18h".
+   */
   protected readonly horario = computed(() => {
     const bloco = this.achado();
     if (!bloco) {
       return '';
     }
-    return this.situacao() === 'acabou' ? textoDoHorario(bloco, 'acabou') : horariosDoBloco(bloco);
+    const agora = this.relogio.agora();
+    const { semana } = partesDaData(bloco.data);
+    const [, mes, dia] = bloco.data.split('-').map(Number);
+    const quando =
+      agora && bloco.data === diaIso(agora)
+        ? 'Hoje'
+        : agora && bloco.data === diaIso(diaSeguinte(agora))
+          ? 'Amanhã'
+          : `${semana.charAt(0).toUpperCase()}${semana.slice(1)}, ${dia}/${mes}`;
+    const horas = this.situacao() === 'acabou' ? textoDoHorario(bloco, 'acabou') : horariosDoBloco(bloco);
+    return `${quando} · ${horas.charAt(0).toLowerCase()}${horas.slice(1)}`;
   });
 
   protected readonly resumo = computed(() => {
@@ -131,7 +126,7 @@ export class PaginaBloco {
       atracoes: atracoesPorHorario(bloco.atracoes),
       estacoes: estacoesPertoDoBloco(bloco.id).map((estacao) => ({
         nome: estacao.nome,
-        linhas: juntarNomes([...estacao.linhas]),
+        linhas: estacao.linhas,
         distancia: `${cerca}${textoDaDistancia(estacao.metros)}, ${tempoAPe(estacao.metros)}`,
       })),
     };

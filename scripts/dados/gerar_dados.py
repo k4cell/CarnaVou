@@ -524,6 +524,12 @@ linhas += ["];", "",
            "export const ESTACOES_DO_BLOCO: Readonly<Record<string, readonly (readonly [number, number])[]>> = {"]
 for identificador, perto in estacoes_do_bloco.items():
     linhas.append(f"  {ts(identificador)}: [{', '.join(f'[{i}, {metros}]' for i, metros in perto)}],")
+linhas += ["};", "",
+           "/** A cor de cada linha, a mesma do mapa (a que o OpenStreetMap dá para ela), para grifar o nome da linha. */",
+           "export const CORES_DAS_LINHAS: Readonly<Record<string, string>> = {"]
+cores_das_linhas = {l["linha"]: l["cor"] for l in metro_e_trem["linhas"]}
+for linha in sorted({linha for estacao in usadas for linha in estacao["linhas"]}, key=lambda l: int(re.search(r"\d+", l).group())):
+    linhas.append(f"  {ts(linha)}: {ts(cores_das_linhas[linha])},")
 linhas += ["};", ""]
 open(f"{pasta}/estacoes-dos-blocos.ts", "w", encoding="utf-8", newline="\n").write("\n".join(linhas))
 

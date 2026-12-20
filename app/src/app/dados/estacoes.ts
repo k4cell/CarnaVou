@@ -1,11 +1,18 @@
-import { ESTACOES, ESTACOES_DO_BLOCO } from './estacoes-dos-blocos';
+import { CORES_DAS_LINHAS, ESTACOES, ESTACOES_DO_BLOCO } from './estacoes-dos-blocos';
+
+/** Uma linha que passa na estação, com a cor dela (a mesma do mapa). */
+export interface LinhaDaEstacao {
+  /** "Linha 4-Amarela" */
+  nome: string;
+  /** "#FFD500" */
+  cor: string;
+}
 
 /** Uma estação de metrô, trem ou monotrilho perto de onde o bloco se concentra. */
 export interface EstacaoPerto {
   /** "Faria Lima-PagBank" */
   nome: string;
-  /** ["Linha 4-Amarela"] */
-  linhas: readonly string[];
+  linhas: readonly LinhaDaEstacao[];
   /** Em linha reta, da concentração até o meio da estação, de 10 em 10 metros. */
   metros: number;
 }
@@ -20,6 +27,6 @@ export interface EstacaoPerto {
 export function estacoesPertoDoBloco(blocoId: string): EstacaoPerto[] {
   return (ESTACOES_DO_BLOCO[blocoId] ?? []).map(([indice, metros]) => {
     const [nome, linhas] = ESTACOES[indice];
-    return { nome, linhas, metros };
+    return { nome, linhas: linhas.map((linha) => ({ nome: linha, cor: CORES_DAS_LINHAS[linha] })), metros };
   });
 }

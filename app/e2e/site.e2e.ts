@@ -123,13 +123,13 @@ test('relógio de verdade: a virada da meia-noite e o bloco começando e acaband
   // Dois minutos antes da meia-noite da véspera do bloco, em São Paulo.
   await pagina.clock.install({ time: new Date(emSaoPaulo(bloco.dia, '00:00').getTime() - 2 * MINUTO) });
   await pagina.goto(`${bloco.endereco}?hoje=relogio`);
-  const quando = pagina.locator('.quando-e-onde');
-  await expect(quando).toContainText('Amanhã,');
+  const quando = pagina.locator('.horario');
+  await expect(quando).toContainText('Amanhã ·');
   // Sem data de teste, o aviso do alto não diz data nenhuma.
   await expect(pagina.locator('app-aviso-de-teste .data')).toHaveCount(0);
 
   await pagina.clock.fastForward('03:00');
-  await expect(quando).toContainText('Hoje,');
+  await expect(quando).toContainText('Hoje ·');
 
   // Em segundo plano, o relógio anda sem o app ver; ao voltar, a hora se acerta na hora.
   await pagina.clock.setSystemTime(new Date(bloco.inicio.getTime() + MINUTO));
