@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
+import { ApplicationConfig, ErrorHandler, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
 import {
   PreloadAllModules,
   TitleStrategy,
@@ -13,10 +13,13 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { TituloEDescricao } from './divulgacao/titulo-e-descricao';
+import { RegistroDeErros } from './erros/registro-de-erros';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    // Os erros do app (e os que escapam para a janela) vão para o console e, no site, para o registro.
     provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: RegistroDeErros },
     // withComponentInputBinding: os pedaços do endereço (:local, :bloco) chegam como input().
     provideRouter(
       routes,

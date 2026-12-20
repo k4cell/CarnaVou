@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signa
 import { Router, RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
+import { Anuncio } from '../anuncios/anuncio';
 import { APARELHO } from '../aparelho/aparelho';
 import { Aba } from '../dados/agenda';
 import { NOMES_DAS_ZONAS } from '../dados/formato';
@@ -45,6 +46,7 @@ const DIA_DA_ABA: Record<Aba, string> = { hoje: 'de hoje', amanha: 'de amanhã',
     RouterLink,
     ZonaTag,
     AbasDoDia,
+    Anuncio,
     CartaoDaFase,
     DestaqueDoDia,
     ExplicacaoDaLocalizacao,

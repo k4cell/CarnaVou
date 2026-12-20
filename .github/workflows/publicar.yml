@@ -167,7 +167,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: wrangler.jsonc
+          sparse-checkout: |
+            wrangler.jsonc
+            worker/
           sparse-checkout-cone-mode: false
 
       - uses: actions/setup-node@v4

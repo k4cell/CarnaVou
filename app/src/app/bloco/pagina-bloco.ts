@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { Anuncio } from '../anuncios/anuncio';
 import { CopiarLink } from '../copiar-link/copiar-link';
 import { DadosAtualizados } from '../correcoes/dados-atualizados';
 import { TipoDoSelo, diaIso, diaSeguinte, momentoDoBloco } from '../dados/agenda';
@@ -44,7 +45,7 @@ function atracoesPorHorario(atracoes: Atracao[]): { hora: string; nomes: string 
 
 @Component({
   selector: 'app-pagina-bloco',
-  imports: [BotaoFavorito, CopiarLink, DadosAtualizados, RouterLink],
+  imports: [Anuncio, BotaoFavorito, CopiarLink, DadosAtualizados, RouterLink],
   templateUrl: './pagina-bloco.html',
   styleUrl: './pagina-bloco.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -2,6 +2,7 @@ import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { ANUNCIOS, ConfiguracaoDosAnuncios } from '../anuncios/anuncios';
 import { EMAIL_DE_CONTATO } from './contato';
 import { PaginaPrivacidade } from './pagina-privacidade';
 import { PaginaSobre } from './pagina-sobre';
@@ -64,6 +65,28 @@ describe('as páginas Sobre, Privacidade e Termos', () => {
       const tela = await renderizar(PaginaPrivacidade);
       expect(tela.textContent).toContain('"Onde estou"');
       expect(tela.textContent).toContain('não é guardada nem enviada');
+    });
+
+    it('conta o que vai no relatório de erro e o que não vai', async () => {
+      const tela = await renderizar(PaginaPrivacidade);
+      expect(tela.textContent).toContain('Quando o app dá erro');
+      expect(tela.textContent).toContain('não leva a sua localização, os seus favoritos nem o seu endereço');
+    });
+
+    it('com os anúncios desligados, não fala de anúncio', async () => {
+      const tela = await renderizar(PaginaPrivacidade);
+      expect(tela.textContent).not.toContain('AdSense');
+    });
+
+    it('com os anúncios ligados, explica o AdSense e tira o "nem propaganda" do resumo', async () => {
+      const ligados: ConfiguracaoDosAnuncios = { ligados: true, conta: 'ca-pub-1', bloco: '2', naoPersonalizados: true };
+      TestBed.configureTestingModule({ providers: [{ provide: ANUNCIOS, useValue: ligados }] });
+      const tela = await renderizar(PaginaPrivacidade);
+      const resumo = tela.querySelector('.resumo')?.textContent ?? '';
+      expect(resumo).not.toContain('propaganda');
+      expect(resumo).toContain('anúncios do Google');
+      expect(tela.textContent).toContain('não são personalizados');
+      expect(enderecos(tela)).toContain('https://policies.google.com/technologies/partner-sites?hl=pt-BR');
     });
 
     it('tem a data da última mudança e leva aos Termos', async () => {

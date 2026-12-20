@@ -1,11 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { ANUNCIOS } from '../anuncios/anuncios';
 import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } from './contato';
 
 /**
  * A política de privacidade (LGPD). Tem que dizer a verdade sobre o código: se o app passar a
- * guardar ou enviar algum dado, este texto muda antes, junto com a data.
+ * guardar ou enviar algum dado, este texto muda antes, junto com a data. A parte dos anúncios segue
+ * a mesma configuração que liga os anúncios (`ANUNCIOS`).
  */
 @Component({
   selector: 'app-pagina-privacidade',
@@ -15,8 +17,16 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
     <p class="atualizado">Atualizada em {{ atualizadaEm }}.</p>
 
     <p class="resumo">
-      <strong>Em resumo:</strong> o CarnaVou não pede cadastro, não usa rastreadores nem propaganda e
-      não envia a sua localização para ninguém. O pouco que ele guarda fica só no seu celular.
+      @if (anuncios.ligados) {
+        <strong>Em resumo:</strong> o CarnaVou não pede cadastro e não envia a sua localização para
+        ninguém. Ele mostra anúncios do Google, que funcionam como está explicado abaixo. O pouco que o
+        app guarda fica só no seu celular. Quando dá erro, ele manda um relatório técnico, sem nada que
+        identifique você.
+      } @else {
+        <strong>Em resumo:</strong> o CarnaVou não pede cadastro, não usa rastreadores nem propaganda e
+        não envia a sua localização para ninguém. O pouco que ele guarda fica só no seu celular. Quando
+        dá erro, ele manda um relatório técnico, sem nada que identifique você.
+      }
     </p>
 
     <h3 class="secao">O que fica guardado no seu celular</h3>
@@ -44,9 +54,19 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
       plano. Se você negar, continua usando o app normalmente.
     </p>
 
+    <h3 class="secao">Quando o app dá erro</h3>
+    <p>
+      Se acontecer um erro no app, ele manda para o site um relatório técnico, para a gente corrigir o
+      problema: a mensagem do erro, o trecho do código onde ele aconteceu, a página que estava aberta
+      (sem o que vem depois do "?" no endereço), a versão do app e o nome e a versão do navegador e do
+      sistema do celular. O relatório não leva a sua localização, os seus favoritos nem o seu endereço
+      de internet (IP), não identifica você e fica guardado por 3 dias, nos registros da Cloudflare.
+      Cada erro vai uma vez só, e no máximo cinco por visita.
+    </p>
+
     <h3 class="secao">O que chega até o site</h3>
     <p>
-      O CarnaVou não tem servidor próprio nem banco de dados. As páginas ficam hospedadas na
+      O CarnaVou não tem banco de dados. As páginas ficam hospedadas na
       <a href="https://www.cloudflare.com/pt-br/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>,
       que, como acontece com qualquer site, recebe o endereço de internet (IP) e dados técnicos do
       navegador para entregar as páginas, conforme a política de privacidade dela. O endereço antigo do
@@ -59,6 +79,28 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
       De vez em quando, o app faz um pedido bem pequeno ao próprio site, para saber se a internet está
       passando, e baixa a lista de correções. Esses pedidos não levam nenhum dado seu.
     </p>
+
+    @if (anuncios.ligados) {
+      <h3 class="secao">Anúncios</h3>
+      <p>
+        O CarnaVou se paga com anúncios do Google AdSense. Eles aparecem no fim das páginas, nunca no
+        mapa, e só carregam quando você rola até perto deles.
+        @if (anuncios.naoPersonalizados) {
+          Os anúncios não são personalizados: o Google não usa o seu histórico nem um perfil seu para
+          escolhê-los. Mesmo assim, para mostrar o anúncio, contar quantas vezes ele aparece e evitar
+          fraude, o Google recebe o seu endereço de internet (IP) e dados técnicos do navegador e pode
+          guardar cookies no seu celular,
+        } @else {
+          Para escolher o anúncio, mostrar e evitar fraude, o Google recebe o seu endereço de internet
+          (IP) e dados técnicos do navegador e usa cookies, que podem levar em conta o que você viu em
+          outros sites,
+        }
+        conforme a política dele:
+        <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener"
+          >como o Google usa as informações dos sites que usam os serviços dele</a
+        >. O CarnaVou não recebe nenhum dado seu do Google.
+      </p>
+    }
 
     <h3 class="secao">Links para outros apps</h3>
     <p>
@@ -87,6 +129,7 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginaPrivacidade {
+  protected readonly anuncios = inject(ANUNCIOS);
   protected readonly email = EMAIL_DE_CONTATO;
   protected readonly atualizadaEm = TEXTOS_ATUALIZADOS_EM;
 }

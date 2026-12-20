@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { Anuncio } from '../anuncios/anuncio';
 import { ESTILO_DAS_PAGINAS_DE_TEXTO } from '../sobre/contato';
 import { ARTIGOS } from './artigos';
 import { INDICE_DO_GUIA, acharResumo } from './indice';
@@ -26,7 +27,7 @@ type ParteNaTela =
 /** Um artigo do guia (`/guia/:artigo`), com as fontes no fim e os outros artigos embaixo. */
 @Component({
   selector: 'app-pagina-artigo',
-  imports: [RouterLink, FraseDoGuia],
+  imports: [RouterLink, Anuncio, FraseDoGuia],
   template: `
     @if (resumo(); as resumo) {
       <article>
@@ -67,6 +68,7 @@ type ParteNaTela =
           regras podem mudar: na dúvida, siga as orientações de quem organiza a festa na rua.
         </p>
       </article>
+      <app-anuncio />
 
       <h3 class="secao">Mais no guia</h3>
       <ul class="outros">

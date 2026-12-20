@@ -23,6 +23,35 @@
         evento.preventDefault();
         window.pedidoDeInstalar = evento;
       });
+
+      // Erro antes de o app entrar (num navegador velho que não entende o código, por exemplo): a tela
+      // ficaria parada na abertura, sem ninguém saber. Manda um relatório curto, no máximo dois, para o
+      // mesmo endereço do registro de erros do app (erros/registro-de-erros.ts), que cuida do resto
+      // depois que o app entra (main.ts liga o appNoAr).
+      (function () {
+        var enviados = 0;
+        window.avisarErroAntesDoApp = function (mensagem, pilha) {
+          var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+          if (window.appNoAr || enviados >= 2 || local || !navigator.sendBeacon) {
+            return;
+          }
+          enviados++;
+          navigator.sendBeacon(
+            'erros',
+            JSON.stringify({
+              versao: 'antes do app',
+              pagina: location.pathname.slice(0, 200),
+              mensagem: String(mensagem).slice(0, 300),
+              pilha: String(pilha || '').slice(0, 2000),
+              navegador: navigator.userAgent.slice(0, 300)
+            })
+          );
+        };
+        addEventListener('error', function (evento) {
+          var pilha = evento.error && evento.error.stack;
+          window.avisarErroAntesDoApp(evento.message, pilha || evento.filename + ':' + evento.lineno);
+        });
+      })();
     </script>
   </head>
   <body>

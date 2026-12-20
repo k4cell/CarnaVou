@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signa
 import { RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
+import { Anuncio } from '../anuncios/anuncio';
 import { CorDosArtistas, coresDosArtistas } from '../banner/artistas-no-cartao';
 import { BannerBloco } from '../banner/banner-bloco';
 import { DataDoDia } from '../banner/data-do-dia';
@@ -35,7 +36,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
  */
 @Component({
   selector: 'app-pagina-blocos',
-  imports: [AbasDoDia, BannerBloco, CartaoDaFase, DadosAtualizados, DataDoDia, ListaDeLugares, RouterLink, ZonaTag],
+  imports: [AbasDoDia, Anuncio, BannerBloco, CartaoDaFase, DadosAtualizados, DataDoDia, ListaDeLugares, RouterLink, ZonaTag],
   template: `
     <h2 class="titulo">Blocos</h2>
     <!-- A busca e os filtros numa linha só: o campo e dois botões redondos, o do lugar e o da estrela. -->
@@ -146,6 +147,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
       }
     }
     <app-dados-atualizados />
+    <app-anuncio />
   `,
   styles: `
     // O título fica só para o leitor de tela: o menu de baixo já diz em que aba a pessoa está. O mesmo

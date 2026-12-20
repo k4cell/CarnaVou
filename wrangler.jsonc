@@ -1,9 +1,10 @@
-// O CarnaVou nos Workers da Cloudflare: só os arquivos do site, sem código rodando no servidor.
-// A publicação (.github/workflows/publicar.yml) monta o site na raiz do endereço (ng build
-// --configuration production) e manda o que sai em app/dist/app/browser.
+// O CarnaVou nos Workers da Cloudflare: os arquivos do site e um Worker pequeno (worker/index.js), que só
+// recebe os relatórios de erro do app. A publicação (.github/workflows/publicar.yml) monta o site na
+// raiz do endereço (ng build --configuration production) e manda o que sai em app/dist/app/browser.
 {
   "name": "carnavou",
   "compatibility_date": "2026-10-26",
+  "main": "worker/index.js",
   // O endereço do site: a Cloudflare cria o DNS e o certificado do carnavou.app na publicação.
   "routes": [{ "pattern": "carnavou.app", "custom_domain": true }],
   // Com o domínio, o endereço .workers.dev deixaria de existir; ele continua, fora dos buscadores (o
@@ -11,9 +12,18 @@
   "workers_dev": true,
   "assets": {
     "directory": "./app/dist/app/browser",
+    "binding": "ASSETS",
+    // Só o /erros passa pelo Worker antes; o resto é arquivo, entregue sem rodar código.
+    "run_worker_first": ["/erros"],
     // Endereço que não existe: o 404.html (a casca do app, que manda para o início), com o status 404.
     "not_found_handling": "404-page",
     // /local/ibirapuera abre a página pronta local/ibirapuera/index.html.
     "html_handling": "auto-trailing-slash"
+  },
+  // Os relatórios de erro ficam nos registros do Worker (Logs, no painel). Sem os registros automáticos
+  // de cada pedido, que levariam o IP e a localização de quem abriu: só o que o Worker escreve.
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false }
   }
 }

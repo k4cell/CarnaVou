@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
+import { Anuncio } from '../anuncios/anuncio';
 import { CorDosArtistas, coresDosArtistas } from '../banner/artistas-no-cartao';
 import { BannerBloco } from '../banner/banner-bloco';
 import { DataDoDia } from '../banner/data-do-dia';
@@ -28,7 +29,7 @@ const NADA_MAIS = 'Não tem mais blocos aqui.';
 
 @Component({
   selector: 'app-pagina-local',
-  imports: [RouterLink, AbasDoDia, BannerBloco, CopiarLink, DataDoDia, ZonaTag],
+  imports: [RouterLink, AbasDoDia, Anuncio, BannerBloco, CopiarLink, DataDoDia, ZonaTag],
   templateUrl: './pagina-local.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
