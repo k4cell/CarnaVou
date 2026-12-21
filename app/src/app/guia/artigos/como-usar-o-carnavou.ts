@@ -1,7 +1,7 @@
 import { ConteudoDoArtigo, lista, paragrafo, titulo } from '../texto';
 
 export const COMO_USAR_O_CARNAVOU: ConteudoDoArtigo = {
-  atualizadoEm: '17 de dezembro de 2026',
+  atualizadoEm: '21 de dezembro de 2026',
   partes: [
     paragrafo(
       'O CarnaVou foi feito para ser usado na rua, no meio do bloco, com uma mão só e a internet ruim. Ele responde a três perguntas: o que está rolando agora, o que vem depois e como chegar lá. Não tem cadastro, não pede senha e não mostra nada que não seja de bloco. Este artigo mostra onde fica cada coisa.',
@@ -21,12 +21,12 @@ export const COMO_USAR_O_CARNAVOU: ConteudoDoArtigo = {
 
     titulo('O Descobrir: para quem ainda não decidiu'),
     paragrafo(
-      'O [Descobrir](/descobrir) é a vitrine. Ali ficam o destaque do momento, os blocos mais famosos, o que está rolando e começando, os blocos LGBTQIA+ e todos os bairros, separados por zona. O botão **Perto de mim** põe os blocos de hoje do mais perto para o mais longe, com a distância e o tempo a pé. Tocando num bairro, você vê os dias de festa e os principais artistas de lá; tocando num bloco, a página dele.',
+      'O [Descobrir](/descobrir) é a vitrine. Ali ficam o destaque do momento, as **Programações em alta** (os principais blocos do pré, do carnaval e do pós, com dia, hora e lugar), os mais famosos do dia, o que está rolando e começando, os blocos LGBTQIA+ e todos os bairros, separados por zona. O botão **Perto de mim** põe os blocos de hoje do mais perto para o mais longe, com a distância e o tempo a pé. Tocando num bairro, você vê os dias de festa e os principais artistas de lá; tocando num bloco, a página dele.',
     ),
 
     titulo('A página do bloco'),
     paragrafo(
-      'Cada bloco tem a sua página, com o itinerário oficial, as estações de metrô e trem mais perto da concentração (com a linha e o tempo a pé), o dia e o horário da concentração, do desfile e do fim e as atrações divulgadas, com o botão do Instagram de cada artista. De lá, **Ver no mapa** mostra o ponto de saída e o trajeto, e os botões de compartilhar e **Mandar no WhatsApp** mandam o bloco para o grupo com o dia, o horário e o lugar.',
+      'Cada bloco tem a sua página, com o itinerário oficial, as estações de metrô e trem mais perto da concentração (com a linha e o tempo a pé), o dia e o horário da concentração, do desfile e do fim e as atrações divulgadas, com o botão do Instagram de cada artista. De lá, **Ver no mapa** mostra o ponto de saída, e os botões de compartilhar e **Mandar no WhatsApp** mandam o bloco para o grupo com o dia, o horário e o lugar.',
     ),
 
     titulo('O mapa'),

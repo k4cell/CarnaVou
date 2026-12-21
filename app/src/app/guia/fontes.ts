@@ -8,9 +8,9 @@ export const FONTES = {
       'https://prefeitura.sp.gov.br/web/mooca/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-o-carnaval-de-rua-2027-nesta-ter%C3%A7a-1%C2%BA-',
   },
   inscritos2027: {
-    nome: 'Prefeitura de São Paulo: 741 blocos inscritos para 2027 (02/10/2026)',
+    nome: 'Prefeitura de São Paulo: a lista dos 780 blocos de 2027, com horários e trajetos (26/11/2026)',
     endereco:
-      'https://prefeitura.sp.gov.br/web/sampa-news/w/carnaval-2027-prefeitura-antecipa-organiza%C3%A7%C3%A3o-e-741-blocos-est%C3%A3o-inscritos-para-desfilarem-nas-ruas-da-cidade-17-6-a-mais-do-que-na-%C3%BAltima-edi%C3%A7%C3%A3o',
+      'https://prefeitura.sp.gov.br/w/carnaval-de-rua-2027-tem-780-blocos-inscritos-alta-de-quase-14-em-rela%C3%A7%C3%A3o-a-2026-veja-hor%C3%A1rios-e-trajetos',
   },
   estrutura2026: {
     nome: 'Prefeitura de São Paulo: a estrutura do carnaval de rua 2026 (30/01/2026)',
@@ -21,11 +21,6 @@ export const FONTES = {
     nome: 'Prefeitura de São Paulo: 1,2 milhão de pessoas com Ivete no Ibirapuera (07/02/2026)',
     endereco:
       'https://prefeitura.sp.gov.br/w/s%C3%A3o-paulo-abre-maior-carnaval-de-rua-do-pa%C3%ADs-com-multid%C3%A3o-ao-som-de-ivete',
-  },
-  ibirapuera2026: {
-    nome: 'Prefeitura de São Paulo: os megablocos do Ibirapuera no fim de semana de carnaval (15/02/2026)',
-    endereco:
-      'https://prefeitura.sp.gov.br/w/foli%C3%B5es-elogiam-infraestrutura-de-megablocos-no-ibirapuera-circuito-teve-neste-fim-de-semana-tel%C3%B3-pocah-gloria-groove-lauana-prado',
   },
   estacoes2026: {
     nome: 'Diário do Transporte: trens e metrô para chegar aos principais blocos (09/02/2026)',
@@ -58,9 +53,8 @@ export const FONTES = {
     nome: 'Lei nº 13.718/2018, que tornou crime a importunação sexual',
     endereco: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13718.htm',
   },
-  megablocos2026: {
-    nome: 'SBT News: guia dos megablocos 2026 (07/02/2026)',
-    endereco:
-      'https://sbtnews.sbt.com.br/noticia/cultura/guia-dos-megablocos-2026-confira-a-agenda-dos-gigantes-em-sp-rj-e-bh-de-07-a-28-de-fevereiro',
+  principais2027: {
+    nome: 'NC News: as datas dos principais blocos de 2027 e o megashow da Paulista (28/11/2026)',
+    endereco: 'https://ncnews.com.br/2026/11/28/carnaval-2027-sao-paulo-bloco-programacao/',
   },
 } satisfies Record<string, Fonte>;

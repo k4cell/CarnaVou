@@ -1,0 +1,136 @@
+{
+ "_sobre": "Blocos que as notícias chamam de megabloco ou põem entre os principais de 2027. Vale o nome da lista oficial, e o bloco entra em todos os dias dele, mesmo sem artista divulgado. Na ordem por fama, conta como se tivesse pelo menos 1 milhão de seguidores (FAMA_DO_MEGABLOCO).",
+ "blocos": [
+  {
+   "nome": "Carnafacul - Quem Pede, Pede",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Forrozin",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bicho Maluco Beleza, com Alceu Valença",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Monobloco",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Banda Eva",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco da Lexa",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Acadêmicos do Baixo Augusta",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Tarado Ni Você",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco Minhoqueens",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco Minhoqueens - Desfile Extra",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Agrada Gregos",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco da Ana Castela",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Explode Coração",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco da Pocah",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco da Pabllo",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco do Ne-Yo",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Timbalada",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Bloco da Iza",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Galo da Madrugada",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Carlinhos Brown",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "BaianaSystem",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Pipoca da Rainha",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "nome": "Mega Show Paulista",
+   "fonte": "Metrópoles, 26/11/2026: \"é também considerado um megabloco pela gestão\""
+  },
+  {
+   "nome": "Bloco Casa Comigo",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Bloco do Abrava",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Bloco Vou de Táxi",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Ritaleena",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Cordão Carnavalesco Confraria do Pasmado",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Carnafacul - Vem com o Gigante",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Bloco Siga Bem Caminhoneira",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "nome": "Bloco Emo",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  }
+ ],
+ "_links": {
+  "Metrópoles": "https://www.metropoles.com/sao-paulo/sp-divulga-lista-de-780-blocos-de-carnaval-enquanto-busca-patrocinador",
+  "DCI": "https://www.dci.com.br/dci-sp/carnaval-2027-em-sp-veja-os-principais-blocos-e-datas/",
+  "NC News": "https://ncnews.com.br/2026/11/28/carnaval-2027-sao-paulo-bloco-programacao/",
+  "Blocos de Rua": "https://www.blocosderua.com/noticias/blocos-de-carnaval-artistas-sp/",
+  "SBT News": "https://sbtnews.sbt.com.br/noticia/cultura/guia-dos-megablocos-2026-confira-a-agenda-dos-gigantes-em-sp-rj-e-bh-de-07-a-28-de-fevereiro"
+ }
+}

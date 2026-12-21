@@ -43,12 +43,12 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "400kB",
+                  "maximumWarning": "420kB",
                   "maximumError": "500kB"
                 },
                 {
                   "type": "allScript",
-                  "maximumWarning": "550kB",
+                  "maximumWarning": "580kB",
                   "maximumError": "650kB"
                 },
                 {
@@ -70,6 +70,10 @@
             },
             "testes": {
               "fileReplacements": [
+                {
+                  "replace": "src/app/dados/data-de-demonstracao.ts",
+                  "with": "src/app/dados/teste-2026/data-de-demonstracao.ts"
+                },
                 {
                   "replace": "src/app/dados/blocos.ts",
                   "with": "src/app/dados/teste-2026/blocos.ts"

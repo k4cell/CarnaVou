@@ -1,0 +1,515 @@
+{
+"Freguesia/Brasilândia|Av. Miguel Conejo, 1837 a Av. Miguel Conejo, 797": {
+"jeito": "na rua",
+"linha": [
+[
+-46.69284,
+-23.49698
+]
+]
+},
+"Jaçanã/Tremembé|R. Manuel Gaya (entre Av. Cel Sezefredo Fagundes e R, dos Coqueiros)": {
+"jeito": "entre",
+"linha": [
+[
+-46.60321,
+-23.46279
+]
+]
+},
+"Jaçanã/Tremembé|R. São Luiz Gonzaga, Pça. Comendador Alberto de Sousa, R. São Luiz Gonzaga": {
+"jeito": "volta",
+"linha": [
+[
+-46.58452,
+-23.46518
+]
+]
+},
+"Lapa|Av. Marquês de São Vicente, 230 a 658": {
+"jeito": "numeros",
+"linha": [
+[
+-46.66218,
+-23.52217
+]
+]
+},
+"Lapa|Av. Paulo VI, entre Pça. Marcia Alberti Mammana e Av. Sumaré, 1529": {
+"jeito": "entre",
+"linha": [
+[
+-46.67718,
+-23.55012
+]
+]
+},
+"Mooca|R. Martins Pena, R. Almirante Calheiros, R. Gonçalves Crespo, R. Teixeira de Melo, R. Martins Pena": {
+"jeito": "volta",
+"linha": [
+[
+-46.57708,
+-23.53761
+]
+]
+},
+"Mooca|R. Icem, 10 ao 80": {
+"jeito": "na rua",
+"linha": [
+[
+-46.57612,
+-23.54303
+]
+]
+},
+"Perus|Av. Dr. Sylvio de Campos, Pça. Luiz Nery, 418 ao 202": {
+"jeito": "na rua",
+"linha": [
+[
+-46.75778,
+-23.40696
+]
+]
+},
+"Pinheiros|R. Henrique Schaumann, 567 ao 125": {
+"jeito": "na rua",
+"linha": [
+[
+-46.68135,
+-23.55914
+]
+]
+},
+"Pinheiros|Av. Brigadeiro Faria Lima, 4100 ao 4500": {
+"jeito": "numeros",
+"linha": [
+[
+-46.68114,
+-23.59176
+]
+]
+},
+"Pinheiros|R. Joaquim Antunes, R. Artur de Azevedo, R. Fradique Coutinho,": {
+"jeito": "ruas",
+"linha": [
+[
+-46.68247,
+-23.56308
+]
+]
+},
+"São Miguel Paulista|R. Rio do Sono, entre R. Cidade dos Reis e R. Adobê": {
+"jeito": "entre",
+"linha": [
+[
+-46.38673,
+-23.48343
+]
+]
+},
+"Santana/Tucuruvi|Av. Eng. Caetano Álvares": {
+"jeito": "lugar",
+"linha": [
+[
+-46.64653,
+-23.48739
+]
+]
+},
+"Santana/Tucuruvi|Av. Eng. Caetano Álvares, 6580 a 7900": {
+"jeito": "numeros",
+"linha": [
+[
+-46.62815,
+-23.47928
+]
+]
+},
+"Santana/Tucuruvi|Av. Águas de São Pedro, R. Maria do Carmo Sene, R. Professor Alfredo Bresser, R. Julia Lopes de Almeida, Pça. Lions, Av. Águas de São Pedro": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.61235,
+-23.48744
+]
+]
+},
+"Santo Amaro|R. Laguna, entre R. Bragança Paulista e R. Castro Verde": {
+"jeito": "entre",
+"linha": [
+[
+-46.71603,
+-23.63802
+]
+]
+},
+"Sé|R. da Consolação, 2101 ao 585": {
+"jeito": "numeros",
+"linha": [
+[
+-46.66018,
+-23.55357
+]
+]
+},
+"Sé|Av. São João, Av. Ipiranga, Av. São Luís, R. Coronel Xavier de Toledo, Pça. Ramos, Av. São João": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.64029,
+-23.54233
+]
+]
+},
+"Sé|Av. São João, Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64029,
+-23.54233
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marquês de Itu, R. Bento Freitas, Lgo. do Arouche": {
+"jeito": "volta",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Largo do Arouche, R. Vieira de Carvalho, Pça. da Republica R. Marques de Itu, Pça. da Republica, Av. Ipiranga": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Largo do Paissandu, Av. São João, Av Ipiranga, R. 24 de Maio, Pça. Ramos de Azevedo (em frente ao Theatro Municipal)": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.6388,
+-23.54315
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marques de Itu, R. Bento Freitas, Largo do Arouche, Av. Vieira de Carvalho": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marquês de Itu, R. Bento Freitas, Largo do Arouche": {
+"jeito": "volta",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Av. São João,Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64029,
+-23.54233
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São João, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64029,
+-23.54233
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho. Pça.da República, Av. Ipiranga": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|R. Bento Freitas, Lgo. do Arouche, R. Vieira de Carvalho, Pça. Da República, Av. São Luis, R. Cel. Xavier de Toledo, R. Cons. Crispiniano, Av. São João, Av. Ipiranga, Pça. Da República, R. Marquês de Itu e R. Bento Freitas": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.64544,
+-23.54193
+]
+]
+},
+"Sé|Largo do Paissandu, Av. São João, Av. Ipiranga, Av. São Luiz, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Largo do Paissandu": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.6388,
+-23.54315
+]
+]
+},
+"Sé|Av. Vieira de Carvalho, Pça. da República, Av. São Luís, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Teatro Municipal, R. Conselheiro Crispiniano, Lgo. do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, Av. Vieira de Carvalho, Lgo. do Arouche": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64304,
+-23.54261
+]
+]
+},
+"Sé|Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo.": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64357,
+-23.54494
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São Luis, R. Cel Xavier de Toledo, Shopping Light, Pça.Ramos de Azevedo, R. Conselheiro Crispiniano, Lgo. do Paissandú": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64345,
+-23.54503
+]
+]
+},
+"Sé|R. Bento Freitas, Largo do Arouche, Av. Vieira de Carvalho, Pça da Republica, R.Marques de Itu, R. Bento Freitas": {
+"jeito": "volta",
+"linha": [
+[
+-46.64544,
+-23.54193
+]
+]
+},
+"Sé|Pça. da República, Av. Ipiranga, Av. São Luis, R. Cel Xavier de Toledo, Shopping Light, Pça.Ramos de Azevedo, R. Conselheiro Crispiniano, Lgo. do Paissandú, Av. São João": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64357,
+-23.54494
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São Luis, R. da Consolação, R. Cel. Xavier de Toledo, Shopping Light": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64345,
+-23.54503
+]
+]
+},
+"Sé|Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64339,
+-23.54482
+]
+]
+},
+"Sé|R. Treze de Maio, R. Martinho Prado, R. Martins Fontes, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, R. Conselheiro Crispiniano, Largo do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, Av. São Luiz, Vd. 9 de Julho, R. Santo Antônio, R. Treze de Maio": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.64699,
+-23.55316
+]
+]
+},
+"Sé|Av. São João, Av. Ipiranga, Av. São Luis, R.Cel. Xavier de Toledo, Pça. Ramos de Azevedo": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64029,
+-23.54233
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, R. Conselheiro Crispiniano, Av. São João": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64345,
+-23.54503
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, Av. Ipiranga (Edifício Copan)": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|R. Dr.Teodoro Baima, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Teatro Municipal, R. Conselheiro Crispiniano, Lgo. do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, R. Dr.Teodoro Baima": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.64623,
+-23.54708
+]
+]
+},
+"Sé|Largo do Paissandu, Av. São João, Av. Ipiranga, Av. São Luís, R. da Consolação, R. Cel. Xavier Toledo, Pça. Ramos de Azevedo": {
+"jeito": "ruas",
+"linha": [
+[
+-46.6388,
+-23.54315
+]
+]
+},
+"Sé|R. Pedro Américo, Pça. da República, Av. Vieira de Carvalho, Lgo. do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Pedro Américo": {
+"jeito": "volta",
+"linha": [
+[
+-46.64241,
+-23.54205
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, Av. Ipiranga": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Pça. da República, Av. São Luiz, R. Xavier de Toledo, R. Conselheiro Crispiniano, Av. São João, Av. Ipiranga, Pça. da República": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.64136,
+-23.54306
+]
+]
+},
+"Sé|Av. Vieira de Carvalho, Pça da República, R. Marquês de Itu,R. Bento Freitas, Av. Vieira de Carvalho, Largo do Arouche": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64304,
+-23.54261
+]
+]
+},
+"Sé|Pça.da Republica, Av. Sao Luis, R. da Consolação , R. Cel. Xavier de Toledo, Pça.Ramos, R. Conselheiro Crispiniano, Largo do Paissandu": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64339,
+-23.54482
+]
+]
+},
+"Sé|Largo do Paissandu,Av. São João, Av. Ipiranga, Av. São Luis, R. Cel Xavier Toledo, Theatro Municipal, Av. São João, Largo do Paissandu": {
+"jeito": "volta aproximado",
+"linha": [
+[
+-46.6388,
+-23.54315
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São Luis, R.Cel. Xavier de Toledo, Theatro Municipal, Pça. Ramos de Azevedo": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64345,
+-23.54503
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça da República, Av. Ipiranga, Pça. da República": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64345,
+-23.54503
+]
+]
+},
+"Sé|Av. Ipiranga, Av. São João, Pça da República, Av. São Luis, R. Cel Xavier de Toledo, Pça Ramos de Azevedo": {
+"jeito": "ruas aproximado",
+"linha": [
+[
+-46.64029,
+-23.54233
+]
+]
+},
+"Sé|Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64339,
+-23.54482
+]
+]
+},
+"Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça da República,Av. Ipiranga": {
+"jeito": "ruas",
+"linha": [
+[
+-46.64443,
+-23.54114
+]
+]
+},
+"Sé|Av.Paulista": {
+"jeito": "lugar",
+"linha": [
+[
+-46.65546,
+-23.56221
+]
+]
+},
+"Vila Mariana|Av. Helio Pellegrino, 200 a 800": {
+"jeito": "na rua",
+"linha": [
+[
+-46.67238,
+-23.59843
+]
+]
+},
+"Vila Mariana|Ibirapuera - Av. Pedro Álvares Cabral, entre Obelisco e Monumento às Bandeiras": {
+"jeito": "entre",
+"linha": [
+[
+-46.65587,
+-23.58492
+]
+]
+}
+}

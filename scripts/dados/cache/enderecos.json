@@ -7909,5 +7909,300 @@
 "-45.8199822"
 ]
 }
+],
+"1837 Avenida Miguel Conejo": [
+{
+"place_id": 8601497,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 941571286,
+"lat": "-23.4938994",
+"lon": "-46.6919719",
+"category": "highway",
+"type": "secondary",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "secondary",
+"name": "Avenida Miguel Conejo",
+"display_name": "Avenida Miguel Conejo, Parque Monteiro Soares, Freguesia do Ó, São Paulo, Região Sudeste, 02731-060, Brasil",
+"address": {
+"road": "Avenida Miguel Conejo",
+"suburb": "Parque Monteiro Soares",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "02731-060",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.4946606",
+"-23.4931391",
+"-46.6922104",
+"-46.6917311"
+]
+},
+{
+"place_id": 8606736,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 941573352,
+"lat": "-23.4962373",
+"lon": "-46.6926996",
+"category": "highway",
+"type": "secondary",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "secondary",
+"name": "Avenida Miguel Conejo",
+"display_name": "Avenida Miguel Conejo, Parque Monteiro Soares, Freguesia do Ó, São Paulo, Região Sudeste, 02731-090, Brasil",
+"address": {
+"road": "Avenida Miguel Conejo",
+"suburb": "Parque Monteiro Soares",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "02731-090",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.4967467",
+"-23.4956643",
+"-46.6929650",
+"-46.6925179"
+]
+},
+{
+"place_id": 9026013,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 127598900,
+"lat": "-23.5015848",
+"lon": "-46.6935940",
+"category": "highway",
+"type": "secondary",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "secondary",
+"name": "Avenida Miguel Conejo",
+"display_name": "Avenida Miguel Conejo, Parque Monteiro Soares, Freguesia do Ó, São Paulo, Região Sudeste, 02729-080, Brasil",
+"address": {
+"road": "Avenida Miguel Conejo",
+"suburb": "Parque Monteiro Soares",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "02729-080",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.5040120",
+"-23.4991604",
+"-46.6938373",
+"-46.6933153"
+]
+}
+],
+"10 Rua Icem": [
+{
+"place_id": 8841743,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 38388826,
+"lat": "-23.5429353",
+"lon": "-46.5755353",
+"category": "highway",
+"type": "residential",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "residential",
+"name": "Rua Icem",
+"display_name": "Rua Icem, Cidade Mãe do Céu, Tatuapé, São Paulo, Região Sudeste, 03308-020, Brasil",
+"address": {
+"road": "Rua Icem",
+"suburb": "Cidade Mãe do Céu",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "03308-020",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.5430282",
+"-23.5428425",
+"-46.5761197",
+"-46.5749509"
+]
+},
+{
+"place_id": 11795732,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 165993480,
+"lat": "-21.1377638",
+"lon": "-48.9679092",
+"category": "highway",
+"type": "residential",
+"place_rank": 26,
+"importance": 0.053395188067444845,
+"addresstype": "residential",
+"name": "Rua Icém",
+"display_name": "Rua Icém, Parque das Américas, Jardim Augusta, Catanduva, São Paulo, Região Sudeste, 15800-200, Brasil",
+"address": {
+"road": "Rua Icém",
+"suburb": "Parque das Américas",
+"city": "Catanduva",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "15800-200",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-21.1392708",
+"-21.1375340",
+"-48.9699155",
+"-48.9671889"
+]
+},
+{
+"place_id": 9449025,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 136209029,
+"lat": "-22.7160427",
+"lon": "-47.6808515",
+"category": "highway",
+"type": "residential",
+"place_rank": 26,
+"importance": 0.053383334859235486,
+"addresstype": "residential",
+"name": "Rua Icém",
+"display_name": "Rua Icém, Desmembramento Augustinho Rezende de Araújo, Piracicaba, São Paulo, Região Sudeste, 13403-372, Brasil",
+"address": {
+"road": "Rua Icém",
+"suburb": "Desmembramento Augustinho Rezende de Araújo",
+"city_district": "Piracicaba",
+"city": "Piracicaba",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "13403-372",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-22.7163768",
+"-22.7157087",
+"-47.6813050",
+"-47.6803978"
+]
+}
+],
+"418 Avenida Doutor Sylvio de Campos": [
+{
+"place_id": 8571758,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 80671724,
+"lat": "-23.4063660",
+"lon": "-46.7636353",
+"category": "highway",
+"type": "secondary",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "secondary",
+"name": "Avenida Doutor Sylvio de Campos",
+"display_name": "Avenida Doutor Sylvio de Campos, Vila Caiuba, Perus, São Paulo, Região Sudeste, 05208-000, Brasil",
+"address": {
+"road": "Avenida Doutor Sylvio de Campos",
+"suburb": "Vila Caiuba",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "05208-000",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.4073388",
+"-23.4063517",
+"-46.7666556",
+"-46.7607241"
+]
+},
+{
+"place_id": 8559190,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 486260079,
+"lat": "-23.4061608",
+"lon": "-46.7544084",
+"category": "highway",
+"type": "residential",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "residential",
+"name": "Avenida Doutor Sylvio de Campos",
+"display_name": "Avenida Doutor Sylvio de Campos, Perus, São Paulo, Região Sudeste, 05204-020, Brasil",
+"address": {
+"road": "Avenida Doutor Sylvio de Campos",
+"suburb": "Perus",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "05204-020",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.4064350",
+"-23.4058828",
+"-46.7552998",
+"-46.7534829"
+]
+},
+{
+"place_id": 8560364,
+"licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+"osm_type": "way",
+"osm_id": 80671718,
+"lat": "-23.4065056",
+"lon": "-46.7551091",
+"category": "highway",
+"type": "secondary",
+"place_rank": 26,
+"importance": 0.05341195162890055,
+"addresstype": "secondary",
+"name": "Avenida Doutor Sylvio de Campos",
+"display_name": "Avenida Doutor Sylvio de Campos, Perus, São Paulo, Região Sudeste, 05204-110, Brasil",
+"address": {
+"road": "Avenida Doutor Sylvio de Campos",
+"suburb": "Perus",
+"city": "São Paulo",
+"state": "São Paulo",
+"ISO3166-2-lvl4": "BR-SP",
+"region": "Região Sudeste",
+"postcode": "05204-110",
+"country": "Brasil",
+"country_code": "br"
+},
+"boundingbox": [
+"-23.4066348",
+"-23.4062821",
+"-46.7557446",
+"-46.7544970"
+]
+}
 ]
 }

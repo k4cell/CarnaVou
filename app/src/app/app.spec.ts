@@ -39,7 +39,7 @@ describe('App', () => {
     expect(compiled.querySelector('h1 img[alt="CarnaVou"]')).not.toBeNull();
   });
 
-  it('avisa no cabeçalho de toda página, numa linha só, de que carnaval são os blocos', async () => {
+  it('avisa no cabeçalho, numa linha só, quando a data é de teste', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -55,12 +55,12 @@ describe('App', () => {
     expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Carnaval 2026 como se hoje fosse dom, 8/2, 12h');
   });
 
-  it('não põe o dia quando é o relógio de verdade', async () => {
+  it('não aparece com o relógio de verdade', async () => {
     TestBed.overrideProvider(DATA_DE_DEMONSTRACAO, { useValue: null });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const aviso = (fixture.nativeElement as HTMLElement).querySelector('header app-aviso-de-teste');
-    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Carnaval 2026');
+    expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('');
   });
 
   describe('a seta de voltar, no canto do cabeçalho', () => {

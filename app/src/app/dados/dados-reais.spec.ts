@@ -20,7 +20,6 @@ describe('os dados que vão para o ar', () => {
     expect(problemasDoArquivo(arquivoDeCorrecoes)).toEqual([]);
   });
 
-  // Quando os dados de um ano novo entram, um lugar citado no guia pode sumir: aí o texto precisa mudar.
   it('as estações perto de cada bloco estão certas', () => {
     const ids = new Set(BLOCOS.map((bloco) => bloco.id));
     const problemas: string[] = [];
@@ -69,6 +68,7 @@ describe('os dados que vão para o ar', () => {
     expect(ESTACOES.map(([nome]) => nome).filter((nome) => !nomes.has(nome))).toEqual([]);
   });
 
+  // Quando os dados de um ano novo entram, um lugar citado no guia pode sumir: aí o texto precisa mudar.
   it('os links do guia levam a lugares que existem nos dados', () => {
     expect(linksQueNaoExistem()).toEqual([]);
   });
@@ -147,6 +147,12 @@ describe('os dados que vão para o ar', () => {
     it('não deixam um megabloco lá embaixo na ordem por fama', () => {
       const megablocos = BLOCOS.filter((bloco) => bloco.megabloco);
       expect(megablocos.filter((bloco) => famaDoBloco(bloco) < FAMA_DO_MEGABLOCO).map((bloco) => bloco.id)).toEqual([]);
+    });
+
+    it('têm blocos em alta, para o Descobrir, todos com ponto no mapa', () => {
+      const emAlta = BLOCOS.filter((bloco) => bloco.emAlta);
+      expect(emAlta.length).toBeGreaterThan(5);
+      expect(emAlta.filter((bloco) => !trajetoDoBloco(bloco.id)).map((bloco) => bloco.id)).toEqual([]);
     });
 
     it('escrevem o perfil do Instagram dos artistas só com letras, números, ponto e sublinhado', () => {

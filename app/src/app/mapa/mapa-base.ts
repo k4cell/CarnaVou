@@ -198,8 +198,14 @@ const TAMANHO_DO_NUMERO_NO_PINO = 10;
 const ALTURA_DO_MEIO_DO_PINO = (TAMANHO_DO_PINO_PEQUENO.altura * (1 - 15 / 44)) / TAMANHO_DO_NUMERO_NO_PINO;
 
 interface Pino {
-  id: string;
+  /** O que o pino mostra (veja `oQueOPinoMostra`): quando muda, o pino é refeito. */
+  chave: string;
   marcador: Marker;
+}
+
+/** O mesmo ponto muda de número e de nome quando a pessoa troca de aba (Hoje, Amanhã ou Geral). */
+function oQueOPinoMostra(ponto: PontoNoMapa): string {
+  return JSON.stringify([ponto.id, ponto.nome, ponto.zona, ponto.after ?? false, ponto.quantos ?? 1]);
 }
 
 /**
@@ -337,16 +343,21 @@ export class MapaBase {
 
     // Só o ponto escolhido ganha o pino (um botão, com o nome para o leitor de tela).
     const escolhido = pontos.find((ponto) => ponto.id === selecionado);
-    if (this.pino && this.pino.id !== escolhido?.id) {
+    const chaveDoPino = escolhido && oQueOPinoMostra(escolhido);
+    const comOFoco = this.pino?.marcador.getElement() === document.activeElement;
+    if (this.pino && this.pino.chave !== chaveDoPino) {
       this.pino.marcador.remove();
       this.pino = undefined;
     }
-    if (escolhido && !this.pino) {
+    if (escolhido && chaveDoPino && !this.pino) {
       const elemento = criarPino(escolhido, (id) => this.escolher.emit(id));
       const marcador = new biblioteca.Marker({ element: elemento, anchor: 'bottom' })
         .setLngLat([escolhido.lng, escolhido.lat])
         .addTo(mapa);
-      this.pino = { id: escolhido.id, marcador };
+      this.pino = { chave: chaveDoPino, marcador };
+      if (comOFoco) {
+        elemento.focus();
+      }
     }
 
     const chave = pontos.map((ponto) => ponto.id).join('|');

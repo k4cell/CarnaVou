@@ -1,34 +1,31 @@
-"""Acha o ponto de concentração e a linha de cada bloco, a partir do itinerário oficial.
+"""Acha o ponto de concentração de cada bloco, a partir do itinerário oficial.
 
-Uso: python -I tracar.py blocos.json pasta_das_ruas enderecos.json saida.json
+Uso: python -I tracar.py blocos.json pasta_das_ruas enderecos.json saida.json [itinerarios.json]
+(com itinerarios.json, só procura os itinerários dessa lista: os dos blocos que entram no app)
 
 Para cada itinerário:
-- "R. A, 2101 ao 585": a linha vai do número 2101 ao 585 da rua A (os números vêm do
-  OpenStreetMap, pelo Nominatim, e ficam guardados em enderecos.json).
-- "R. A, entre R. B e R. C" (ou entre dois lugares): a linha segue a rua A do cruzamento com B
-  até o cruzamento com C (ou até o ponto da rua A mais perto de cada lugar).
-- "R. A, R. B, R. C, R. D": a linha vai do cruzamento A x B ao cruzamento C x D, seguindo cada
-  rua. O trecho da primeira e da última rua não tem ponta conhecida, então fica de fora. Se a
-  última rua é a primeira (uma volta), a linha fecha a volta.
-- Um lugar só (uma praça, uma rua): só o ponto, sem linha.
-O ponto de concentração é o começo da linha (ou o ponto do lugar). Quando não dá para ter
-certeza, o bloco fica sem ponto, e o motivo vai para o relatório.
+- "R. A, 2101 ao 585": o número 2101 da rua A (os números vêm do OpenStreetMap, pelo Nominatim, e
+  ficam guardados em enderecos.json).
+- "R. A, entre R. B e R. C" (ou entre dois lugares): o cruzamento de A com B (ou o ponto da rua A
+  mais perto do lugar).
+- "R. A, R. B, R. C, R. D": o cruzamento de A com B. Quando as duas se cruzam mais de uma vez, vale o
+  cruzamento que deixa o caminho todo mais curto.
+- Um lugar só (uma praça, uma rua): o meio dele.
+Quando não dá para ter certeza, o bloco fica sem ponto, e o motivo vai para o relatório.
 
-Regras dos serviços (conferidas em 04/11/2026):
-- Nominatim: um pedido por vez, no máximo um por segundo, com identificação e guardando os
-  resultados. Em script longo, a regra pede no máximo 4 por minuto (PAUSA_DO_NOMINATIM).
-  O uso comercial não é proibido, mas o acesso pode ser retirado sem aviso.
-- routing.openstreetmap.de (FOSSGIS): um pedido por segundo, sem uso pesado. A página não diz se o
-  uso comercial pode: é preciso perguntar antes de gerar os dados de 2027.
+As subprefeituras são divididas entre alguns processos, ao mesmo tempo. Os endereços novos ficam para
+o fim, um por vez, na pausa que o Nominatim pede (regra conferida em 04/11/2026): um pedido por vez, no
+máximo um por segundo e, em script longo, no máximo 4 por minuto (PAUSA_DO_NOMINATIM), com identificação
+e guardando os resultados. O uso comercial não é proibido, mas o acesso pode ser retirado sem aviso.
 """
 
-import heapq
 import json
 import math
 import os
 import re
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -36,7 +33,6 @@ from difflib import SequenceMatcher
 
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 PAUSA_DO_NOMINATIM = 15  # segundos: no máximo 4 pedidos por minuto, a regra para scripts longos
-OSRM = "https://routing.openstreetmap.de/routed-{perfil}/route/v1/driving/{pontos}"
 QUEM_PEDE = {"User-Agent": "CarnaVou (https://github.com/k4cell/CarnaVou)"}
 
 TIPOS = {
@@ -111,6 +107,7 @@ class Mapa:
         self.caixa = dados["caixa"]  # sul, oeste, norte, leste
         self.coisas = {}  # chave -> lista de elementos
         self.ruas = {}  # chave -> lista de (ids dos nós, coordenadas)
+        self.achados = {}  # (texto, so_ruas) -> o que o achar() já respondeu
         for elemento in dados["elements"]:
             nome = elemento.get("tags", {}).get("name")
             if not nome:
@@ -134,11 +131,17 @@ class Mapa:
 
     def achar(self, texto, so_ruas=False):
         """As chaves do mapa que combinam com o nome, da melhor para a pior."""
+        if (texto, so_ruas) not in self.achados:
+            self.achados[texto, so_ruas] = self.procurar(texto, so_ruas)
+        return self.achados[texto, so_ruas]
+
+    def procurar(self, texto, so_ruas):
         tipo, palavras = chave(texto)
         if not palavras:
             return []
         resultado = []
         juntas = " ".join(palavras)
+        comparar = SequenceMatcher(None, juntas, "")
         for k, itens in self.coisas.items():
             if so_ruas and not any(i["rua"] for i in itens):
                 continue
@@ -152,7 +155,10 @@ class Mapa:
             elif set(outras) <= set(palavras) and set(palavras) - set(outras) <= SO_TITULOS:
                 nota = 0.87
             else:
-                razao = SequenceMatcher(None, juntas, " ".join(outras)).ratio()
+                # Os dois primeiros testes são baratos e nunca dão menos que o ratio().
+                comparar.set_seq2(" ".join(outras))
+                parecido = comparar.real_quick_ratio() >= 0.88 and comparar.quick_ratio() >= 0.88
+                razao = comparar.ratio() if parecido else 0
                 if razao < 0.88:
                     # Lugares (Obelisco, Monumento às Bandeiras): todas as palavras dentro do nome.
                     if not so_ruas and len(palavras) >= 1 and set(palavras) <= set(outras) and tipo is None:
@@ -252,87 +258,11 @@ def ponto_mais_perto_do_lugar(mapa, chaves_rua, chaves_lugar, limite=400):
     return agrupar(candidatos)
 
 
-def caminho_pela_rua(mapa, chaves, p, q):
-    """A linha de p até q seguindo só a rua (as vias com esse nome). None se não der."""
-    vizinhos = {}
-    coord = {}
-    segmentos = []
-    for k in chaves:
-        for nos, pontos in mapa.ruas.get(k, []):
-            for (n1, c1), (n2, c2) in zip(zip(nos, pontos), zip(nos[1:], pontos[1:])):
-                coord[n1], coord[n2] = c1, c2
-                d = metros(c1, c2)
-                vizinhos.setdefault(n1, []).append((n2, d))
-                vizinhos.setdefault(n2, []).append((n1, d))
-                segmentos.append((n1, n2))
-    if not segmentos:
-        return None
-
-    def encaixar(ponto, nome):
-        melhor = None
-        for n1, n2 in segmentos:
-            r, t = projetar(ponto, coord[n1], coord[n2])
-            d = metros(ponto, r)
-            if melhor is None or d < melhor[0]:
-                melhor = (d, n1, n2, r)
-        d, n1, n2, r = melhor
-        if d > 60:
-            return None
-        coord[nome] = r
-        vizinhos[nome] = [(n1, metros(r, coord[n1])), (n2, metros(r, coord[n2]))]
-        vizinhos[n1].append((nome, metros(r, coord[n1])))
-        vizinhos[n2].append((nome, metros(r, coord[n2])))
-        return nome
-
-    # Os nós do OpenStreetMap têm números positivos; o começo e o fim ganham -1 e -2.
-    inicio, fim = encaixar(p, -1), encaixar(q, -2)
-    if inicio is None or fim is None:
-        return None
-    distancias, anterior = {inicio: 0}, {}
-    fila = [(0, inicio)]
-    while fila:
-        d, no = heapq.heappop(fila)
-        if no == fim:
-            break
-        if d > distancias.get(no, float("inf")):
-            continue
-        for outro, peso in vizinhos.get(no, []):
-            nova = d + peso
-            if nova < distancias.get(outro, float("inf")):
-                distancias[outro] = nova
-                anterior[outro] = no
-                heapq.heappush(fila, (nova, outro))
-    if fim not in distancias:
-        return None
-    linha, no = [], fim
-    while no != inicio:
-        linha.append(coord[no])
-        no = anterior[no]
-    linha.append(coord[inicio])
-    return list(reversed(linha))
-
-
-def simplificar(linha, tolerancia=3):
-    """Douglas-Peucker: tira pontos que não mudam o desenho (até `tolerancia` m)."""
-    if len(linha) < 3:
-        return linha
-    a, b = linha[0], linha[-1]
-    pior, indice = 0, 0
-    for i in range(1, len(linha) - 1):
-        q, _ = projetar(linha[i], a, b)
-        d = metros(linha[i], q)
-        if d > pior:
-            pior, indice = d, i
-    if pior <= tolerancia:
-        return [a, b]
-    return simplificar(linha[: indice + 1], tolerancia)[:-1] + simplificar(linha[indice:], tolerancia)
-
-
-def comprimento(linha):
-    return sum(metros(a, b) for a, b in zip(linha, linha[1:]))
-
-
 # ------------------------------------------------------------------ endereços (Nominatim)
+
+
+class FaltaEndereco(Exception):
+    """O endereço ainda não está guardado: é preciso perguntar ao Nominatim."""
 
 
 class Enderecos:
@@ -343,6 +273,14 @@ class Enderecos:
     def achar(self, rua, numero):
         pergunta = f"{numero} {rua}"
         if pergunta not in self.guardados:
+            raise FaltaEndereco([pergunta])
+        for resultado in self.guardados[pergunta]:
+            if resultado.get("address", {}).get("house_number") == str(int(numero)):
+                return (float(resultado["lon"]), float(resultado["lat"]))
+        return None
+
+    def perguntar(self, pergunta):
+        if pergunta not in self.guardados:
             parametros = urllib.parse.urlencode(
                 {"street": pergunta, "city": "São Paulo", "state": "São Paulo", "country": "Brasil",
                  "format": "jsonv2", "addressdetails": 1, "limit": 3}
@@ -351,10 +289,6 @@ class Enderecos:
             with urllib.request.urlopen(urllib.request.Request(f"{NOMINATIM}?{parametros}", headers=QUEM_PEDE), timeout=60) as r:
                 self.guardados[pergunta] = json.load(r)
             json.dump(self.guardados, open(self.arquivo, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-        for resultado in self.guardados[pergunta]:
-            if resultado.get("address", {}).get("house_number") == str(int(numero)):
-                return (float(resultado["lon"]), float(resultado["lat"]))
-        return None
 
 
 # ------------------------------------------------------------------ itinerários
@@ -386,22 +320,28 @@ class Falhou(Exception):
     pass
 
 
-def tracar(itinerario, mapa, enderecos):
+def achar_o_ponto(itinerario, mapa, enderecos):
+    """O ponto da concentração e o jeito como ele foi achado."""
     texto = limpar(itinerario)
+    # "Av. Miguel Conejo, 1837 a Av. Miguel Conejo, 797": a mesma rua, escrita duas vezes.
+    texto = re.sub(r"^(.+?), (\d+) (a|ao|à|até) \1, (\d+)$", r"\1, \2 \3 \4", texto)
+
+    # "Av. Dr. Sylvio de Campos, Pça. Luiz Nery, 418 ao 202": os números são da rua; a praça só ajuda a achar.
+    texto = re.sub(r"^((?:R|Av|Al)\b[^,]+), P[çc]a[^,]+, (\d+ (?:a|ao|à|até) \d+)$", r"\1, \2", texto)
 
     numeros = re.fullmatch(r"(.+?),?\s*(?:n[º°]?\s*)?(\d+)\s*(?:a|ao|à|até|-)\s*(\d+)", texto, flags=re.I)
     if numeros:
-        rua, de, ate = numeros.groups()
+        rua, de = numeros.group(1), numeros.group(2)
         chaves = mapa.achar(rua, so_ruas=True)
         if not chaves:
             raise Falhou(f"não achei a rua {rua!r}")
         nome = mapa.coisas[chaves[0]][0]["nome"]
-        p, q = enderecos.achar(nome, de), enderecos.achar(nome, ate)
-        linha = caminho_pela_rua(mapa, chaves, p, q) if p and q else None
-        if not linha:
-            # O mapa não tem esses números: fica só o ponto, no meio da rua.
-            return [meio_do_lugar(mapa, chaves)], "na rua"
-        return linha, "numeros"
+        p = enderecos.achar(nome, de)
+        perto = p and min((mais_perto_na_linha(p, l) for l in mapa.pontos_de(chaves, so_ruas=True)), key=lambda par: par[1])
+        if not perto or perto[1] > 60:
+            # O mapa não tem esse número: fica o ponto no meio da rua.
+            return meio_do_lugar(mapa, chaves), "na rua"
+        return perto[0], "numeros"
 
     entre = re.fullmatch(r"(.+?),?\s+entre\s+(.+?)\s+e\s+(.+)", texto, flags=re.I)
     if entre:
@@ -419,10 +359,7 @@ def tracar(itinerario, mapa, enderecos):
             if not achados:
                 raise Falhou(f"{rua} não cruza {lado}")
             pontas.append(achados)
-        p, q = melhor_par(pontas[0], pontas[1])
-        # Avenida de pista dupla às vezes não fecha no mapa: aí vale o caminho a pé entre as pontas.
-        linha = caminho_pela_rua(mapa, chaves, p, q) or a_pe(p, q)
-        return linha, "entre"
+        return melhor_par(pontas[0], pontas[1])[0], "entre"
 
     itens = separar(texto)
     if not itens:
@@ -440,7 +377,7 @@ def tracar(itinerario, mapa, enderecos):
     sequencia = [c for i, c in enumerate(chaves) if i == 0 or c != chaves[i - 1]]
     aproximado = bool(faltaram)
     if len(sequencia) == 1:
-        return [meio_do_lugar(mapa, sequencia[0])], "lugar"
+        return meio_do_lugar(mapa, sequencia[0]), "lugar"
     volta = len(sequencia) > 2 and sequencia[-1] == sequencia[0]
     # Onde cada rua encontra a seguinte. Se não se cruzam no mapa (o itinerário pulou uma rua
     # pequena), vale o ponto da primeira mais perto da segunda, até 600 m.
@@ -450,23 +387,15 @@ def tracar(itinerario, mapa, enderecos):
         if not achados:
             achados = [p for p in pontos_mais_perto(mapa, a, b, 600) if mapa.dentro(p, 0.005)]
             aproximado = True
+        if not achados and opcoes:
+            break  # o começo já é conhecido: o resto só ajuda a escolher o cruzamento
         if not achados:
             raise Falhou(f"{mapa.coisas[a[0]][0]['nome']} fica longe de {mapa.coisas[b[0]][0]['nome']}")
         opcoes.append(achados)
     pontos = escolher_sequencia(opcoes)
-    if len(pontos) == 1:
-        return pontos, "cruzamento"
-    linha = [pontos[0]]
-    ruas_do_meio = sequencia[1:-1] + ([sequencia[0]] if volta else [])
-    pares = list(zip(pontos, pontos[1:])) + ([(pontos[-1], pontos[0])] if volta else [])
-    for (p, q), rua in zip(pares, ruas_do_meio):
-        trecho = caminho_pela_rua(mapa, rua, p, q)
-        if not trecho:
-            trecho = a_pe(p, q)
-            aproximado = True
-        linha += trecho[1:]
-    jeito = "volta" if volta else "ruas"
-    return linha, jeito + (" aproximado" if aproximado else "")
+    if len(sequencia) == 2:
+        return pontos[0], "cruzamento"
+    return pontos[0], ("volta" if volta else "ruas") + (" aproximado" if aproximado else "")
 
 
 def meio_do_lugar(mapa, chaves):
@@ -486,28 +415,6 @@ def pontos_mais_perto(mapa, chaves_a, chaves_b, limite):
             if metros(*melhor) <= limite:
                 achados.append(melhor[0])
     return agrupar(achados)
-
-
-_rotas = {}
-
-
-def a_pe(p, q):
-    """O caminho a pé de p até q pelas ruas (OSRM), para ligar trechos que o mapa não liga."""
-    if metros(p, q) < 40:
-        return [p, q]
-    pedido = f"{p[0]:.6f},{p[1]:.6f};{q[0]:.6f},{q[1]:.6f}"
-    if pedido not in _rotas:
-        endereco = OSRM.format(perfil="foot", pontos=pedido) + "?overview=full&geometries=geojson"
-        time.sleep(1)
-        with urllib.request.urlopen(urllib.request.Request(endereco, headers=QUEM_PEDE), timeout=60) as r:
-            _rotas[pedido] = json.load(r)
-    resposta = _rotas[pedido]
-    if resposta.get("code") != "Ok":
-        raise Falhou("o roteador não achou caminho")
-    linha = [tuple(c) for c in resposta["routes"][0]["geometry"]["coordinates"]]
-    if comprimento(linha) > 2.5 * metros(p, q) + 100:
-        raise Falhou(f"o caminho entre dois pontos dá uma volta grande ({comprimento(linha):.0f} m)")
-    return [p] + linha + [q]
 
 
 def melhor_par(opcoes_a, opcoes_b):
@@ -534,40 +441,80 @@ def escolher_sequencia(opcoes):
 
 # ------------------------------------------------------------------ tudo junto
 
-blocos = json.load(open(sys.argv[1], encoding="utf-8"))
-pasta = sys.argv[2]
-enderecos = Enderecos(sys.argv[3])
-mapas = {}
-for arquivo in sorted(os.listdir(pasta)):
-    if re.fullmatch(r"\d\d\.json", arquivo):
-        mapa = Mapa(os.path.join(pasta, arquivo))
-        mapas[json.load(open(os.path.join(pasta, arquivo), encoding="utf-8"))["subprefeitura"]] = mapa
+PROCESSOS = min(4, os.cpu_count() or 1)  # cada um usa umas centenas de MB
+_mapas = {}  # em cada processo, só o último mapa usado
 
-ARQUIVO_DAS_ROTAS = os.path.join(os.path.dirname(sys.argv[3]), "rotas.json")
-if os.path.exists(ARQUIVO_DAS_ROTAS):
-    _rotas.update(json.load(open(ARQUIVO_DAS_ROTAS, encoding="utf-8")))
-resultado, contagem, falhas = {}, {}, []
-for bloco in blocos:
-    chave_do_itinerario = f"{bloco['subprefeitura']}|{bloco['itinerario']}"
-    if chave_do_itinerario in resultado:
-        continue
-    mapa = mapas.get(bloco["subprefeitura"])
-    if not mapa:
-        continue
-    try:
-        linha, jeito = tracar(bloco["itinerario"], mapa, enderecos)
-        linha = simplificar(linha)
-        if len(linha) > 1 and comprimento(linha) > 8000:
-            raise Falhou(f"linha comprida demais ({comprimento(linha):.0f} m)")
-        resultado[chave_do_itinerario] = {"jeito": jeito, "linha": [[round(x, 5), round(y, 5)] for x, y in linha]}
+
+def tracar_varios(arquivo_do_mapa, itinerarios, arquivo_dos_enderecos):
+    """Traça alguns itinerários de uma subprefeitura. Devolve [(itinerário, resultado, endereços que faltam)]."""
+    if arquivo_do_mapa not in _mapas:
+        _mapas.clear()
+        _mapas[arquivo_do_mapa] = Mapa(arquivo_do_mapa)
+    enderecos = Enderecos(arquivo_dos_enderecos)
+    saida = []
+    for itinerario in itinerarios:
+        try:
+            (x, y), jeito = achar_o_ponto(itinerario, _mapas[arquivo_do_mapa], enderecos)
+            feito = {"jeito": jeito, "linha": [[round(x, 5), round(y, 5)]]}
+            saida.append((itinerario, feito, []))
+        except FaltaEndereco as falta:
+            saida.append((itinerario, None, falta.args[0]))
+        except Falhou as erro:
+            saida.append((itinerario, {"jeito": "falhou", "motivo": str(erro)}, []))
+    return saida
+
+
+def tracar_todos(pedidos, mapas, arquivo_dos_enderecos):
+    """Os pedidos são pares (subprefeitura, itinerário). Devolve os resultados e os endereços que faltam."""
+    por_sub = {}
+    for sub, itinerario in pedidos:
+        por_sub.setdefault(sub, []).append(itinerario)
+    lotes = [(sub, lista[i:i + 12]) for sub, lista in por_sub.items() for i in range(0, len(lista), 12)]
+    resultado, faltam = {}, {}
+    with ProcessPoolExecutor(PROCESSOS) as processos:
+        tarefas = [(sub, processos.submit(tracar_varios, mapas[sub], lote, arquivo_dos_enderecos)) for sub, lote in lotes]
+        for sub, tarefa in tarefas:
+            for itinerario, feito, enderecos in tarefa.result():
+                if feito:
+                    resultado[sub, itinerario] = feito
+                else:
+                    faltam[sub, itinerario] = enderecos
+    return resultado, faltam
+
+
+def principal():
+    blocos = json.load(open(sys.argv[1], encoding="utf-8"))
+    pasta, arquivo_dos_enderecos = sys.argv[2], sys.argv[3]
+    so_estes = set(json.load(open(sys.argv[5], encoding="utf-8"))) if len(sys.argv) > 5 else None
+    mapas = {}
+    for arquivo in sorted(os.listdir(pasta)):
+        if re.fullmatch(r"\d\d\.json", arquivo):
+            caminho = os.path.join(pasta, arquivo)
+            mapas[json.load(open(caminho, encoding="utf-8"))["subprefeitura"]] = caminho
+    pedidos = list(dict.fromkeys(
+        (b["subprefeitura"], b["itinerario"]) for b in blocos
+        if b["subprefeitura"] in mapas and (so_estes is None or f"{b['subprefeitura']}|{b['itinerario']}" in so_estes)
+    ))
+    feitos, faltam = tracar_todos(pedidos, mapas, arquivo_dos_enderecos)
+    if faltam:
+        novos = list(dict.fromkeys(e for lista in faltam.values() for e in lista))
+        print(f"{len(novos)} endereços novos: uns {len(novos) * PAUSA_DO_NOMINATIM // 60 + 1} minutos", file=sys.stderr, flush=True)
+        enderecos = Enderecos(arquivo_dos_enderecos)
+        for endereco in novos:
+            enderecos.perguntar(endereco)
+        feitos.update(tracar_todos(list(faltam), mapas, arquivo_dos_enderecos)[0])
+
+    contagem = {}
+    for pedido in pedidos:
+        jeito = feitos[pedido]["jeito"]
         contagem[jeito] = contagem.get(jeito, 0) + 1
-    except Falhou as erro:
-        resultado[chave_do_itinerario] = {"jeito": "falhou", "motivo": str(erro)}
-        falhas.append((bloco["subprefeitura"], bloco["itinerario"], str(erro)))
-        contagem["falhou"] = contagem.get("falhou", 0) + 1
+    resultado = {f"{sub}|{itinerario}": feitos[sub, itinerario] for sub, itinerario in pedidos}
+    json.dump(resultado, open(sys.argv[4], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print(contagem)
+    for sub, itinerario in pedidos:
+        if feitos[sub, itinerario]["jeito"] == "falhou":
+            print(f"  {sub} | {itinerario[:90]} | {feitos[sub, itinerario]['motivo']}")
 
-json.dump(_rotas, open(ARQUIVO_DAS_ROTAS, "w", encoding="utf-8"))
-json.dump(resultado, open(sys.argv[4], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-print(contagem)
-for sub, itinerario, motivo in falhas:
-    print(f"  {sub} | {itinerario[:90]} | {motivo}")
+
+if __name__ == "__main__":
+    principal()

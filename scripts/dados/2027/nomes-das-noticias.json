@@ -1,0 +1,72 @@
+{
+ "_sobre": "O nome que o povo usa, no lugar do nome cru da lista oficial, só quando uma fonte escreve assim. 'oficial' é o nome da lista oficial e 'nome' é o que aparece no app. O id do bloco continua vindo do nome oficial, para os links não mudarem.",
+ "blocos": [
+  {
+   "oficial": "Carnafacul - Vem com o Gigante",
+   "nome": "Vem com o Gigante",
+   "fonte": "Blocos de Rua, blocos de artistas do Carnaval SP 2027 (lido em 21/12/2026)"
+  },
+  {
+   "oficial": "Carnafacul - Quem Pede, Pede",
+   "nome": "Quem Pede, Pede",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "oficial": "Bicho Maluco Beleza, com Alceu Valença",
+   "nome": "Bicho Maluco Beleza",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "oficial": "Bloco Minhoqueens",
+   "nome": "MinhoQueens",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "oficial": "Bloco Minhoqueens - Desfile Extra",
+   "nome": "MinhoQueens (desfile extra)",
+   "fonte": "DCI, 26/11/2026"
+  },
+  {
+   "oficial": "Cordão Carnavalesco Confraria do Pasmado",
+   "nome": "Confraria do Pasmado",
+   "fonte": "SBT News, guia dos megablocos 2026; está na lista de 2027"
+  },
+  {
+   "oficial": "Bloco Afro Ilú Obá de Min",
+   "nome": "Ilú Obá de Min",
+   "fonte": "Notícias de 2026 (2026/atracoes-das-noticias.json)"
+  },
+  {
+   "oficial": "Samby Junior SP",
+   "nome": "Samby & Júnior",
+   "fonte": "Notícias de 2026 (2026/atracoes-das-noticias.json)"
+  },
+  {
+   "oficial": "Mega Show Paulista",
+   "nome": "Megashow da Paulista",
+   "fonte": "Metrópoles, 26/11/2026 (megashow da Avenida Paulista)"
+  },
+  {
+   "oficial": "É o Tcham",
+   "nome": "É o Tchan",
+   "fonte": "O nome da banda"
+  },
+  {
+   "oficial": "ASSOCIACAO RECREATIVA E CULTURAL BLOCO CARNAVALESCO BLOCO LOVE LIFE",
+   "nome": "Bloco Love Life",
+   "fonte": "Blocos de Rua, blocos de artistas do Carnaval SP 2027 (lido em 21/12/2026)"
+  },
+  {
+   "oficial": "[M]EIO",
+   "nome": "[M]EIO",
+   "fonte": "O nome da lista oficial, sem mexer nas maiúsculas"
+  }
+ ],
+ "_links": {
+  "Metrópoles": "https://www.metropoles.com/sao-paulo/sp-divulga-lista-de-780-blocos-de-carnaval-enquanto-busca-patrocinador",
+  "DCI": "https://www.dci.com.br/dci-sp/carnaval-2027-em-sp-veja-os-principais-blocos-e-datas/",
+  "NC News": "https://ncnews.com.br/2026/11/28/carnaval-2027-sao-paulo-bloco-programacao/",
+  "Blocos de Rua": "https://www.blocosderua.com/noticias/blocos-de-carnaval-artistas-sp/",
+  "SBT News": "https://sbtnews.sbt.com.br/noticia/cultura/guia-dos-megablocos-2026-confira-a-agenda-dos-gigantes-em-sp-rj-e-bh-de-07-a-28-de-fevereiro"
+ }
+}

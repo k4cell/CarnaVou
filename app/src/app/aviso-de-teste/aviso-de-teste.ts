@@ -5,19 +5,19 @@ import { BLOCOS } from '../dados/blocos';
 import { dataPorExtenso, formatarHora } from '../dados/formato';
 import { Relogio } from '../relogio/relogio';
 
-/** O ano dos blocos, tirado dos próprios dados (hoje, 2026). */
+/** O ano dos blocos, tirado dos próprios dados. */
 const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
 
 /**
- * O aviso de que os blocos são de um carnaval que já passou: "Carnaval 2026", numa linha fina no
- * cabeçalho, em todas as páginas (quem chega por um link cai direto num lugar ou num bloco). Quando
- * "hoje" não vem do relógio do celular, diz também o dia que o app está mostrando, como se fosse hoje.
+ * O aviso de que "hoje" não vem do relógio do celular (o `?hoje=` do endereço ou a data de demonstração):
+ * "Carnaval 2027 como se hoje fosse sáb, 6/2, 14h", numa linha fina no cabeçalho, em todas as páginas. Com
+ * o relógio de verdade, não aparece.
  */
 @Component({
   selector: 'app-aviso-de-teste',
-  template: `<p class="aviso">
-    <span class="selo-do-ano">Carnaval {{ ano }}</span>@if (dataDeTeste(); as data) {<span class="data"> como se hoje fosse {{ data }}</span>}
-  </p>`,
+  template: `@if (dataDeTeste(); as data) {<p class="aviso">
+    <span class="selo-do-ano">Carnaval {{ ano }}</span><span class="data"> como se hoje fosse {{ data }}</span>
+  </p>}`,
   styles: `
     .aviso {
       margin: 0;

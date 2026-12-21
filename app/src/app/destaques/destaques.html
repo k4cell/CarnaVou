@@ -22,6 +22,11 @@
     </button>
   }
 
+  @if (vitrine.emAlta.length > 0) {
+    <h3 class="secao com-marca">Programações em alta</h3>
+    <app-programacoes-em-alta [programacoes]="vitrine.emAlta" />
+  }
+
   @if (vitrine.famosos.length >= 2) {
     <h3 class="secao com-marca">{{ vitrine.tituloDosFamosos }}</h3>
     <app-fileira-de-blocos [itens]="vitrine.famosos" destaque="dia" />

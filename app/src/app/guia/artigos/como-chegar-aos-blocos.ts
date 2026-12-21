@@ -2,7 +2,7 @@ import { FONTES } from '../fontes';
 import { ConteudoDoArtigo, lista, paragrafo, titulo } from '../texto';
 
 export const COMO_CHEGAR_AOS_BLOCOS: ConteudoDoArtigo = {
-  atualizadoEm: '17 de dezembro de 2026',
+  atualizadoEm: '21 de dezembro de 2026',
   partes: [
     paragrafo(
       'No dia de bloco, carro e corrida por aplicativo costumam ser a pior escolha. As ruas em volta dos grandes circuitos são fechadas para o trânsito, o que sobra fica parado e o preço das corridas sobe com a procura. O metrô e o trem chegam perto da maioria dos blocos grandes e não pegam trânsito, por isso são o caminho que as próprias empresas de transporte recomendam.',
@@ -20,7 +20,7 @@ export const COMO_CHEGAR_AOS_BLOCOS: ConteudoDoArtigo = {
       '**Lapa**, para o Acadêmicos da Cerca Frango: estação Lapa, da Linha 8-Diamante.',
     ),
     paragrafo(
-      'Os lugares dos blocos mudam de um ano para o outro. Antes de escolher a estação, confira onde o bloco sai: na página de cada bloco, o botão **Ver no mapa** mostra o ponto de saída e o trajeto. No mapa, o botão **Metrô** abre no Google Maps a rota de transporte público até lá, com metrô, trem e ônibus.',
+      'Os lugares dos blocos mudam de um ano para o outro. Antes de escolher a estação, confira onde o bloco sai: na página de cada bloco, o botão **Ver no mapa** mostra o ponto de saída. No mapa, o botão **Metrô** abre no Google Maps a rota de transporte público até lá, com metrô, trem e ônibus.',
     ),
 
     titulo('O metrô de madrugada'),

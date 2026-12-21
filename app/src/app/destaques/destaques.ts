@@ -19,6 +19,7 @@ import { Relogio } from '../relogio/relogio';
 import { ZonaTag } from '../zona/zona-tag';
 import { DestaqueDoDia } from './destaque-do-dia';
 import { FileiraDeBlocos } from './fileira-de-blocos';
+import { ProgramacoesEmAlta } from './programacoes-em-alta';
 import {
   DistanciaAte,
   blocosDaVitrine,
@@ -27,6 +28,7 @@ import {
   lgbtDaVitrine,
   lugaresPorZona,
   naVitrine,
+  programacoesEmAlta,
   proximosDaVitrine,
 } from './vitrine';
 
@@ -34,8 +36,8 @@ const DIA_DA_ABA: Record<Aba, string> = { hoje: 'de hoje', amanha: 'de amanhã',
 
 /**
  * O Descobrir: a vitrine para quem ainda não decidiu aonde ir. A aba Blocos é a lista por horário;
- * aqui vêm o destaque, os mais famosos, o que está rolando e começando, os blocos LGBTQIA+ e,
- * embaixo, os bairros juntos por zona (cada um abre a página dele). Tudo segue a aba Hoje / Amanhã / Geral.
+ * aqui vêm o destaque, as programações em alta (na Geral) ou os mais famosos do dia, o que está rolando e
+ * começando, os blocos LGBTQIA+ e, embaixo, os bairros juntos por zona (cada um abre a página dele). Tudo segue a aba Hoje / Amanhã / Geral.
  *
  * Em Hoje, "Perto de mim" põe o que está rolando e começando do mais perto para o mais longe, com a
  * distância e o tempo a pé em cada bloco. A posição é lida uma vez por toque, como no mapa.
@@ -51,6 +53,7 @@ const DIA_DA_ABA: Record<Aba, string> = { hoje: 'de hoje', amanha: 'de amanhã',
     DestaqueDoDia,
     ExplicacaoDaLocalizacao,
     FileiraDeBlocos,
+    ProgramacoesEmAlta,
   ],
   templateUrl: './destaques.html',
   styleUrl: './destaques.scss',
@@ -111,11 +114,14 @@ export class Destaques {
     const perto = aba === 'hoje' ? this.distanciaAte() : null;
     const mostrar = (bloco: Bloco) => naVitrine(bloco, agora, perto);
     const noDestaque = destaque ? mostrar(destaque) : null;
+    // Só na Geral: é o plano do carnaval inteiro. Ali, faz o papel dos mais famosos.
+    const emAlta = aba === 'geral' ? programacoesEmAlta(blocos) : [];
     return {
       destaque: noDestaque,
       rotulo:
         aba === 'hoje' && noDestaque?.quando.tipo === 'agora' ? 'Destaque do momento' : `Destaque ${DIA_DA_ABA[aba]}`,
-      famosos: famososDaVitrine(blocos, destaque).map(mostrar),
+      emAlta: emAlta.map(({ parte, blocos }) => ({ parte, itens: blocos.map(mostrar) })),
+      famosos: emAlta.length > 0 ? [] : famososDaVitrine(blocos, destaque).map(mostrar),
       tituloDosFamosos: `Os mais famosos ${DIA_DA_ABA[aba]}`,
       // Só em Hoje: em Amanhã e na Geral, "agora" não quer dizer nada.
       proximos: aba === 'hoje' ? proximosDaVitrine(blocos, destaque, perto).map(mostrar) : [],

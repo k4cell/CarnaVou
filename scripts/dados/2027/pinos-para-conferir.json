@@ -1,0 +1,1801 @@
+[
+ {
+  "chave": "Vila Mariana|Ibirapuera - Av. Pedro Álvares Cabral, entre Obelisco e Monumento às Bandeiras",
+  "subprefeitura": "Vila Mariana",
+  "itinerario": "Ibirapuera - Av. Pedro Álvares Cabral, entre Obelisco e Monumento às Bandeiras",
+  "lugar": "Parque Ibirapuera",
+  "jeito": "entre",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.65587,
+    -23.58492
+   ]
+  ],
+  "fama": 36318157,
+  "blocos": [
+   {
+    "nome": "Quem Pede, Pede",
+    "data": "2027-01-30",
+    "inicio": "08:00"
+   },
+   {
+    "nome": "Vem com o Gigante",
+    "data": "2027-02-14",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Bloco da Pocah",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco da Pabllo",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Sertanejinho do Teló",
+    "data": "2027-02-07",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Bloco Beats",
+    "data": "2027-02-14",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Carna Lau",
+    "data": "2027-02-06",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bicho Maluco Beleza",
+    "data": "2027-01-30",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "Forrozin",
+    "data": "2027-01-30",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Monobloco",
+    "data": "2027-01-31",
+    "inicio": "08:00"
+   },
+   {
+    "nome": "Agrada Gregos",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Vou de Táxi",
+    "data": "2027-02-08",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Galo da Madrugada",
+    "data": "2027-02-09",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "BaianaSystem",
+    "data": "2027-02-13",
+    "inicio": "15:00"
+   },
+   {
+    "nome": "Quintal dos Prettos",
+    "data": "2027-01-31",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Bloco da Latinha Mix",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Pipoca",
+    "data": "2027-02-13",
+    "inicio": "11:00"
+   }
+  ]
+ },
+ {
+  "chave": "Lapa|Av. Marquês de São Vicente, 230 a 658",
+  "subprefeitura": "Lapa",
+  "itinerario": "Av. Marquês de São Vicente, 230 a 658",
+  "lugar": "Av. Marquês de São Vicente",
+  "jeito": "numeros",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.66218,
+    -23.52217
+   ]
+  ],
+  "fama": 29112113,
+  "blocos": [
+   {
+    "nome": "Bloco Modo Surto",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco da Lexa",
+    "data": "2027-01-31",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Bloco do Dilsinho",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Emo",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Pinga Ni Mim",
+    "data": "2027-01-30",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Sad Bloco",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "[M]EIO",
+    "data": "2027-02-06",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Summer Eletro Bloco",
+    "data": "2027-02-07",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Fica, Vai Ter Funk!",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Vou de Funk",
+    "data": "2027-02-07",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "Bloco Botecagem",
+    "data": "2027-02-08",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Bloco Lua Vai",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Vai Embrazando",
+    "data": "2027-02-09",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "PsyShake",
+    "data": "2027-02-13",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "SÚBETE!",
+    "data": "2027-02-14",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco Ultra Carnavibe",
+    "data": "2027-02-14",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Santo Amaro|R. Laguna, entre R. Bragança Paulista e R. Castro Verde",
+  "subprefeitura": "Santo Amaro",
+  "itinerario": "R. Laguna, entre R. Bragança Paulista e R. Castro Verde",
+  "lugar": "Rua Laguna",
+  "jeito": "entre",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.71603,
+    -23.63802
+   ]
+  ],
+  "fama": 25300000,
+  "blocos": [
+   {
+    "nome": "Bloco da Ana Castela",
+    "data": "2027-02-06",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Nattanzinho",
+    "data": "2027-01-30",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Bloco do Ne-Yo",
+    "data": "2027-02-08",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Timbalada",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Carlinhos Brown",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Vybbe",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Sambão",
+    "data": "2027-01-31",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco Love Life",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Não era Amor era ???",
+    "data": "2027-02-09",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Trio Elétrico Baby do Brasil",
+    "data": "2027-02-09",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "MELHOR EU IR no Bloco",
+    "data": "2027-02-13",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Andança",
+    "data": "2027-02-14",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Lapa|Av. Paulo VI, entre Pça. Marcia Alberti Mammana e Av. Sumaré, 1529",
+  "subprefeitura": "Lapa",
+  "itinerario": "Av. Paulo VI, entre Pça. Marcia Alberti Mammana e Av. Sumaré, 1529",
+  "lugar": "Avenida Paulo VI",
+  "jeito": "entre",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.67718,
+    -23.55012
+   ]
+  ],
+  "fama": 24240360,
+  "blocos": [
+   {
+    "nome": "Claudia Leitte",
+    "data": "2027-02-06",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Ritaleena",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bangalafumenga",
+    "data": "2027-01-30",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Camisa 10 VDT",
+    "data": "2027-01-31",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "DIVIRTACIDADE",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Fico Fei Nunca",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Carnafacul - O Bloco!",
+    "data": "2027-02-07",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "FRITAÊ",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Fina Mistura",
+    "data": "2027-02-08",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco da Liga",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Eva",
+    "data": "2027-02-09",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Bloco Baguncinha",
+    "data": "2027-02-09",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "Bloco do Furduncinho",
+    "data": "2027-02-14",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São João, Pça da República, Av. São Luis, R. Cel Xavier de Toledo, Pça Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São João, Pça da República, Av. São Luis, R. Cel Xavier de Toledo, Pça Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64029,
+    -23.54233
+   ]
+  ],
+  "fama": 20038219,
+  "blocos": [
+   {
+    "nome": "Bloco da Iza",
+    "data": "2027-02-09",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Bloco Pipoca na Rua",
+    "data": "2027-02-09",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Secos e Suados",
+    "data": "2027-02-09",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Vila Mariana|Av. Helio Pellegrino, 200 a 800",
+  "subprefeitura": "Vila Mariana",
+  "itinerario": "Av. Helio Pellegrino, 200 a 800",
+  "lugar": "Avenida Hélio Pellegrino",
+  "jeito": "na rua",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.67238,
+    -23.59843
+   ]
+  ],
+  "fama": 9386129,
+  "blocos": [
+   {
+    "nome": "Bloco Solteiro não Trai",
+    "data": "2027-02-09",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Banda Eva",
+    "data": "2027-01-31",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Sambão",
+    "data": "2027-01-30",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Unidos da Ressaca do Diabo",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco do Cha",
+    "data": "2027-02-06",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Ressaquinha",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Pintadinho de Alegria",
+    "data": "2027-02-07",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Afrika Viva",
+    "data": "2027-02-07",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Carnafacul - O Bloco!",
+    "data": "2027-02-08",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Bloco Filhos de Gil",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Love Generation",
+    "data": "2027-02-09",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Axézin - Alexandre Peixe",
+    "data": "2027-02-13",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "cetadoido eletrico",
+    "data": "2027-02-13",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "Bloco do Síndico",
+    "data": "2027-02-14",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Pinheiros|Av. Brigadeiro Faria Lima, 4100 ao 4500",
+  "subprefeitura": "Pinheiros",
+  "itinerario": "Av. Brigadeiro Faria Lima, 4100 ao 4500",
+  "lugar": "Avenida Faria Lima",
+  "jeito": "numeros",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.68114,
+    -23.59176
+   ]
+  ],
+  "fama": 3730929,
+  "blocos": [
+   {
+    "nome": "Bloco do Abrava",
+    "data": "2027-01-30",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Se fui triste não me lembro",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "DIVIRTACIDADE",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Toca",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Boca (Antigo Bloco Boca de Veludo)",
+    "data": "2027-01-31",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "Bloco Bésame Mucho",
+    "data": "2027-02-06",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Bloco Bateria de Rua",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "As Leis de Gaga",
+    "data": "2027-02-07",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco 89",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Dré Tarde",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Te Amo sem Culpa",
+    "data": "2027-02-09",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "É o Tchan",
+    "data": "2027-02-13",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Saulo",
+    "data": "2027-02-13",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco do Silva",
+    "data": "2027-02-13",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "DIVIRTACIDADE",
+    "data": "2027-02-14",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Ordinária",
+    "data": "2027-02-14",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. da Consolação, 2101 ao 585",
+  "subprefeitura": "Sé",
+  "itinerario": "R. da Consolação, 2101 ao 585",
+  "lugar": "Rua da Consolação e Baixo Augusta",
+  "jeito": "numeros",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.66018,
+    -23.55357
+   ]
+  ],
+  "fama": 1371243,
+  "blocos": [
+   {
+    "nome": "Pipoca da Rainha",
+    "data": "2027-02-14",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Acadêmicos do Baixo Augusta",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São Luis, R.Cel. Xavier de Toledo, Theatro Municipal, Pça. Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São Luis, R.Cel. Xavier de Toledo, Theatro Municipal, Pça. Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64345,
+    -23.54503
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Tarado Ni Você",
+    "data": "2027-02-06",
+    "inicio": "11:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São Luis, R. da Consolação, R. Cel. Xavier de Toledo, Shopping Light",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São Luis, R. da Consolação, R. Cel. Xavier de Toledo, Shopping Light",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64345,
+    -23.54503
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "MinhoQueens",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "MinhoQueens (desfile extra)",
+    "data": "2027-02-08",
+    "inicio": "10:00"
+   },
+   {
+    "nome": "Bloco Pipoca na Consolação",
+    "data": "2027-02-07",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho. Pça.da República, Av. Ipiranga",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho. Pça.da República, Av. Ipiranga",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Bloco Siga Bem Caminhoneira",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Meu Santo é Pop",
+    "data": "2027-02-13",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Pça. da República, Av. Ipiranga, Av. São Luis, R. Cel Xavier de Toledo, Shopping Light, Pça.Ramos de Azevedo, R. Conselheiro Crispiniano, Lgo. do Paissandú, Av. São João",
+  "subprefeitura": "Sé",
+  "itinerario": "Pça. da República, Av. Ipiranga, Av. São Luis, R. Cel Xavier de Toledo, Shopping Light, Pça.Ramos de Azevedo, R. Conselheiro Crispiniano, Lgo. do Paissandú, Av. São João",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64357,
+    -23.54494
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Explode Coração",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Pinheiros|R. Henrique Schaumann, 567 ao 125",
+  "subprefeitura": "Pinheiros",
+  "itinerario": "R. Henrique Schaumann, 567 ao 125",
+  "lugar": "Rua Henrique Schaumann",
+  "jeito": "na rua",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.68135,
+    -23.55914
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Bloco Casa Comigo",
+    "data": "2027-01-30",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Bloco Toca Um Samba Aí",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Quizomba",
+    "data": "2027-01-31",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Bloco Me Lembra Que Eu Vou",
+    "data": "2027-02-08",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Não Serve Mestre",
+    "data": "2027-02-08",
+    "inicio": "14:00"
+   },
+   {
+    "nome": "Bloco Praieiro - Jammil",
+    "data": "2027-02-13",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Bloco Se Te Pego não Te Largo",
+    "data": "2027-02-13",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco Quebra Aê",
+    "data": "2027-02-14",
+    "inicio": "08:00"
+   },
+   {
+    "nome": "Bloco do Pablo",
+    "data": "2027-02-14",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Santana/Tucuruvi|Av. Eng. Caetano Álvares",
+  "subprefeitura": "Santana/Tucuruvi",
+  "itinerario": "Av. Eng. Caetano Álvares",
+  "lugar": "Santana/Tucuruvi",
+  "jeito": "lugar",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64653,
+    -23.48739
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Ritaleena",
+    "data": "2027-02-07",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av.Paulista",
+  "subprefeitura": "Sé",
+  "itinerario": "Av.Paulista",
+  "lugar": "Avenida Paulista",
+  "jeito": "lugar",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.65546,
+    -23.56221
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Megashow da Paulista",
+    "data": "2027-01-30",
+    "inicio": "08:00"
+   }
+  ]
+ },
+ {
+  "chave": "Pinheiros|R. Joaquim Antunes, R. Artur de Azevedo, R. Fradique Coutinho,",
+  "subprefeitura": "Pinheiros",
+  "itinerario": "R. Joaquim Antunes, R. Artur de Azevedo, R. Fradique Coutinho,",
+  "lugar": "Pinheiros",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.68247,
+    -23.56308
+   ]
+  ],
+  "fama": 1000000,
+  "blocos": [
+   {
+    "nome": "Confraria do Pasmado",
+    "data": "2027-01-31",
+    "inicio": "11:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. São João, Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. São João, Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64029,
+    -23.54233
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Bahia Sampa",
+    "data": "2027-01-30",
+    "inicio": "11:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. São João,Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. São João,Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64029,
+    -23.54233
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco da Salete Campari",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. Pedro Américo, Pça. da República, Av. Vieira de Carvalho, Lgo. do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Pedro Américo",
+  "subprefeitura": "Sé",
+  "itinerario": "R. Pedro Américo, Pça. da República, Av. Vieira de Carvalho, Lgo. do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Pedro Américo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64241,
+    -23.54205
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Xique Xique do Cairo",
+    "data": "2027-01-30",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marques de Itu, R. Bento Freitas, Largo do Arouche, Av. Vieira de Carvalho",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marques de Itu, R. Bento Freitas, Largo do Arouche, Av. Vieira de Carvalho",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Perdi foi Tudo",
+    "data": "2027-01-30",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, R. Vieira de Carvalho, Pça. da Republica R. Marques de Itu, Pça. da Republica, Av. Ipiranga",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, R. Vieira de Carvalho, Pça. da Republica R. Marques de Itu, Pça. da Republica, Av. Ipiranga",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Carnavalesco tô no Vermelho",
+    "data": "2027-01-30",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Paissandu, Av. São João, Av Ipiranga, R. 24 de Maio, Pça. Ramos de Azevedo (em frente ao Theatro Municipal)",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Paissandu, Av. São João, Av Ipiranga, R. 24 de Maio, Pça. Ramos de Azevedo (em frente ao Theatro Municipal)",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.6388,
+    -23.54315
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco das Putas Vampiras",
+    "data": "2027-01-30",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. São João, Av. Ipiranga, Av. São Luís, R. Coronel Xavier de Toledo, Pça. Ramos, Av. São João",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. São João, Av. Ipiranga, Av. São Luís, R. Coronel Xavier de Toledo, Pça. Ramos, Av. São João",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64029,
+    -23.54233
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Blocos dos Sem Tetos",
+    "data": "2027-01-30",
+    "inicio": "16:00"
+   },
+   {
+    "nome": "Bloco Feminista",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Vieira de Carvalho, Pça. da República, Av. São Luís, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Teatro Municipal, R. Conselheiro Crispiniano, Lgo. do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, Av. Vieira de Carvalho, Lgo. do Arouche",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Vieira de Carvalho, Pça. da República, Av. São Luís, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Teatro Municipal, R. Conselheiro Crispiniano, Lgo. do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, Av. Vieira de Carvalho, Lgo. do Arouche",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64304,
+    -23.54261
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Banda do Fuxico",
+    "data": "2027-01-31",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. Dr.Teodoro Baima, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Teatro Municipal, R. Conselheiro Crispiniano, Lgo. do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, R. Dr.Teodoro Baima",
+  "subprefeitura": "Sé",
+  "itinerario": "R. Dr.Teodoro Baima, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Teatro Municipal, R. Conselheiro Crispiniano, Lgo. do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, R. Dr.Teodoro Baima",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64623,
+    -23.54708
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Banda Redonda",
+    "data": "2027-02-01",
+    "inicio": "17:30"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. Treze de Maio, R. Martinho Prado, R. Martins Fontes, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, R. Conselheiro Crispiniano, Largo do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, Av. São Luiz, Vd. 9 de Julho, R. Santo Antônio, R. Treze de Maio",
+  "subprefeitura": "Sé",
+  "itinerario": "R. Treze de Maio, R. Martinho Prado, R. Martins Fontes, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, R. Conselheiro Crispiniano, Largo do Paissandu, Av. São João, Av. Ipiranga, Pça. da República, Av. São Luiz, Vd. 9 de Julho, R. Santo Antônio, R. Treze de Maio",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64699,
+    -23.55316
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Banda do Candinho",
+    "data": "2027-02-03",
+    "inicio": "19:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Pça.da Republica, Av. Sao Luis, R. da Consolação , R. Cel. Xavier de Toledo, Pça.Ramos, R. Conselheiro Crispiniano, Largo do Paissandu",
+  "subprefeitura": "Sé",
+  "itinerario": "Pça.da Republica, Av. Sao Luis, R. da Consolação , R. Cel. Xavier de Toledo, Pça.Ramos, R. Conselheiro Crispiniano, Largo do Paissandu",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64339,
+    -23.54482
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Ilú Obá de Min",
+    "data": "2027-02-05",
+    "inicio": "19:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marquês de Itu, R. Bento Freitas, Largo do Arouche",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marquês de Itu, R. Bento Freitas, Largo do Arouche",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Perdi foi Tudo/Big Bear",
+    "data": "2027-02-06",
+    "inicio": "09:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo",
+  "subprefeitura": "Sé",
+  "itinerario": "Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64339,
+    -23.54482
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Afro Percussivo Batuquedum",
+    "data": "2027-02-06",
+    "inicio": "10:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, Av. Ipiranga (Edifício Copan)",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, Av. Ipiranga (Edifício Copan)",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Samby & Júnior",
+    "data": "2027-02-06",
+    "inicio": "11:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, R. Conselheiro Crispiniano, Av. São João",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, R. Conselheiro Crispiniano, Av. São João",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64345,
+    -23.54503
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "CarnaVrah",
+    "data": "2027-02-06",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Vieira de Carvalho, Pça da República, R. Marquês de Itu,R. Bento Freitas, Av. Vieira de Carvalho, Largo do Arouche",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Vieira de Carvalho, Pça da República, R. Marquês de Itu,R. Bento Freitas, Av. Vieira de Carvalho, Largo do Arouche",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64304,
+    -23.54261
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Peron É Festa",
+    "data": "2027-02-06",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Polly folia",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça da República,Av. Ipiranga",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça da República,Av. Ipiranga",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Javali",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marquês de Itu, R. Bento Freitas, Lgo. do Arouche",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, R. Marquês de Itu, R. Bento Freitas, Lgo. do Arouche",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Vra power o bloco",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Paissandu, Av. São João, Av. Ipiranga, Av. São Luiz, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Largo do Paissandu",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Paissandu, Av. São João, Av. Ipiranga, Av. São Luiz, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo, Largo do Paissandu",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.6388,
+    -23.54315
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Preto ZUMBIIDO Afropercussivo",
+    "data": "2027-02-06",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. São João, Av. Ipiranga, Av. São Luis, R.Cel. Xavier de Toledo, Pça. Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. São João, Av. Ipiranga, Av. São Luis, R.Cel. Xavier de Toledo, Pça. Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64029,
+    -23.54233
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Boulevard São João - Sabores do Centro",
+    "data": "2027-02-07",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "SP Forró",
+    "data": "2027-02-07",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São João, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São João, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64029,
+    -23.54233
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Domingo Ela não Vai",
+    "data": "2027-02-07",
+    "inicio": "11:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Paissandu, Av. São João, Av. Ipiranga, Av. São Luís, R. da Consolação, R. Cel. Xavier Toledo, Pça. Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Paissandu, Av. São João, Av. Ipiranga, Av. São Luís, R. da Consolação, R. Cel. Xavier Toledo, Pça. Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.6388,
+    -23.54315
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Diquebra",
+    "data": "2027-02-07",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São Luis, R. Cel Xavier de Toledo, Shopping Light, Pça.Ramos de Azevedo, R. Conselheiro Crispiniano, Lgo. do Paissandú",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São Luis, R. Cel Xavier de Toledo, Shopping Light, Pça.Ramos de Azevedo, R. Conselheiro Crispiniano, Lgo. do Paissandú",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64345,
+    -23.54503
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "BrasAfro tô na Rua",
+    "data": "2027-02-07",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo.",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Pça. da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça. Ramos de Azevedo.",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64357,
+    -23.54494
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Afro Pioneiros do Samba Reggae",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, Av. Ipiranga",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça. da República, Av. Ipiranga",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "MistoQuente",
+    "data": "2027-02-08",
+    "inicio": "10:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64339,
+    -23.54482
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Transforma Pride + PEPITA",
+    "data": "2027-02-08",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Liquidificador",
+    "data": "2027-02-08",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64345,
+    -23.54503
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Pipoca",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Tardes de Emoriô",
+    "data": "2027-02-08",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. Bento Freitas, Lgo. do Arouche, R. Vieira de Carvalho, Pça. Da República, Av. São Luis, R. Cel. Xavier de Toledo, R. Cons. Crispiniano, Av. São João, Av. Ipiranga, Pça. Da República, R. Marquês de Itu e R. Bento Freitas",
+  "subprefeitura": "Sé",
+  "itinerario": "R. Bento Freitas, Lgo. do Arouche, R. Vieira de Carvalho, Pça. Da República, Av. São Luis, R. Cel. Xavier de Toledo, R. Cons. Crispiniano, Av. São João, Av. Ipiranga, Pça. Da República, R. Marquês de Itu e R. Bento Freitas",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64544,
+    -23.54193
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Segura a Onça",
+    "data": "2027-02-08",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Arouche, Av. Vieira de Carvalho, Pça da República, Av. Ipiranga, Pça. da República",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Arouche, Av. Vieira de Carvalho, Pça da República, Av. Ipiranga, Pça. da República",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64443,
+    -23.54114
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Batucamina",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Largo do Paissandu,Av. São João, Av. Ipiranga, Av. São Luis, R. Cel Xavier Toledo, Theatro Municipal, Av. São João, Largo do Paissandu",
+  "subprefeitura": "Sé",
+  "itinerario": "Largo do Paissandu,Av. São João, Av. Ipiranga, Av. São Luis, R. Cel Xavier Toledo, Theatro Municipal, Av. São João, Largo do Paissandu",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.6388,
+    -23.54315
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "BATEKOO - Bloco de Carnaval",
+    "data": "2027-02-13",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|Pça. da República, Av. São Luiz, R. Xavier de Toledo, R. Conselheiro Crispiniano, Av. São João, Av. Ipiranga, Pça. da República",
+  "subprefeitura": "Sé",
+  "itinerario": "Pça. da República, Av. São Luiz, R. Xavier de Toledo, R. Conselheiro Crispiniano, Av. São João, Av. Ipiranga, Pça. da República",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.64136,
+    -23.54306
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco éduca",
+    "data": "2027-02-13",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. Bento Freitas, Largo do Arouche, Av. Vieira de Carvalho, Pça da Republica, R.Marques de Itu, R. Bento Freitas",
+  "subprefeitura": "Sé",
+  "itinerario": "R. Bento Freitas, Largo do Arouche, Av. Vieira de Carvalho, Pça da Republica, R.Marques de Itu, R. Bento Freitas",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "volta",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64544,
+    -23.54193
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Xique Xique do Cairo",
+    "data": "2027-02-13",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Santana/Tucuruvi|Av. Eng. Caetano Álvares, 6580 a 7900",
+  "subprefeitura": "Santana/Tucuruvi",
+  "itinerario": "Av. Eng. Caetano Álvares, 6580 a 7900",
+  "lugar": "Santana/Tucuruvi",
+  "jeito": "numeros",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.62815,
+    -23.47928
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco #VemDançar",
+    "data": "2027-01-31",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Santana/Tucuruvi|Av. Águas de São Pedro, R. Maria do Carmo Sene, R. Professor Alfredo Bresser, R. Julia Lopes de Almeida, Pça. Lions, Av. Águas de São Pedro",
+  "subprefeitura": "Santana/Tucuruvi",
+  "itinerario": "Av. Águas de São Pedro, R. Maria do Carmo Sene, R. Professor Alfredo Bresser, R. Julia Lopes de Almeida, Pça. Lions, Av. Águas de São Pedro",
+  "lugar": "Santana/Tucuruvi",
+  "jeito": "volta aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.61235,
+    -23.48744
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco do Paulicéia",
+    "data": "2027-01-31",
+    "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Freguesia/Brasilândia|Av. Miguel Conejo, 1837 a Av. Miguel Conejo, 797",
+  "subprefeitura": "Freguesia/Brasilândia",
+  "itinerario": "Av. Miguel Conejo, 1837 a Av. Miguel Conejo, 797",
+  "lugar": "Avenida Miguel Conejo",
+  "jeito": "na rua",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.69284,
+    -23.49698
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Urubozinho",
+    "data": "2027-01-30",
+    "inicio": "09:00"
+   },
+   {
+    "nome": "Associação Recreativa e Cultural Bloco Carnavalesco Akió",
+    "data": "2027-01-30",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Urubó",
+    "data": "2027-01-31",
+    "inicio": "12:00"
+   },
+   {
+    "nome": "Bloco Jah é",
+    "data": "2027-01-31",
+    "inicio": "15:00"
+   },
+   {
+    "nome": "Bloco Urubó",
+    "data": "2027-02-06",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Urubó",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco AYO",
+    "data": "2027-02-09",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Associação Recreativa e Cultural Bloco Carnavalesco Akió",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   },
+   {
+    "nome": "Bloco Jah é",
+    "data": "2027-02-09",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "Jaçanã/Tremembé|R. Manuel Gaya (entre Av. Cel Sezefredo Fagundes e R, dos Coqueiros)",
+  "subprefeitura": "Jaçanã/Tremembé",
+  "itinerario": "R. Manuel Gaya (entre Av. Cel Sezefredo Fagundes e R, dos Coqueiros)",
+  "lugar": "Jaçanã/Tremembé",
+  "jeito": "entre",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.60321,
+    -23.46279
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Banda Grone's - G.C.E. Grone's",
+    "data": "2027-01-31",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
+  "chave": "Jaçanã/Tremembé|R. São Luiz Gonzaga, Pça. Comendador Alberto de Sousa, R. São Luiz Gonzaga",
+  "subprefeitura": "Jaçanã/Tremembé",
+  "itinerario": "R. São Luiz Gonzaga, Pça. Comendador Alberto de Sousa, R. São Luiz Gonzaga",
+  "lugar": "Jaçanã/Tremembé",
+  "jeito": "volta",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.58452,
+    -23.46518
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco do Salve",
+    "data": "2027-02-09",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Mooca|R. Martins Pena, R. Almirante Calheiros, R. Gonçalves Crespo, R. Teixeira de Melo, R. Martins Pena",
+  "subprefeitura": "Mooca",
+  "itinerario": "R. Martins Pena, R. Almirante Calheiros, R. Gonçalves Crespo, R. Teixeira de Melo, R. Martins Pena",
+  "lugar": "Mooca",
+  "jeito": "volta",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.57708,
+    -23.53761
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Tatuzinho",
+    "data": "2027-02-06",
+    "inicio": "09:00"
+   }
+  ]
+ },
+ {
+  "chave": "Mooca|R. Icem, 10 ao 80",
+  "subprefeitura": "Mooca",
+  "itinerario": "R. Icem, 10 ao 80",
+  "lugar": "Mooca",
+  "jeito": "na rua",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.57612,
+    -23.54303
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Tatuzinho",
+    "data": "2027-02-07",
+    "inicio": "13:00"
+   }
+  ]
+ },
+ {
+  "chave": "Perus|Av. Dr. Sylvio de Campos, Pça. Luiz Nery, 418 ao 202",
+  "subprefeitura": "Perus",
+  "itinerario": "Av. Dr. Sylvio de Campos, Pça. Luiz Nery, 418 ao 202",
+  "lugar": "Perus",
+  "jeito": "na rua",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.75778,
+    -23.40696
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Turminha do Bem",
+    "data": "2027-02-09",
+    "inicio": "15:00"
+   }
+  ]
+ },
+ {
+  "chave": "São Miguel Paulista|R. Rio do Sono, entre R. Cidade dos Reis e R. Adobê",
+  "subprefeitura": "São Miguel Paulista",
+  "itinerario": "R. Rio do Sono, entre R. Cidade dos Reis e R. Adobê",
+  "lugar": "São Miguel Paulista",
+  "jeito": "entre",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.38673,
+    -23.48343
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloco Afro da Vovó Zulma",
+    "data": "2027-02-09",
+    "inicio": "14:00"
+   }
+  ]
+ }
+]

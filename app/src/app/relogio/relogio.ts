@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, InjectionToken, inject, signal } from '@angular/core';
 
+import { DIA_DE_DEMONSTRACAO } from '../dados/data-de-demonstracao';
+
 const FORMATO_DA_DATA = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$/;
 
 /** O carnaval é em São Paulo: o dia e a hora do app são sempre os de lá, seja qual for o fuso do celular. */
@@ -28,20 +30,15 @@ export function horaDeSaoPaulo(instante: Date): Date {
   return new Date(partes['year'], partes['month'] - 1, partes['day'], partes['hour'], partes['minute'], partes['second']);
 }
 
-/**
- * O "hoje" de mentira usado enquanto o app só tem os dados de teste do carnaval de 2026: domingo,
- * 08/02/2026 (o dia do Bloco Skol, com o Calvin Harris), meio-dia. Ao trocar os dados de ano, troque
- * esta data também. Para usar o relógio de verdade, troque por nulo
- * (provedor `{ provide: DATA_DE_DEMONSTRACAO, useValue: null }`).
- */
+/** O "hoje" de demonstração, quando os dados pedem um. Nulo: vale o relógio de verdade. */
 export const DATA_DE_DEMONSTRACAO = new InjectionToken<Date | null>('DATA_DE_DEMONSTRACAO', {
   providedIn: 'root',
-  factory: () => new Date(2026, 1, 8, 12, 0),
+  factory: () => DIA_DE_DEMONSTRACAO,
 });
 
 /**
- * `?hoje=relogio` usa o relógio de verdade mesmo enquanto existe a data de demonstração: é como o site
- * publicado vai funcionar no carnaval (e é o que o teste no navegador usa para a virada do dia).
+ * `?hoje=relogio` usa o relógio de verdade mesmo quando existe a data de demonstração (é o que o teste no
+ * navegador usa para a virada do dia).
  */
 export const RELOGIO_DE_VERDADE = 'relogio';
 
@@ -69,7 +66,7 @@ export function lerDataDeTeste(texto: string | null): Date | undefined {
 /**
  * Sabe que dia e hora são "agora".
  * Ordem: 1) a data do endereço, como `?hoje=2026-02-14T14:00`; 2) o "hoje" de demonstração
- * (08/02/2026), enquanto os dados forem os de teste (menos com `?hoje=relogio`); 3) o relógio do
+ * dos dados, quando existe um (menos com `?hoje=relogio`); 3) o relógio do
  * celular, na hora de São Paulo. Nos dois primeiros casos "agora" fica parado e a tela avisa que é uma
  * data de teste. A data de teste já é a hora de São Paulo.
  */

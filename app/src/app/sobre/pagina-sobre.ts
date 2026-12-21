@@ -25,7 +25,7 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO } from './contato';
     <h3 class="secao">De onde vêm os dados</h3>
     <ul>
       <li>
-        <strong>Blocos:</strong> a lista oficial dos blocos aprovados, publicada no Diário Oficial da
+        <strong>Blocos:</strong> a lista oficial dos blocos, publicada no Diário Oficial da
         Cidade de São Paulo. Os artistas e o estilo vêm de notícias, só quando elas citam.
       </li>
       <li>

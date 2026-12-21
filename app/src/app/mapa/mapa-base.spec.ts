@@ -372,6 +372,21 @@ describe('MapaBase', () => {
       await mudar({ selecionado: 'pinheiros' });
       expect(falso.pinos()[0].elemento.querySelector('.numero')).toBeNull();
     });
+
+    it('muda no pino do ponto escolhido quando a aba muda: de 15 blocos na Geral para 2 em Hoje', async () => {
+      const comQuantos = (quantos: number) => ({ ...SE, quantos, nome: `Monobloco e mais ${quantos - 1}` });
+      const { falso, mudar } = await renderizar([comQuantos(15)]);
+      await mudar({ selecionado: 'se' });
+      expect(falso.pinos()[0].elemento.querySelector('.numero')?.textContent).toBe('15');
+      await mudar({ pontos: [comQuantos(2)] });
+      expect(falso.pinos().length).toBe(1);
+      expect(falso.pinos()[0].elemento.querySelector('.numero')?.textContent).toBe('2');
+      expect(falso.pinos()[0].elemento.getAttribute('aria-label')).toBe('Monobloco e mais 1');
+      // Com os mesmos blocos, o pino continua o mesmo.
+      const elemento = falso.pinos()[0].elemento;
+      await mudar({ pontos: [comQuantos(2)] });
+      expect(falso.pinos()[0].elemento).toBe(elemento);
+    });
   });
 
   describe('os trajetos', () => {

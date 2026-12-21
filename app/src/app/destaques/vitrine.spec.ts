@@ -9,8 +9,10 @@ import {
   lgbtDaVitrine,
   lugaresPorZona,
   naVitrine,
+  programacoesEmAlta,
   proximosDaVitrine,
 } from './vitrine';
+import { periodo } from './programacoes-em-alta';
 
 const bloco = (id: string, inicio: string, fim: string, seguidores = 0, estilo?: Bloco['estilo']): Bloco => ({
   id,
@@ -62,6 +64,28 @@ describe('A vitrine do Descobrir', () => {
         rolandoGrande,
         rolandoPequeno,
       ]);
+    });
+  });
+
+  describe('as programações em alta', () => {
+    const emAlta = (id: string, data: string): Bloco => ({ ...bloco(id, '13:00', '17:00'), data, emAlta: true });
+
+    it('só têm os blocos em alta, separados em pré, carnaval e pós', () => {
+      const pre = emAlta('pre', '2026-02-08');
+      const sabado = emAlta('sabado', '2026-02-14');
+      const terca = emAlta('terca', '2026-02-17');
+      expect(programacoesEmAlta([pre, bloco('outro', '13:00', '17:00'), sabado, terca])).toEqual([
+        { parte: 'pre', blocos: [pre] },
+        { parte: 'carnaval', blocos: [sabado, terca] },
+      ]);
+      expect(programacoesEmAlta([])).toEqual([]);
+    });
+
+    it('dizem de que dia a que dia vai cada parte', () => {
+      expect(periodo(['2027-02-13', '2027-02-13'])).toBe('13 de fevereiro');
+      expect(periodo(['2027-01-30', '2027-01-30', '2027-01-31'])).toBe('30 e 31 de janeiro');
+      expect(periodo(['2027-02-06', '2027-02-07', '2027-02-09'])).toBe('6 a 9 de fevereiro');
+      expect(periodo(['2027-01-31', '2027-02-01'])).toBe('31 de janeiro e 1 de fevereiro');
     });
   });
 

@@ -6,6 +6,10 @@ Uso: python -I ler_tabela.py cru.txt saida.json
 No modo -raw o texto sai na ordem em que o PDF foi escrito: célula por célula, linha por linha
 da tabela. Cada bloco é: o nome, a data ("08/02/2026 - Pré Carnaval"), a subprefeitura, o
 itinerário e os três horários (concentração, desfile e término), que fecham o bloco.
+
+A lista de 2027 tem outra ordem: o número da linha, a subprefeitura, o ID, o nome, a data com o
+período, o trajeto e os três horários. O número da linha, que vai de 1 em 1, diz onde cada bloco
+começa. O script reconhece sozinho qual das duas é.
 """
 
 import json
@@ -21,7 +25,7 @@ SUBPREFEITURAS = {
     "Pirituba/Jaraguá", "Santana/Tucuruvi", "Santo Amaro", "São Mateus", "São Miguel Paulista",
     "Sapopemba", "Sé", "Vila Maria/Vila Guilherme", "Vila Mariana", "Vila Prudente",
 }
-VARIANTES = {"Moóca": "Mooca"}
+VARIANTES = {"Moóca": "Mooca", "S. Miguel Paulista": "São Miguel Paulista"}
 CANONICO = {n.lower(): n for n in SUBPREFEITURAS} | {v.lower(): n for v, n in VARIANTES.items()}
 SUB = re.compile(
     r"^("
@@ -49,7 +53,69 @@ def espacos(texto):
     return re.sub(r"\s+", " ", texto).strip()
 
 
+def gravar(blocos, problemas):
+    for p in problemas:
+        print("problema:", p)
+    json.dump(blocos, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(blocos), "blocos;", len(problemas), "com problema")
+
+
+CABECALHO_NUMERADO = re.compile(r"^nº Subprefeitura ID 20\d\d Bloco Data desfile Trajeto$", re.MULTILINE)
+RODAPE = re.compile(r"^\d+/\d+$")
+OUTRAS_DO_CABECALHO = {"Horário Início", "Concentração", "Desfile", "Horário Término Desfile"}
+DATA_NUMERADA = re.compile(r"(\d\d)/(\d\d)/(20\d\d)\s*(?:-\s*)?(Pré|Período|Pós)[\s-]+Carnaval\s*", re.IGNORECASE)
+
+
+def ler_numerada(texto):
+    """A lista com as linhas numeradas (a de 2027)."""
+    linhas = []
+    for pagina, conteudo in enumerate(texto.split("\f"), start=1):
+        for linha in map(str.strip, conteudo.split("\n")):
+            if linha and linha not in OUTRAS_DO_CABECALHO and not RODAPE.match(linha) and not CABECALHO_NUMERADO.match(linha):
+                linhas.append((pagina, linha))
+
+    # Cada bloco começa na linha com o número seguinte, a subprefeitura e o ID.
+    registros = []
+    for pagina, linha in linhas:
+        numero = re.match(rf"{len(registros) + 1}\s+", linha)
+        sub = SUB.match(linha[numero.end():]) if numero else None
+        depois = linha[numero.end() + sub.end():] if sub else ""
+        id_oficial = re.match(r"(\d+)(?:\s+|$)", depois)
+        if id_oficial:
+            registros.append([pagina, sub.group(1), id_oficial.group(1), [depois[id_oficial.end():]]])
+        elif registros:
+            registros[-1][3].append(linha)
+
+    blocos, problemas = [], []
+    for pagina, sub, id_oficial, partes in registros:
+        tudo = espacos(" ".join(partes))
+        horarios = HORARIOS.search(tudo)
+        data = DATA_NUMERADA.search(tudo)
+        if not (horarios and data):
+            problemas.append({"id": id_oficial, "texto": tudo})
+            continue
+        bloco = {
+            "nome": espacos(tudo[: data.start()]),
+            "data": f"{data.group(3)}-{data.group(2)}-{data.group(1)}",
+            "periodo": data.group(4).capitalize(),
+            "subprefeitura": CANONICO[re.sub(r"\s*/\s*", "/", espacos(sub)).lower()],
+            "itinerario": tudo[data.end(): horarios.start()].strip(),
+            "concentracao": hora(horarios.group(1)),
+            "desfile": hora(horarios.group(2)),
+            "termino": hora(horarios.group(3)),
+            "pagina": pagina,
+        }
+        if not (bloco["nome"] and bloco["itinerario"]):
+            problemas.append(bloco)
+        blocos.append(bloco)
+    return blocos, problemas
+
+
 texto = open(sys.argv[1], encoding="utf-8").read()
+if CABECALHO_NUMERADO.search(texto):
+    gravar(*ler_numerada(texto))
+    sys.exit()
+
 linhas = []
 for numero, pagina in enumerate(texto.split("\f"), start=1):
     linhas += [(numero, l.strip()) for l in pagina.split("\n") if l.strip() and l.strip() not in CABECALHO]
@@ -93,9 +159,6 @@ for numero, linha in linhas:
     blocos.append(bloco)
     nome, resto, pagina = [], [], None
 
-for p in problemas:
-    print("problema:", p)
 if nome or resto:
     print("sobrou:", nome, resto)
-json.dump(blocos, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(len(blocos), "blocos;", len(problemas), "com problema")
+gravar(blocos, problemas)

@@ -20,10 +20,9 @@ O que ele faz, em ordem:
    para todos os anos. Baixar tudo leva perto de uma hora.
    Baixa também as estações de metrô, trem e monotrilho, com as linhas (baixar_estacoes.py), para a
    pasta do ano, só se ainda não tiver (estacoes.json).
-3. Acha o pino de cada bloco no mapa (a concentração) e a linha do trajeto (tracar.py), e grava
-   tracados.json e relatorio.txt (os itinerários que não deram certo). É a etapa mais lenta:
-   leva bem mais de 8 minutos. Os endereços e as rotas já procurados ficam em
-   scripts/dados/cache e não são pedidos de novo; cada endereço novo leva 15 segundos, a regra do
+3. Acha o pino de cada bloco que entra no app (a concentração) e a linha do trajeto (tracar.py), e
+   grava tracados.json e relatorio.txt (os itinerários que não deram certo). Os endereços já
+   procurados ficam em scripts/dados/cache e não são pedidos de novo; cada endereço novo leva 15 segundos, a regra do
    Nominatim para scripts longos (veja tracar.py).
 4. Grava os arquivos do app (gerar_dados.py), já com os pinos que eu conferi à mão
    (pinos-conferidos.json), e a lista dos pinos para conferir (pinos-para-conferir.json).
@@ -92,15 +91,19 @@ estacoes = os.path.join(pasta_do_ano, "estacoes.json")
 if not os.path.exists(estacoes):
     rodar("baixar_estacoes.py", estacoes)
 
-# 3. O ponto e a linha de cada bloco.
+# 3. O ponto e a linha de cada bloco que entra no app.
+itinerarios = os.path.join(pasta_do_ano, "itinerarios.json")
+rodar("gerar_dados.py", pasta_do_ano, itinerarios, "--quem-entra")
 rodar(
     "tracar.py",
     oficiais,
     RUAS,
     os.path.join(AQUI, "cache", "enderecos.json"),
     os.path.join(pasta_do_ano, "tracados.json"),
+    itinerarios,
     saida=os.path.join(pasta_do_ano, "relatorio.txt"),
 )
+os.remove(itinerarios)
 
 # 4. Os arquivos do app.
 rodar("gerar_dados.py", pasta_do_ano, DADOS_DO_APP)

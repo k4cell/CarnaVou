@@ -38,7 +38,7 @@ export const INDICE_DO_GUIA: readonly ResumoDoArtigo[] = [
   {
     id: 'megablocos',
     titulo: 'Os megablocos e onde eles se concentram',
-    descricao: 'O que é um megabloco, as ruas que a Prefeitura reservou para eles em 2027 e como foram os circuitos em 2026.',
+    descricao: 'O que é um megabloco, as ruas que a Prefeitura reservou para eles em 2027 e quem sai em cada uma.',
   },
   {
     id: 'como-usar-o-carnavou',

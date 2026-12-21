@@ -2,10 +2,10 @@ import { FONTES } from '../fontes';
 import { ConteudoDoArtigo, lista, paragrafo, titulo } from '../texto';
 
 export const CARNAVAL_DE_RUA_DE_SAO_PAULO: ConteudoDoArtigo = {
-  atualizadoEm: '17 de dezembro de 2026',
+  atualizadoEm: '21 de dezembro de 2026',
   partes: [
     paragrafo(
-      'O carnaval de rua de São Paulo virou uma das maiores festas do país. Em 2026, a programação oficial teve cerca de 630 blocos, e a Prefeitura calcula que 17,3 milhões de foliões passaram pelas ruas da cidade em fevereiro. Para 2027, 741 blocos já estavam inscritos no começo de outubro de 2026, quase 18% a mais do que na edição anterior.',
+      'O carnaval de rua de São Paulo virou uma das maiores festas do país. Em 2026, a Prefeitura calcula que 17,3 milhões de foliões passaram pelas ruas da cidade em fevereiro. Para 2027, são 780 blocos inscritos, quase 14% a mais do que na edição anterior.',
     ),
     paragrafo(
       'Com tanta coisa acontecendo ao mesmo tempo, ajuda entender como a festa é organizada: quando ela acontece, quem decide onde cada bloco sai e por que quase tudo acaba antes de escurecer.',
@@ -29,7 +29,7 @@ export const CARNAVAL_DE_RUA_DE_SAO_PAULO: ConteudoDoArtigo = {
       'Os blocos não saem quando querem. Cada um se inscreve na Prefeitura, que analisa os pedidos junto com a SPTuris, a empresa de turismo e eventos da cidade, e decide o dia, o horário e o trajeto de cada desfile. Para 2027, as inscrições foram em setembro de 2026, em duas etapas: primeiro os blocos que desfilaram em 2026 e, depois, os grupos novos. O bloco faz uma inscrição para cada dia em que quer sair.',
     ),
     paragrafo(
-      'Depois da análise, a relação dos blocos aprovados é publicada no Diário Oficial da Cidade, com o dia, os horários e o itinerário de cada um. Essa é a fonte do CarnaVou: em 2026, foi a Portaria Conjunta SPTuris/SMC nº 1, de 22 de janeiro, com cerca de 630 blocos.',
+      'Depois da análise, a relação dos blocos é publicada no Diário Oficial da Cidade, com o dia, os horários e o itinerário de cada um. Essa é a fonte do CarnaVou: para 2027, é a lista de 26 de novembro de 2026, com 780 blocos.',
     ),
 
     titulo('Os horários que os blocos têm de cumprir'),
@@ -45,12 +45,12 @@ export const CARNAVAL_DE_RUA_DE_SAO_PAULO: ConteudoDoArtigo = {
       'Na lista oficial, cada bloco tem três momentos. A **concentração** é quando o bloco começa a se juntar no ponto de saída: a bateria afina, o trio liga o som e o público chega. É esse o horário que o CarnaVou mostra como o começo do bloco. O **desfile** é quando ele sai andando pelo trajeto, e a **dispersão** é o fim, quando a música para e o público vai embora.',
     ),
     paragrafo(
-      'Chegar na concentração costuma ser o melhor jeito de achar o bloco: depois que ele sai, o público se espalha pelo trajeto. O trajeto de cada bloco está na página dele no CarnaVou e no [mapa](/mapa).',
+      'Chegar na concentração costuma ser o melhor jeito de achar o bloco: depois que ele sai, o público se espalha pelo trajeto. O ponto da concentração de cada bloco está no [mapa](/mapa), e as ruas por onde ele passa, na página dele.',
     ),
 
     titulo('Bloco de bairro e megabloco'),
     paragrafo(
-      'Megabloco é o nome que a imprensa e a Prefeitura dão aos blocos gigantes, com trio elétrico, artista famoso e centenas de milhares de pessoas. Eles se concentram em ruas largas, reservadas para isso, como a Avenida Pedro Álvares Cabral, no Ibirapuera, e a Rua da Consolação. As ruas de 2027 e como foram os circuitos em 2026 estão no artigo [Os megablocos e onde eles se concentram](/guia/megablocos).',
+      'Megabloco é o nome que a imprensa e a Prefeitura dão aos blocos gigantes, com trio elétrico, artista famoso e centenas de milhares de pessoas. Eles se concentram em ruas largas, reservadas para isso, como a Avenida Pedro Álvares Cabral, no Ibirapuera, e a Rua da Consolação. As ruas de 2027 e quem sai em cada uma estão no artigo [Os megablocos e onde eles se concentram](/guia/megablocos).',
     ),
     paragrafo(
       'A maioria dos blocos, porém, é de bairro: sai de uma praça ou de uma rua menor, com bateria ou banda, e reúne a vizinhança e quem gosta daquele som. Cada um tem o seu repertório, a sua fantasia e a sua turma, e é ali que dá para pular sem ser empurrado.',
@@ -68,6 +68,6 @@ export const CARNAVAL_DE_RUA_DE_SAO_PAULO: ConteudoDoArtigo = {
     FONTES.inscricoes2027,
     FONTES.inscritos2027,
     FONTES.ivete2026,
-    { nome: 'Diário Oficial da Cidade de São Paulo: Portaria Conjunta SPTuris/SMC nº 1, de 22/01/2026', endereco: 'https://diariooficial.prefeitura.sp.gov.br/' },
+    { nome: 'Diário Oficial da Cidade de São Paulo: a lista dos blocos do carnaval de rua de 2027', endereco: 'https://diariooficial.prefeitura.sp.gov.br/' },
   ],
 };

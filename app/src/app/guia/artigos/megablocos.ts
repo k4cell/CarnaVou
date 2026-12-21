@@ -2,7 +2,7 @@ import { FONTES } from '../fontes';
 import { ConteudoDoArtigo, lista, paragrafo, titulo } from '../texto';
 
 export const MEGABLOCOS: ConteudoDoArtigo = {
-  atualizadoEm: '17 de dezembro de 2026',
+  atualizadoEm: '21 de dezembro de 2026',
   partes: [
     paragrafo(
       'Megabloco é o nome que a imprensa e a Prefeitura dão aos blocos gigantes de São Paulo: trio elétrico, artista famoso e um público que enche avenidas inteiras. Um dos maiores de 2026 foi o da Ivete Sangalo, no sábado de pré-carnaval, que reuniu 1,2 milhão de pessoas no entorno do Parque Ibirapuera, segundo a estimativa da Polícia Militar.',
@@ -27,18 +27,21 @@ export const MEGABLOCOS: ConteudoDoArtigo = {
       'Avenida Cecília Lottenberg e Avenida Arquiteto Carlos Bratke, na região da Rua Laguna, em Santo Amaro.',
     ),
     paragrafo(
-      'Qual megabloco sai em qual rua, e em que dia, só se sabe com a lista oficial dos blocos aprovados, publicada no Diário Oficial. Quando ela sai, os megablocos aparecem no CarnaVou entre os primeiros das listas, e a página de cada um mostra o horário, o trajeto e as atrações divulgadas.',
+      'Quem sai em qual rua, e em que dia, está na lista oficial dos blocos, publicada no Diário Oficial em 26 de novembro de 2026. No CarnaVou, os megablocos aparecem entre os primeiros das listas, e a página de cada um mostra o horário, as ruas e as atrações divulgadas.',
     ),
 
-    titulo('Como foram os circuitos em 2026'),
+    titulo('Quem sai em cada circuito em 2027'),
     lista(
-      '[Parque Ibirapuera](/local/ibirapuera), na Avenida Pedro Álvares Cabral: o circuito dos grandes trios. Teve Ivete Sangalo no pré-carnaval, Gloria Groove e Lauana Prado no sábado de carnaval e Michel Teló e Pocah no domingo.',
-      '[Rua da Consolação e Baixo Augusta](/local/consolacao): no domingo de pré-carnaval, o Bloco Skol, com Calvin Harris, e o Acadêmicos do Baixo Augusta saíram no mesmo dia. No pós-carnaval, foi a vez da Pipoca da Rainha, de Daniela Mercury.',
-      '[Avenida Faria Lima](/local/faria-lima): o Bloco do Abrava, de Tiago Abravanel, e blocos com Di Ferrero e Supla.',
-      '[Av. Ipiranga, São João e República](/local/ipiranga-sao-joao): o circuito do Centro, com dezenas de blocos ao longo do carnaval.',
-      '[Rua Henrique Schaumann](/local/henrique-schaumann) e [Pinheiros](/local/pinheiros): o Bloco Casa Comigo, o Sargento Pimenta, com músicas dos Beatles, e a Confraria do Pasmado.',
-      '[Avenida Paulo VI](/local/paulo-vi): o Bloco Ritaleena, com músicas de Rita Lee, e o Megabloco Emo.',
-      '[Santo Amaro](/local/santo-amaro): o Bloco Modo Surto, com Luísa Sonza, Pocah e Gretchen.',
+      '[Parque Ibirapuera](/local/ibirapuera), na Avenida Pedro Álvares Cabral: o circuito dos grandes trios. No pré-carnaval, Quem Pede, Pede, com Ivete Sangalo, Bicho Maluco Beleza, com Alceu Valença, e Monobloco. No carnaval, Agrada Gregos, Bloco da Pocah, Bloco da Pabllo e Galo da Madrugada. No pós, BaianaSystem e Bloco Beats, com Pedro Sampaio.',
+      '[Rua Laguna](/local/laguna), em Santo Amaro: Bloco da Ana Castela, no sábado de carnaval, Bloco do Ne-Yo e Timbalada, na segunda, e Carlinhos Brown, na terça.',
+      '[Avenida Hélio Pellegrino](/local/helio-pellegrino): Banda Eva, no domingo de pré-carnaval.',
+      '[Av. Marquês de São Vicente](/local/marques-de-sao-vicente), na Barra Funda: Bloco da Lexa, no domingo de pré-carnaval, Bloco Emo, no sábado, e Bloco do Dilsinho, na terça de carnaval.',
+      '[Rua da Consolação e Baixo Augusta](/local/consolacao): Acadêmicos do Baixo Augusta, no domingo de pré-carnaval, e Pipoca da Rainha, com Daniela Mercury, no domingo de pós.',
+      '[Av. Ipiranga, São João e República](/local/ipiranga-sao-joao): o circuito do Centro, com dezenas de blocos. Tarado Ni Você e MinhoQueens, no sábado de carnaval, Explode Coração, no domingo, e Bloco da Iza, na terça.',
+      '[Avenida Faria Lima](/local/faria-lima): Bloco do Abrava, com Tiago Abravanel, no pré-carnaval, e É o Tchan e Saulo, no pós.',
+      '[Avenida Paulo VI](/local/paulo-vi), no Sumaré: Ritaleena, com músicas de Rita Lee, no pré-carnaval, e Claudia Leitte, no sábado de carnaval.',
+      '[Rua Henrique Schaumann](/local/henrique-schaumann), em Pinheiros: Bloco Casa Comigo, no sábado de pré-carnaval.',
+      '[Avenida Paulista](/local/paulista): um megashow de graça, no sábado de pré-carnaval.',
     ),
 
     titulo('Dicas para megabloco'),
@@ -51,5 +54,5 @@ export const MEGABLOCOS: ConteudoDoArtigo = {
       '**Saia pela lateral, não atrás do trio.** Quando o bloco acaba, todo mundo vai embora junto pela mesma rua. Sair pelas ruas de lado, antes do fim, evita o pior do aperto.',
     ),
   ],
-  fontes: [FONTES.ivete2026, FONTES.inscricoes2027, FONTES.ibirapuera2026, FONTES.megablocos2026],
+  fontes: [FONTES.ivete2026, FONTES.inscricoes2027, FONTES.inscritos2027, FONTES.principais2027],
 };

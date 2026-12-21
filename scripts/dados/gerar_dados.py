@@ -3,6 +3,8 @@ e as linhas de metrô e trem do mapa (app/public/mapa/metro-e-trem.json).
 
 Uso: python -I gerar_dados.py pasta_do_ano pasta_dos_dados_do_app
 (o atualizar.py roda este script junto com os outros; normalmente é só ele que se usa)
+Com python -I gerar_dados.py pasta_do_ano saida.json --quem-entra, só grava os itinerários dos blocos
+que entram no app.
 
 Da pasta do ano (scripts/dados/2026, por exemplo) vêm:
 - sobre.json: o ano e o nome da publicação oficial.
@@ -16,6 +18,8 @@ Da pasta do ano (scripts/dados/2026, por exemplo) vêm:
   nome e pelo dia.
 - megablocos-das-noticias.json (se tiver): blocos que as notícias chamam de megabloco; valem pelo
   nome da lista oficial, em todos os dias do bloco.
+- em-alta.json (se tiver): os blocos das "Programações em alta" do Descobrir; valem pelo nome da lista
+  oficial e pelo dia.
 - nomes-das-noticias.json (se tiver): o nome que o povo usa, no lugar do nome cru da lista oficial,
   só quando uma fonte escreve assim. O id do bloco continua vindo do nome oficial.
 - pinos-conferidos.json (se tiver): os pinos que eu conferi à mão na ferramenta (conferir_pinos.py).
@@ -66,6 +70,12 @@ GRANDES_PONTOS = [
     ("faria-lima", "Avenida Faria Lima", "oeste", "faria lima"),
     ("paulo-vi", "Avenida Paulo VI", "oeste", "paulo vi"),
     ("henrique-schaumann", "Rua Henrique Schaumann", "oeste", "henrique schaumann"),
+    # Voltaram a ser circuito de megabloco em 2027 (a lista da Prefeitura, com a Avenida Paulista).
+    ("laguna", "Rua Laguna", "sul", "laguna"),
+    ("helio-pellegrino", "Avenida Hélio Pellegrino", "sul", "helio pellegrino"),
+    ("marques-de-sao-vicente", "Av. Marquês de São Vicente", "oeste", "marques de sao vicente"),
+    ("miguel-conejo", "Avenida Miguel Conejo", "norte", "miguel conejo"),
+    ("paulista", "Avenida Paulista", "centro", r"av[.]? ?paulista"),
 ]
 # O circuito do centro é o único de várias ruas: vale quem passa por qualquer uma delas.
 CIRCUITO_DO_CENTRO = ("ipiranga-sao-joao", "Av. Ipiranga, São João e República", "centro")
@@ -85,6 +95,8 @@ def desfila_so_na_rua(itinerario, rua):
     if not achou:
         return False
     resto = re.sub(TRECHO_DA_RUA, "", sem_acento(itinerario)[achou.end():])
+    # "Av. Miguel Conejo, 1837 a Av. Miguel Conejo, 797" é a mesma rua, escrita duas vezes.
+    resto = re.sub(TIPO_DE_RUA + rua, "", resto)
     return not re.search(TIPO_DE_RUA, resto)
 
 
@@ -183,7 +195,7 @@ design = os.path.dirname(os.path.abspath(__file__))
 projeto = os.path.dirname(os.path.dirname(design))
 sobre = ler(f"{pasta_do_ano}/sobre.json")
 todos_os_oficiais = ler(f"{pasta_do_ano}/blocos-oficiais.json")
-tracados = ler(f"{pasta_do_ano}/tracados.json")
+tracados = ler(f"{pasta_do_ano}/tracados.json", {})
 conferidos = ler(f"{pasta_do_ano}/pinos-conferidos.json", {"pinos": {}})["pinos"]
 antigos = ler(f"{pasta_do_ano}/atracoes-das-noticias.json")
 for antigo in antigos:
@@ -192,6 +204,7 @@ for antigo in antigos:
 destaques = {(d["nome"], d["subprefeitura"]) for d in ler(f"{pasta_do_ano}/destaques-das-noticias.json", {"blocos": []})["blocos"]}
 lgbt = {(chave_do_nome(d["nome"]), d["data"]) for d in ler(f"{pasta_do_ano}/lgbt-das-noticias.json", {"blocos": []})["blocos"]}
 megablocos = {d["nome"] for d in ler(f"{pasta_do_ano}/megablocos-das-noticias.json", {"blocos": []})["blocos"]}
+em_alta = {(d["nome"], d["data"]) for d in ler(f"{pasta_do_ano}/em-alta.json", {"blocos": []})["blocos"]}
 nomes_do_povo = {d["oficial"]: d["nome"] for d in ler(f"{pasta_do_ano}/nomes-das-noticias.json", {"blocos": []})["blocos"]}
 artistas = {nome: dados for nome, dados in ler(f"{design}/seguidores.json").items() if not nome.startswith("_")}
 seguidores = {nome: dados["seguidores"] for nome, dados in artistas.items()}
@@ -252,9 +265,16 @@ def entra(bloco):
 
 
 oficiais = [b for b in todos_os_oficiais if entra(b)]
+if len(sys.argv) > 3 and sys.argv[3] == "--quem-entra":
+    # Só a lista dos itinerários dos blocos que entram, para o tracar.py não procurar os outros.
+    json.dump(sorted({f"{b['subprefeitura']}|{b['itinerario']}" for b in oficiais}), open(pasta, "w", encoding="utf-8"), ensure_ascii=False)
+    sys.exit()
 faltou = destaques - {(b["nome"], b["subprefeitura"]) for b in todos_os_oficiais}
 if faltou:
     sys.exit(f"destaques-das-noticias.json tem blocos que não estão na lista oficial: {sorted(faltou)}")
+faltou = em_alta - {(b["nome"], b["data"]) for b in oficiais}
+if faltou:
+    sys.exit(f"em-alta.json tem blocos que não estão no app: {sorted(faltou)}")
 nomes_oficiais = {b["nome"] for b in todos_os_oficiais}
 for arquivo, lista in (("megablocos-das-noticias.json", megablocos), ("nomes-das-noticias.json", nomes_do_povo)):
     if set(lista) - nomes_oficiais:
@@ -374,8 +394,8 @@ linhas = [
     "/**",
     f" * Os blocos do carnaval de rua de São Paulo em {sobre['ano']}.",
     " *",
-    " * Vêm da lista oficial dos blocos aprovados, publicada pela SPTuris e pela Secretaria de",
-    f" * Cultura no Diário Oficial ({sobre['lista_oficial']}): nome, dia, subprefeitura,",
+    " * Vêm da lista oficial dos blocos, publicada no Diário Oficial da Cidade",
+    f" * ({sobre['lista_oficial']}): nome, dia, subprefeitura,",
     " * itinerário e os horários de concentração (inicio), desfile e término (fim). Os artistas e o",
     " * estilo vêm de notícias, só nos blocos que elas citam, e os seguidores e o perfil de cada",
     " * artista, de contadores públicos do Instagram. Entram os blocos que têm atração divulgada,",
@@ -418,6 +438,8 @@ for bloco in ordem:
         partes.append("lgbt: true")
     if e_megabloco(bloco):
         partes.append("megabloco: true")
+    if (bloco["nome"], bloco["data"]) in em_alta:
+        partes.append("emAlta: true")
     linhas.append("  { " + ", ".join(re.sub(r"\s*\n\s*", " ", p) for p in partes) + " },")
     if bloco["itinerario"] not in indice_do_itinerario:
         indice_do_itinerario[bloco["itinerario"]] = len(itinerarios)
@@ -709,6 +731,8 @@ def esta_na_lista(nome):
     """Algum bloco da lista oficial tem este nome (ou o que vem entre parênteses, como o artista)."""
     partes = [re.sub(r"\(.*?\)", "", nome), *re.findall(r"\((.*?)\)", nome)]
     chaves = [chave_do_nome(parte) for parte in partes if len(chave_do_nome(parte)) >= 4]
+    if nome in nomes_oficiais:
+        return True
     da_lista = [chave_do_nome(b["nome"]) for b in todos_os_oficiais]
     # Um nome dentro do outro vale ("Casa Comigo" e "Bloco Casa Comigo"), mas um pedaço pequeno não:
     # o "Bloco do Galo" não é o "Galo da Madrugada".

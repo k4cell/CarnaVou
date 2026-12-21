@@ -59,6 +59,8 @@ export interface Bloco {
    * ele entra mesmo sem artista divulgado e, na ordem por fama, não fica lá embaixo.
    */
   megabloco?: boolean;
+  /** Está nas "Programações em alta" do Descobrir (veja scripts/dados/<ano>/em-alta.json). */
+  emAlta?: boolean;
   /** O bloco foi cancelado. Vem do arquivo de correções, como os dois campos abaixo. */
   cancelado?: boolean;
   /** A data ou um dos horários mudou depois da lista oficial. */
