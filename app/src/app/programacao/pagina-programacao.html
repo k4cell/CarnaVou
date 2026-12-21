@@ -1,0 +1,97 @@
+<!-- O menu de baixo já diz em que aba a pessoa está: o título fica só para o leitor de tela. -->
+<h2 class="titulo so-para-o-leitor">Programação</h2>
+
+<!-- A que chegou por um link vem primeiro. -->
+@if (recebida(); as recebida) {
+  <section class="mensagem recebida" aria-label="Programação que mandaram para você">
+    <p class="rotulo">Mandaram para você</p>
+    @if (recebida.nome) {
+      <p class="nome-da-programacao">{{ recebida.nome }}</p>
+    }
+    <app-lista-da-programacao [blocos]="recebida.blocos" [comHora]="true" />
+    <div class="acoes">
+      <button type="button" class="botao botao-principal" (click)="guardarARecebida()">Guardar nas minhas</button>
+      <button type="button" class="botao" (click)="tirarDoEndereco()">Dispensar</button>
+    </div>
+  </section>
+}
+
+<div class="abas" role="group" aria-label="Escolher a lista">
+  @for (aba of abas(); track aba.id) {
+    <button type="button" class="aba" [attr.aria-pressed]="minhas.aba() === aba.id" (click)="escolherAba(aba.id)">
+      {{ aba.nome }}
+    </button>
+  }
+</div>
+
+@switch (minhas.aba()) {
+  @case ('minhas') {
+    @for (salva of salvas(); track salva.id) {
+      <section class="mensagem salva">
+        <p class="nome-da-programacao">{{ salva.nome }}</p>
+        <app-lista-da-programacao [blocos]="salva.blocos" [comHora]="true" />
+        <div class="acoes">
+          <a class="botao whatsapp" [href]="salva.whatsApp" target="_blank" rel="noopener">
+            <app-logo-do-whatsapp />
+            Mandar
+          </a>
+          <button type="button" class="botao" [attr.aria-label]="'Mudar: ' + salva.nome" (click)="mudar(salva.id)">Mudar</button>
+          <button
+            type="button"
+            class="botao"
+            [class.confirmar]="apagando() === salva.id"
+            [attr.aria-label]="(apagando() === salva.id ? 'Confirmar e apagar: ' : 'Apagar: ') + salva.nome"
+            (click)="apagar(salva.id)"
+          >
+            {{ apagando() === salva.id ? 'Apagar mesmo?' : 'Apagar' }}
+          </button>
+        </div>
+      </section>
+    } @empty {
+      <p class="caixa-vazia">Nenhuma programação salva. Toque no <strong>+</strong> dos blocos em Em alta ou em Todos para montar a sua.</p>
+    }
+  }
+  @case ('todos') {
+    <input
+      class="busca"
+      type="search"
+      placeholder="Buscar bloco, artista ou lugar"
+      aria-label="Buscar bloco, artista ou lugar"
+      autocomplete="off"
+      enterkeyhint="search"
+      [value]="minhas.busca()"
+      (input)="aoBuscar($event)"
+    />
+    @if (achados().length > 0) {
+      <div class="mensagem">
+        <app-lista-da-programacao botao="por" [blocos]="achados()" [marcados]="minhas.bilhete().blocos" (tocou)="minhas.trocar($event)" />
+      </div>
+    } @else {
+      <p class="caixa-vazia">Não achei nenhum bloco com essa busca.</p>
+    }
+  }
+  @default {
+    @if (emAlta().length > 0) {
+      <div class="mensagem">
+        <app-lista-da-programacao botao="por" [blocos]="emAlta()" [marcados]="minhas.bilhete().blocos" (tocou)="minhas.trocar($event)" />
+      </div>
+    } @else {
+      <p class="caixa-vazia">Não tem mais blocos em alta pela frente.</p>
+    }
+  }
+}
+
+<!-- A barra do bilhete: gruda no pé da tela enquanto a página rola. -->
+@if (minhas.blocosDoBilhete().length > 0) {
+  <div class="pe">
+    <button #barra type="button" class="barra" aria-haspopup="dialog" (click)="bilheteAberto.set(true)">
+      <span class="conta" aria-hidden="true">{{ minhas.blocosDoBilhete().length }}</span>
+      <span class="texto-da-barra">Sua programação<span class="so-para-o-leitor">: {{ quantos() }}</span></span>
+      <span class="ver" aria-hidden="true">Ver ›</span>
+    </button>
+  </div>
+}
+
+@if (bilheteAberto()) {
+  <app-bilhete (fechar)="fecharOBilhete()" (salvou)="salvou()" />
+}

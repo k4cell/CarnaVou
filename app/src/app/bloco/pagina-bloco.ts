@@ -10,13 +10,14 @@ import { acharBloco, acharLocal } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { faixaDoLocal } from '../dados/cores';
 import { estacoesPertoDoBloco } from '../dados/estacoes';
-import { formatarHora, horariosDoBloco, partesDaData, textoDoHorario } from '../dados/formato';
+import { formatarHora, linhasDoHorario, partesDaData } from '../dados/formato';
 import { itinerarioDoBloco } from '../dados/itinerario';
 import { Atracao } from '../dados/tipos';
 import { trajetoDoBloco } from '../dados/trajetos';
 import { dadosDoEvento, textoDoScript } from '../divulgacao/dados-do-evento';
 import { textoParaCompartilhar } from '../divulgacao/descricoes';
 import { enderecoCompleto } from '../divulgacao/endereco-do-site';
+import { LogoDoWhatsApp } from '../divulgacao/logo-do-whatsapp';
 import { BotaoFavorito } from '../favoritos/botao-favorito';
 import { tempoAPe, textoDaDistancia } from '../localizacao/distancia';
 import { Relogio } from '../relogio/relogio';
@@ -45,7 +46,7 @@ function atracoesPorHorario(atracoes: Atracao[]): { hora: string; nomes: string 
 
 @Component({
   selector: 'app-pagina-bloco',
-  imports: [Anuncio, BotaoFavorito, CopiarLink, DadosAtualizados, RouterLink],
+  imports: [Anuncio, BotaoFavorito, CopiarLink, DadosAtualizados, LogoDoWhatsApp, RouterLink],
   templateUrl: './pagina-bloco.html',
   styleUrl: './pagina-bloco.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -93,26 +94,26 @@ export class PaginaBloco {
   });
 
   /**
-   * O dia e o horário numa linha só: "Hoje · concentração às 13h · desfile às 14h · termina às 18h", com
-   * "Amanhã" ou a data curta ("Sáb, 14/2") nos outros dias. Depois que o bloco acabou, "Hoje · começou às
-   * 13h · acabou às 18h".
+   * O dia, em destaque ("Hoje", "Amanhã" ou a data curta, "Sáb, 14/2"), e as linhas do horário embaixo
+   * (veja `linhasDoHorario`).
    */
   protected readonly horario = computed(() => {
     const bloco = this.achado();
     if (!bloco) {
-      return '';
+      return undefined;
     }
     const agora = this.relogio.agora();
     const { semana } = partesDaData(bloco.data);
     const [, mes, dia] = bloco.data.split('-').map(Number);
-    const quando =
+    const dataDoBloco =
       agora && bloco.data === diaIso(agora)
         ? 'Hoje'
         : agora && bloco.data === diaIso(diaSeguinte(agora))
           ? 'Amanhã'
           : `${semana.charAt(0).toUpperCase()}${semana.slice(1)}, ${dia}/${mes}`;
-    const horas = this.situacao() === 'acabou' ? textoDoHorario(bloco, 'acabou') : horariosDoBloco(bloco);
-    return `${quando} · ${horas.charAt(0).toLowerCase()}${horas.slice(1)}`;
+    // O bloco cancelado não começou nem acabou: fica o horário que ele teria.
+    const momento = bloco.cancelado ? 'antes' : momentoDoBloco(bloco, agora);
+    return { dia: dataDoBloco, linhas: linhasDoHorario(bloco, momento) };
   });
 
   protected readonly resumo = computed(() => {

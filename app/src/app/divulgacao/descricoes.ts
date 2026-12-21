@@ -13,7 +13,8 @@ const CARNAVAL = 'carnaval de rua de São Paulo';
 export const DESCRICAO_DO_SITE = `Os blocos do ${CARNAVAL}: o que está rolando agora e o que vem hoje e amanhã, com horário, lugar, artistas e mapa.`;
 
 export const DESCRICOES = {
-  descobrir: `Não sabe para qual bloco ir? Veja as programações em alta, os blocos mais famosos e os bairros do ${CARNAVAL}.`,
+  descobrir: `Não sabe para qual bloco ir? Veja o destaque do momento, os blocos mais famosos e os bairros do ${CARNAVAL}.`,
+  programacao: `Os blocos em alta do ${CARNAVAL}, do pré ao pós. Monte a sua programação e mande no grupo.`,
   after: `Depois do bloco: os bares e os blocos da noite do ${CARNAVAL}, com o caminho até cada um.`,
   mapa: `O mapa dos blocos do ${CARNAVAL}: onde cada um se concentra e como chegar a pé, de Uber ou de metrô.`,
   sobre: `O que é o CarnaVou, de onde vêm os dados dos blocos do ${CARNAVAL} e como falar com a gente.`,

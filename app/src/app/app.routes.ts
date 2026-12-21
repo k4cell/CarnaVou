@@ -41,6 +41,13 @@ export const routes: Routes = [
     title: `Descobrir · ${NOME_DO_SITE}`,
     data: { descricao: DESCRICOES.descobrir },
   },
+  // As programações em alta e a montagem da própria programação.
+  {
+    path: 'programacao',
+    loadComponent: () => import('./programacao/pagina-programacao').then((modulo) => modulo.PaginaProgramacao),
+    title: `Programação · ${NOME_DO_SITE}`,
+    data: { descricao: DESCRICOES.programacao },
+  },
   { path: 'local/:local', component: PaginaLocal, title: tituloDoLocal, resolve: { descricao: descricaoDaRotaDoLocal } },
   {
     path: 'local/:local/:bloco',

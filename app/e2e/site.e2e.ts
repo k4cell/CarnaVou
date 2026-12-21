@@ -116,6 +116,38 @@ test('"Perto de mim", no Descobrir, põe a distância e o tempo a pé em cada bl
   expect(erros).toEqual([]);
 });
 
+test('Programação: monta uma, salva, e quem recebe o link vê a mesma', async ({ page, browser }) => {
+  const erros = anotarErros(page);
+  await page.goto('programacao');
+  await page.getByRole('button', { name: 'Todos', exact: true }).click();
+  const linhas = page.locator('.linha');
+  const nomes = [await linhas.nth(0).locator('.nome-do-bloco').innerText(), await linhas.nth(1).locator('.nome-do-bloco').innerText()];
+  await linhas.nth(0).getByRole('button').click();
+  await linhas.nth(1).getByRole('button').click();
+  await page.locator('.barra').click();
+  const folha = page.getByRole('dialog');
+  await folha.getByLabel('Nome da programação').fill('Rolê & cia');
+  const link = folha.getByRole('link', { name: 'Mandar no WhatsApp' });
+  const mensagem = new URL((await link.getAttribute('href'))!).searchParams.get('text')!;
+  expect(mensagem).toContain('*Rolê & cia*');
+  await folha.getByRole('button', { name: 'Salvar' }).click();
+  await expect(page.locator('.salva .nome-do-bloco')).toHaveText(nomes);
+
+  // Continua salva quando o app abre de novo.
+  await page.reload();
+  await page.getByRole('button', { name: 'Minhas (1)' }).click();
+  await expect(page.locator('.salva .nome-da-programacao')).toHaveText('Rolê & cia');
+
+  // No celular de quem recebeu, sem nada guardado.
+  const outro = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  const doAmigo = await outro.newPage();
+  await doAmigo.goto(`programacao${mensagem.slice(mensagem.lastIndexOf('#'))}`);
+  await expect(doAmigo.locator('.recebida .nome-da-programacao')).toHaveText('Rolê & cia');
+  await expect(doAmigo.locator('.recebida .nome-do-bloco')).toHaveText(nomes);
+  await outro.close();
+  expect(erros).toEqual([]);
+});
+
 test('relógio de verdade: a virada da meia-noite e o bloco começando e acabando', async ({ page, context }) => {
   const bloco = await umBloco(page);
   const pagina = await context.newPage();
@@ -124,12 +156,12 @@ test('relógio de verdade: a virada da meia-noite e o bloco começando e acaband
   await pagina.clock.install({ time: new Date(emSaoPaulo(bloco.dia, '00:00').getTime() - 2 * MINUTO) });
   await pagina.goto(`${bloco.endereco}?hoje=relogio`);
   const quando = pagina.locator('.horario');
-  await expect(quando).toContainText('Amanhã ·');
+  await expect(quando).toContainText('Amanhã');
   // Sem data de teste, o aviso do alto não diz data nenhuma.
   await expect(pagina.locator('app-aviso-de-teste .data')).toHaveCount(0);
 
   await pagina.clock.fastForward('03:00');
-  await expect(quando).toContainText('Hoje ·');
+  await expect(quando).toContainText('Hoje');
 
   // Em segundo plano, o relógio anda sem o app ver; ao voltar, a hora se acerta na hora.
   await pagina.clock.setSystemTime(new Date(bloco.inicio.getTime() + MINUTO));
@@ -139,7 +171,7 @@ test('relógio de verdade: a virada da meia-noite e o bloco começando e acaband
   if (bloco.fim) {
     await pagina.clock.fastForward(bloco.fim.getTime() - bloco.inicio.getTime());
     await expect(pagina.locator('.linha-do-nome .rolando')).toHaveCount(0);
-    await expect(pagina.locator('.horario')).toContainText('acabou às');
+    await expect(pagina.locator('.horario')).toContainText('Acabou às');
   }
   expect(erros).toEqual([]);
 });

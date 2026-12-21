@@ -92,16 +92,21 @@ export function dataPorExtenso(iso: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
-/** "Concentração às 13h · desfile às 14h · termina às 18h", só com as horas que a gente sabe. */
-export function horariosDoBloco(bloco: Bloco): string {
-  const partes = [`Concentração às ${formatarHora(bloco.inicio)}`];
-  if (bloco.desfile) {
-    partes.push(`desfile às ${formatarHora(bloco.desfile)}`);
+/**
+ * As linhas do horário na página do bloco, só com as horas que a gente sabe: "Começa às 13h" e, embaixo,
+ * "Desfile às 14h · termina às 18h". Rolando, "Começou às 13h"; depois, "Começou às 13h" e "Acabou às 18h".
+ */
+export function linhasDoHorario(bloco: Bloco, momento: MomentoDoBloco = 'antes'): string[] {
+  const comeco = `${momento === 'antes' ? 'Começa' : 'Começou'} às ${formatarHora(bloco.inicio)}`;
+  const resto: string[] = [];
+  if (bloco.desfile && momento !== 'acabou') {
+    resto.push(`desfile às ${formatarHora(bloco.desfile)}`);
   }
   if (bloco.fim) {
-    partes.push(`termina às ${formatarHora(bloco.fim)}`);
+    resto.push(`${momento === 'acabou' ? 'acabou' : 'termina'} às ${formatarHora(bloco.fim)}`);
   }
-  return partes.join(' · ');
+  const embaixo = resto.join(' · ');
+  return embaixo ? [comeco, embaixo.charAt(0).toUpperCase() + embaixo.slice(1)] : [comeco];
 }
 
 /**

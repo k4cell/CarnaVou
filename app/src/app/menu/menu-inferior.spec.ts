@@ -19,11 +19,11 @@ describe('MenuInferior', () => {
     return tela.querySelector('[aria-current="page"]')?.textContent?.trim();
   }
 
-  it('tem as abas Blocos, Descobrir, After e Mapa, na ordem', async () => {
+  it('tem as abas na ordem, com a Programação no meio', async () => {
     const fixture = await montar();
     const tela = fixture.nativeElement as HTMLElement;
     const nomes = Array.from(tela.querySelectorAll('a')).map((a) => a.textContent?.trim());
-    expect(nomes).toEqual(['Blocos', 'Descobrir', 'After', 'Mapa']);
+    expect(nomes).toEqual(['Blocos', 'Descobrir', 'Programação', 'After', 'Mapa']);
   });
 
   it('marca a aba After quando a pessoa está nela', async () => {
@@ -53,7 +53,7 @@ describe('MenuInferior', () => {
     const fixture = await montar();
     const tela = fixture.nativeElement as HTMLElement;
     const enderecos = Array.from(tela.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(enderecos).toEqual(['/', '/descobrir', '/after', '/mapa']);
+    expect(enderecos).toEqual(['/', '/descobrir', '/programacao', '/after', '/mapa']);
   });
 
   it('manda os endereços antigos /amigos e /favoritos para a tela principal', async () => {

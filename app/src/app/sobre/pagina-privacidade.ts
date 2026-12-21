@@ -32,6 +32,7 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
     <h3 class="secao">O que fica guardado no seu celular</h3>
     <ul>
       <li>Os blocos que você marcou com a estrela (os favoritos).</li>
+      <li>As programações que você montou: o nome e os blocos de cada uma.</li>
       <li>A última lista de correções de horário e de blocos cancelados que o app baixou.</li>
       <li>Se o aviso de "pronto para usar sem internet" já apareceu.</li>
       <li>
@@ -41,7 +42,7 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
       <li>As páginas e os pedaços do mapa que você abriu, para o app funcionar sem internet.</li>
     </ul>
     <p>
-      Nada disso sai do aparelho. Para apagar, limpe os dados do site nas configurações do navegador
+      Nada disso sai do aparelho, a não ser a programação que você mesmo mandar para alguém. Para apagar, limpe os dados do site nas configurações do navegador
       ou desinstale o app.
     </p>
 
@@ -108,7 +109,10 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
       para eles só o destino (o ponto do bloco ou do bar), e a partir dali valem as regras de privacidade
       de cada um. O botão de copiar o link só coloca o endereço da página na área de transferência do
       seu celular. O botão "Mandar no WhatsApp" abre o WhatsApp já com o nome, o dia, o horário e o
-      link do bloco, para você escolher a conversa; o CarnaVou não fica sabendo para quem foi.
+      link do bloco, para você escolher a conversa; o CarnaVou não fica sabendo para quem foi. Numa
+      programação, a mensagem leva o nome que você deu, os blocos e um link que abre a mesma programação
+      no celular de quem recebe. Os blocos e o nome vão depois do "#" do link, a parte que o navegador não
+      manda para o site.
     </p>
 
     <h3 class="secao">Os seus direitos</h3>

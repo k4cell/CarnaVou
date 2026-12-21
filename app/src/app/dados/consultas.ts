@@ -73,7 +73,7 @@ export function destaquesDoLocal(localId: string, quantos: number): Bloco[] {
 }
 
 /** O id sem a data do fim: "monobloco-08-02" vira "monobloco". */
-function semAData(id: string): string {
+export function semAData(id: string): string {
   return id.replace(/-\d{2}-\d{2}(-\d+)?$/, '');
 }
 

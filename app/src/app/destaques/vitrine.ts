@@ -3,14 +3,13 @@ import { acharLocal, artistasPorFama, famaDoBloco } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { todosOsBlocos } from '../dados/correcoes';
 import { artistaEstaNoNome, partesDaData } from '../dados/formato';
-import { ParteDoCarnaval, parteDoCarnaval } from '../dados/partes-do-carnaval';
 import { QuandoComeca, quandoComeca } from '../dados/quando';
 import { Bloco, Local, Zona } from '../dados/tipos';
 import { textoDaDistancia, tempoAPe } from '../localizacao/distancia';
 
 /*
  * O que a vitrine do Descobrir mostra, a partir dos blocos da aba (Hoje, Amanhã ou Geral): o
- * destaque, as programações em alta, os mais famosos, o que está rolando e começando (em Hoje), os blocos LGBTQIA+ e os lugares
+ * destaque, os mais famosos, o que está rolando e começando (em Hoje), os blocos LGBTQIA+ e os lugares
  * juntos por zona. Não depende da tela: a página
  * pega isto pronto.
  */
@@ -35,12 +34,6 @@ export interface BlocoNaVitrine {
 export interface ZonaNaVitrine {
   zona: Zona;
   cartoes: CartaoDoLugar[];
-}
-
-/** Os blocos em alta de uma parte do carnaval, por dia e hora. */
-export interface ProgramacaoEmAlta {
-  parte: ParteDoCarnaval;
-  blocos: Bloco[];
 }
 
 /** Até quantos blocos cada fileira mostra. */
@@ -99,17 +92,6 @@ export function famososDaVitrine(blocos: Bloco[], destaque: Bloco | null): Bloco
     .filter((bloco) => bloco !== destaque && famaDoBloco(bloco) > 0)
     .sort((a, b) => famaDoBloco(b) - famaDoBloco(a))
     .slice(0, FAMOSOS_NA_FILEIRA);
-}
-
-/**
- * As programações em alta: os blocos que o povo está combinando de ir, separados em pré, carnaval e pós.
- * Os blocos já vêm por dia e hora; a parte que não tem mais nenhum some.
- */
-export function programacoesEmAlta(blocos: Bloco[]): ProgramacaoEmAlta[] {
-  const emAlta = blocos.filter((bloco) => bloco.emAlta);
-  return (['pre', 'carnaval', 'pos'] as const)
-    .map((parte) => ({ parte, blocos: emAlta.filter((bloco) => parteDoCarnaval(bloco.data) === parte) }))
-    .filter((programacao) => programacao.blocos.length > 0);
 }
 
 /**

@@ -5,7 +5,7 @@ import { NavigationEnd, Router } from '@angular/router';
 export const soOCaminho = (endereco: string): string => endereco.split(/[?#]/)[0];
 
 /** As abas do menu de baixo. Os lugares, os blocos e as páginas Sobre, Privacidade e Termos não são abas. */
-const ABAS_DO_MENU = ['/', '/descobrir', '/after', '/mapa'];
+const ABAS_DO_MENU = ['/', '/descobrir', '/programacao', '/after', '/mapa'];
 
 export const eAbaDoMenu = (endereco: string): boolean => ABAS_DO_MENU.includes(soOCaminho(endereco));
 

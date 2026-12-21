@@ -4,7 +4,7 @@ import { INDICE_DO_GUIA } from './indice';
 import { pedacosDoTexto, textosDoArtigo } from './texto';
 
 /** As telas do app que não dependem dos dados do ano. */
-const TELAS_FIXAS = ['/', '/descobrir', '/after', '/mapa', '/sobre', '/privacidade', '/termos', '/guia'];
+const TELAS_FIXAS = ['/', '/descobrir', '/programacao', '/after', '/mapa', '/sobre', '/privacidade', '/termos', '/guia'];
 
 /** Os links do texto dos artigos para telas do app, com o artigo onde estão. */
 export function linksInternosDoGuia(): { artigo: string; endereco: string }[] {

@@ -32,6 +32,21 @@
     <li>
       <a
         class="item"
+        routerLink="/programacao"
+        [class.ativo]="ativo('/programacao')"
+        [attr.aria-current]="ativo('/programacao') ? 'page' : null"
+      >
+        <!-- Calendário com o mais: Lucide (licença ISC). -->
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 19h6M19 16v6M16 2v4M8 2v4M3 10h18" />
+          <path d="M21 12.6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5" />
+        </svg>
+        <span>Programação</span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="item"
         routerLink="/after"
         [class.ativo]="ativo('/after')"
         [attr.aria-current]="ativo('/after') ? 'page' : null"

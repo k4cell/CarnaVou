@@ -12,6 +12,7 @@ export interface CaminhoDeVolta {
 const NOMES_DAS_ABAS: Record<string, string> = {
   '': 'Blocos',
   descobrir: 'Descobrir',
+  programacao: 'Programação',
   after: 'After',
   mapa: 'Mapa',
 };
@@ -48,7 +49,7 @@ function nomeDaTela(endereco: string): string {
  * veio e, para quem chegou direto por um link compartilhado (que não tem para onde voltar), um nível
  * acima na árvore (bloco → lugar → Descobrir). Nas páginas Sobre, Privacidade e Termos, sem ter de
  * onde voltar, a seta leva para a aba Blocos; num artigo do guia, para a lista do guia. Nas abas do
- * menu (Blocos, Descobrir, After, Mapa) não tem seta.
+ * menu (Blocos, Descobrir, Programação, After, Mapa) não tem seta.
  */
 export function caminhoDeVolta(endereco: string, anterior?: string): CaminhoDeVolta | null {
   const partes = partesDoEndereco(endereco);

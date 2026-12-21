@@ -84,7 +84,7 @@ describe('o guia', () => {
       const internos = linksInternosDoGuia().map((link) => link.endereco);
       expect(internos.length).toBeGreaterThan(5);
       for (const endereco of internos) {
-        expect(endereco).toMatch(/^\/(|descobrir|after|mapa|privacidade|guia|guia\/[a-z0-9-]+|local\/[a-z0-9-]+)$/);
+        expect(endereco).toMatch(/^\/(|descobrir|programacao|after|mapa|privacidade|guia|guia\/[a-z0-9-]+|local\/[a-z0-9-]+)$/);
       }
       const artigos = internos.filter((endereco) => endereco.startsWith('/guia/'));
       expect(artigos.filter((endereco) => !(endereco.slice('/guia/'.length) in ARTIGOS))).toEqual([]);

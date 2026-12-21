@@ -1,0 +1,183 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { Bloco } from '../dados/tipos';
+import { Relogio } from '../relogio/relogio';
+import { separarEmPartes } from './programacao';
+
+/**
+ * A programação do jeito que o povo manda no grupo: as partes do carnaval e, em cada uma, um bloco por
+ * linha ("Banda Eva (31/01) - Av. Hélio Pellegrino"). O nome abre a página do bloco; o botão do lado põe
+ * ou tira o bloco da programação que está sendo montada.
+ */
+@Component({
+  selector: 'app-lista-da-programacao',
+  imports: [RouterLink],
+  template: `
+    @for (parte of partes(); track parte.parte) {
+      <section class="parte">
+        <h3 class="nome-da-parte">
+          {{ parte.nome }} <span class="periodo">{{ parte.periodo }}</span>
+        </h3>
+        <ul>
+          @for (linha of parte.linhas; track linha.id) {
+            <li class="linha" [class.passou]="linha.situacao">
+              <a class="bloco" [routerLink]="linha.caminho"
+                ><strong class="nome-do-bloco">{{ linha.nome }}</strong
+                >@if (linha.artista) {<span class="artista"> · {{ linha.artista }}</span>}<span class="onde">&ngsp;({{ linha.dia }}{{ comHora() ? ', ' + linha.hora : '' }}) - {{ linha.lugar }}</span
+                >@if (linha.situacao === 'cancelado') {<strong class="cancelado">&ngsp;Cancelado</strong>}</a
+              >
+              @if (botao() === 'por') {
+                <button
+                  type="button"
+                  class="marcar"
+                  [attr.aria-pressed]="marcados().includes(linha.id)"
+                  [attr.aria-label]="'Pôr na programação: ' + linha.nome"
+                  (click)="tocou.emit(linha.id)"
+                >
+                  <span aria-hidden="true">{{ marcados().includes(linha.id) ? '✓' : '+' }}</span>
+                </button>
+              } @else if (botao() === 'tirar') {
+                <button type="button" class="marcar tirar" [attr.aria-label]="'Tirar da programação: ' + linha.nome" (click)="tocou.emit(linha.id)">
+                  <span aria-hidden="true">×</span>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  `,
+  styles: `
+    :host {
+      display: block;
+    }
+
+    // Como uma mensagem: só um espaço entre as partes, sem linhas nem quadros entre os blocos.
+    .parte + .parte {
+      margin-top: 14px;
+    }
+
+    .nome-da-parte {
+      margin: 0 0 2px;
+      color: var(--roxo-escuro);
+      font-size: 1rem;
+    }
+
+    .periodo {
+      color: var(--texto-suave);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .linha {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    .bloco {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 0;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+
+      &:active {
+        color: var(--roxo);
+      }
+    }
+
+    .artista {
+      font-weight: 600;
+    }
+
+    .onde {
+      color: var(--texto-suave);
+    }
+
+    .cancelado {
+      color: var(--vermelho);
+    }
+
+    .passou .nome-do-bloco,
+    .passou .artista {
+      color: var(--texto-suave);
+      text-decoration: line-through;
+    }
+
+    // O toque vale na altura da linha e em 44px de largura; o que se vê é a bolinha.
+    .marcar {
+      display: flex;
+      flex: none;
+      align-items: center;
+      align-self: stretch;
+      justify-content: center;
+      width: 44px;
+      margin-right: -10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--roxo);
+      font: inherit;
+      cursor: pointer;
+
+      span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--fundo);
+        font-size: 1.125rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      &[aria-pressed='true'] span {
+        background: var(--amarelo);
+        color: var(--texto);
+        font-size: 0.9375rem;
+      }
+
+      &:active span {
+        filter: brightness(0.92);
+      }
+
+      &:focus-visible {
+        outline: 3px solid var(--texto);
+        outline-offset: -3px;
+        border-radius: 8px;
+      }
+    }
+
+    .tirar {
+      color: var(--texto-suave);
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ListaDaProgramacao {
+  private readonly relogio = inject(Relogio);
+
+  readonly blocos = input.required<Bloco[]>();
+  /** O botão de cada linha: pôr (e tirar) um bloco, só tirar, ou nenhum. */
+  readonly botao = input<'por' | 'tirar' | null>(null);
+  /** Os ids dos blocos que já estão na programação. */
+  readonly marcados = input<string[]>([]);
+  readonly comHora = input(false);
+
+  /** A pessoa tocou no botão de um bloco. */
+  readonly tocou = output<string>();
+
+  protected readonly partes = computed(() => separarEmPartes(this.blocos(), this.relogio.agora()));
+}

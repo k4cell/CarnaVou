@@ -2,6 +2,7 @@ import arquivoDeCorrecoes from '../../../public/correcoes.json';
 import metroETrem from '../../../public/mapa/metro-e-trem.json';
 import { linksQueNaoExistem } from '../guia/links-do-guia';
 import { estaNaGrandeSP } from '../mapa/limites';
+import { codigoDoBloco } from '../programacao/programacao';
 import { BLOCOS } from './blocos';
 import { FAMA_DO_MEGABLOCO, blocosDoLocal, famaDoBloco } from './consultas';
 import { problemasDoArquivo } from './correcoes';
@@ -149,7 +150,11 @@ describe('os dados que vão para o ar', () => {
       expect(megablocos.filter((bloco) => famaDoBloco(bloco) < FAMA_DO_MEGABLOCO).map((bloco) => bloco.id)).toEqual([]);
     });
 
-    it('têm blocos em alta, para o Descobrir, todos com ponto no mapa', () => {
+    it('têm um código só para cada bloco, no link da programação', () => {
+      expect(new Set(BLOCOS.map(codigoDoBloco)).size).toBe(BLOCOS.length);
+    });
+
+    it('têm blocos em alta, para a aba Programação, todos com ponto no mapa', () => {
       const emAlta = BLOCOS.filter((bloco) => bloco.emAlta);
       expect(emAlta.length).toBeGreaterThan(5);
       expect(emAlta.filter((bloco) => !trajetoDoBloco(bloco.id)).map((bloco) => bloco.id)).toEqual([]);

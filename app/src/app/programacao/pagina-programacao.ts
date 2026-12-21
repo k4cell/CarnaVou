@@ -1,0 +1,135 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+
+import { criarBusca } from '../dados/busca';
+import { LogoDoWhatsApp } from '../divulgacao/logo-do-whatsapp';
+import { Relogio } from '../relogio/relogio';
+import { Bilhete } from './bilhete';
+import { ListaDaProgramacao } from './lista-da-programacao';
+import { AbaDaProgramacao, MinhasProgramacoes, blocosDa } from './minhas-programacoes';
+import { blocosParaEscolher, lerDoLink, whatsAppDaProgramacao } from './programacao';
+
+/**
+ * A aba Programação: os blocos em alta numa lista curta, como a que o povo manda no grupo, e a montagem da
+ * própria programação. O "+" de cada linha põe o bloco no bilhete, a barra do pé da tela mostra quantos já
+ * tem e abre a folha para dar o nome, salvar e mandar no WhatsApp. Quem recebe o link vê a programação aqui.
+ */
+@Component({
+  selector: 'app-pagina-programacao',
+  imports: [Bilhete, ListaDaProgramacao, LogoDoWhatsApp],
+  templateUrl: './pagina-programacao.html',
+  styleUrl: './pagina-programacao.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PaginaProgramacao {
+  protected readonly minhas = inject(MinhasProgramacoes);
+  private readonly relogio = inject(Relogio);
+  private readonly router = inject(Router);
+  private readonly fragmento = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
+
+  /** Só depois da primeira pintura, para ela sair igual à página pronta. */
+  private readonly noNavegador = signal(false);
+
+  protected readonly abas = computed<{ id: AbaDaProgramacao; nome: string }[]>(() => {
+    const salvas = this.minhas.salvas().length;
+    return [
+      { id: 'alta', nome: 'Em alta' },
+      { id: 'todos', nome: 'Todos' },
+      { id: 'minhas', nome: salvas > 0 ? `Minhas (${salvas})` : 'Minhas' },
+    ];
+  });
+
+  private readonly paraEscolher = computed(() => blocosParaEscolher(this.relogio.agora()));
+  protected readonly emAlta = computed(() => this.paraEscolher().filter((bloco) => bloco.emAlta));
+  protected readonly achados = computed(() => {
+    const busca = this.minhas.busca().trim();
+    return busca ? this.paraEscolher().filter(criarBusca(busca, this.relogio.agora())) : this.paraEscolher();
+  });
+
+  protected readonly salvas = computed(() =>
+    this.minhas.salvas().map((salva) => {
+      const blocos = blocosDa(salva);
+      return { ...salva, blocos, whatsApp: whatsAppDaProgramacao(salva.nome, blocos, this.relogio.agora()) };
+    }),
+  );
+
+  /** A programação que chegou por um link. */
+  protected readonly recebida = computed(() => (this.noNavegador() ? lerDoLink(this.fragmento()) : null));
+
+  protected readonly quantos = computed(() => {
+    const quantos = this.minhas.blocosDoBilhete().length;
+    return quantos === 1 ? '1 bloco' : `${quantos} blocos`;
+  });
+  protected readonly bilheteAberto = signal(false);
+  /** A salva em que a pessoa tocou em "Apagar" uma vez: o segundo toque apaga. */
+  protected readonly apagando = signal(0);
+  private readonly barra = viewChild<ElementRef<HTMLButtonElement>>('barra');
+
+  constructor() {
+    afterNextRender(() => {
+      this.minhas.iniciar();
+      this.noNavegador.set(true);
+    });
+  }
+
+  protected escolherAba(aba: AbaDaProgramacao): void {
+    this.minhas.aba.set(aba);
+    this.apagando.set(0);
+  }
+
+  protected aoBuscar(evento: Event): void {
+    this.minhas.busca.set((evento.target as HTMLInputElement).value);
+  }
+
+  protected fecharOBilhete(): void {
+    this.bilheteAberto.set(false);
+    this.barra()?.nativeElement.focus();
+  }
+
+  protected salvou(): void {
+    this.bilheteAberto.set(false);
+    this.escolherAba('minhas');
+    window.scrollTo({ top: 0 });
+  }
+
+  protected mudar(id: number): void {
+    this.minhas.mudar(id);
+    this.bilheteAberto.set(true);
+  }
+
+  protected apagar(id: number): void {
+    if (this.apagando() === id) {
+      this.minhas.apagar(id);
+      this.apagando.set(0);
+    } else {
+      this.apagando.set(id);
+    }
+  }
+
+  /** Guarda a que chegou pelo link nas minhas e tira ela do endereço, para não aparecer de novo ao voltar. */
+  protected async guardarARecebida(): Promise<void> {
+    const recebida = this.recebida();
+    if (recebida) {
+      this.minhas.guardar(
+        recebida.nome,
+        recebida.blocos.map((bloco) => bloco.id),
+      );
+      this.escolherAba('minhas');
+      await this.tirarDoEndereco();
+    }
+  }
+
+  protected async tirarDoEndereco(): Promise<void> {
+    await this.router.navigate(['/programacao'], { queryParamsHandling: 'preserve', replaceUrl: true });
+  }
+}

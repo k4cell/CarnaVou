@@ -237,41 +237,23 @@ describe('Destaques', () => {
       expect(tela.querySelector('app-fileira-de-blocos')?.textContent).not.toMatch(/\d+ min(?! a pé)/);
     });
 
-    it('em Hoje, mostra os mais famosos numa fileira, sem repetir o destaque', async () => {
-      // No domingo do pré, ao meio-dia: Calvin Harris, Luísa Sonza e outros no mesmo dia.
-      const { tela } = await renderizar(new Date(2026, 1, 8, 12, 0), true);
+    it('na Geral, mostra os mais famosos numa fileira, sem repetir o destaque', async () => {
+      const { tela, tocar } = await renderizar(SABADO_14H, true);
+      await tocar('Geral');
       const destaque = tela.querySelector('.nome-do-destaque')?.textContent;
-      const nomes = fileira(tela, 'Os mais famosos de hoje');
+      const nomes = fileira(tela, 'Os mais famosos do carnaval');
       expect(nomes.length).toBeGreaterThanOrEqual(2);
       expect(nomes).not.toContain(destaque);
       const famas = nomes.map((nome) => famaDoBloco(BLOCOS.find((bloco) => bloco.nome === nome)!));
       expect(famas).toEqual([...famas].sort((a, b) => b - a));
       // O quadradinho destaca o dia (a semana e o número); embaixo do nome, só os artistas.
-      const secao = Array.from(tela.querySelectorAll('.secao')).find((s) => s.textContent === 'Os mais famosos de hoje')!;
+      const secao = Array.from(tela.querySelectorAll('.secao')).find((s) => s.textContent === 'Os mais famosos do carnaval')!;
       const primeiro = secao.nextElementSibling!.querySelector('.item')!;
       const bloco = BLOCOS.find((b) => b.nome === nomes[0])!;
       const { semana, dia } = partesDaData(bloco.data);
       expect(primeiro.querySelector('.quadro .pequeno')?.textContent).toBe(semana);
       expect(primeiro.querySelector('.quadro .grande')?.textContent).toBe(dia);
       expect(primeiro.querySelector('.sobre')?.textContent?.trim()).not.toMatch(/\d+h|min/);
-    });
-
-    it('na Geral, no lugar dos mais famosos, mostra as programações em alta, separadas em pré, carnaval e pós', async () => {
-      const { tela, tocar } = await renderizar(SABADO_14H, true);
-      expect(tela.querySelector('app-programacoes-em-alta')).toBeNull();
-      await tocar('Geral');
-      const partes = Array.from(tela.querySelectorAll('app-programacoes-em-alta .parte'));
-      // No sábado de carnaval, o pré já passou.
-      expect(partes.map((parte) => parte.querySelector('.nome-da-parte')?.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
-        'Carnaval 15 e 16 de fevereiro',
-        'Pós-carnaval 21 e 22 de fevereiro',
-      ]);
-      const pocah = partes[0].querySelector<HTMLAnchorElement>('.item')!;
-      expect(pocah.querySelector('.quadro')?.getAttribute('aria-label')).toBe('Domingo, 15 de fevereiro');
-      expect(pocah.querySelector('.nome-do-item')?.textContent).toBe('Bloco da Pocah');
-      expect(pocah.querySelector('.onde')?.textContent).toMatch(/^\d+h(\d+)? · Parque Ibirapuera$/);
-      expect(pocah.getAttribute('href')).toMatch(/^\/local\/ibirapuera\/bloco-da-pocah/);
-      expect(Array.from(tela.querySelectorAll('.secao')).map((titulo) => titulo.textContent)).not.toContain('Os mais famosos do carnaval');
       expect(fileira(tela, 'Rolando e começando')).toEqual([]);
     });
 
