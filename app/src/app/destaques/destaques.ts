@@ -98,6 +98,9 @@ export class Destaques {
   protected readonly mensagemVazia = this.filtro.mensagemVazia;
   protected readonly zonas = computed(() => lugaresPorZona(this.cartoes()));
 
+  /** Ainda não se sabe o dia de hoje (a página pronta, antes do relógio entrar). */
+  protected readonly esperandoODia = computed(() => this.relogio.agora() === null);
+
   /** O destaque, os mais famosos, o que está rolando e os LGBTQIA+ da aba. Nulo enquanto não se sabe o dia (na página pronta). */
   protected readonly vitrine = computed(() => {
     const agora = this.relogio.agora();

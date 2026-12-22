@@ -47,7 +47,9 @@ export class App {
       filter((evento) => evento instanceof NavigationEnd),
       map(() => this.router.url),
     ),
-    { initialValue: this.router.url },
+    // Antes da primeira navegação, o router.url ainda é "/": o endereço de verdade vem do Location. Com
+    // o "/", o cabeçalho aparecia por um instante no Mapa e a tela subia e descia. Na raiz, o Location dá "".
+    { initialValue: this.enderecos.path() || '/' },
   );
 
   /** Na aba Mapa, que ocupa a tela toda. */

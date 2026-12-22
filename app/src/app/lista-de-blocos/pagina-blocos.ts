@@ -110,42 +110,47 @@ const NADA_NA_ABA: Record<Aba, string> = {
     }
     @if (!filtros.buscando()) {
       <app-abas-do-dia />
-      <!-- Antes do primeiro bloco e depois do último: quantos dias faltam, ou que o carnaval acabou. -->
-      <app-cartao-da-fase />
     }
-    @for (secao of secoes(); track secao.titulo) {
-      <!-- Na Geral, o título de cada dia é só para o leitor de tela: a coluna de cada cartão já diz o dia. -->
-      <h3 class="secao" [class.so-para-o-leitor]="secao.diaNoCartao">{{ secao.titulo }}</h3>
-      <ul class="lista">
-        <!-- Os blocos do mesmo dia no mesmo lugar ficam num cartão só, com o nome do lugar no alto. -->
-        @for (grupo of secao.grupos; track grupo[0].id) {
-          <li class="grupo" [attr.data-faixa]="faixaDo(grupo[0])">
-            <span class="lugar-do-grupo">
-              @if (localDo(grupo[0]); as local) {
-                <span class="nome-do-lugar">{{ local.nome }}</span>
-                <app-zona-tag [zona]="local.zona" />
-              }
-            </span>
-            <!-- A data abre o primeiro bloco do cartão, como o nome dele. O leitor de tela já tem o link do nome. -->
-            <a class="data-do-grupo" [routerLink]="['/local', grupo[0].localId, grupo[0].id]" tabindex="-1" aria-hidden="true">
-              <app-data-do-dia [data]="grupo[0].data" />
-            </a>
-            <div class="blocos-do-grupo">
-              @for (bloco of grupo; track bloco.id) {
-                <app-banner-bloco [bloco]="bloco" [mostrarData]="false" [corDosArtistas]="corDosArtistas(bloco)" />
-              }
-            </div>
-          </li>
+    <!-- Na página pronta, que não sabe o dia, a lista fica invisível até o relógio entrar (veja styles.scss). -->
+    <div class="conforme-o-dia" [class.esperando-o-dia]="esperandoODia()">
+      @if (!filtros.buscando()) {
+        <!-- Antes do primeiro bloco e depois do último: quantos dias faltam, ou que o carnaval acabou. -->
+        <app-cartao-da-fase />
+      }
+      @for (secao of secoes(); track secao.titulo) {
+        <!-- Na Geral, o título de cada dia é só para o leitor de tela: a coluna de cada cartão já diz o dia. -->
+        <h3 class="secao" [class.so-para-o-leitor]="secao.diaNoCartao">{{ secao.titulo }}</h3>
+        <ul class="lista">
+          <!-- Os blocos do mesmo dia no mesmo lugar ficam num cartão só, com o nome do lugar no alto. -->
+          @for (grupo of secao.grupos; track grupo[0].id) {
+            <li class="grupo" [attr.data-faixa]="faixaDo(grupo[0])">
+              <span class="lugar-do-grupo">
+                @if (localDo(grupo[0]); as local) {
+                  <span class="nome-do-lugar">{{ local.nome }}</span>
+                  <app-zona-tag [zona]="local.zona" />
+                }
+              </span>
+              <!-- A data abre o primeiro bloco do cartão, como o nome dele. O leitor de tela já tem o link do nome. -->
+              <a class="data-do-grupo" [routerLink]="['/local', grupo[0].localId, grupo[0].id]" tabindex="-1" aria-hidden="true">
+                <app-data-do-dia [data]="grupo[0].data" />
+              </a>
+              <div class="blocos-do-grupo">
+                @for (bloco of grupo; track bloco.id) {
+                  <app-banner-bloco [bloco]="bloco" [mostrarData]="false" [corDosArtistas]="corDosArtistas(bloco)" />
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      } @empty {
+        @if (mensagemVazia(); as mensagem) {
+          <p class="vazio caixa-vazia">{{ mensagem }}</p>
         }
-      </ul>
-    } @empty {
-      @if (mensagemVazia(); as mensagem) {
-        <p class="vazio caixa-vazia">{{ mensagem }}</p>
+        @if (filtros.algumFiltro()) {
+          <button type="button" class="botao-claro limpar" (click)="filtros.limpar()">Limpar a busca e os filtros</button>
+        }
       }
-      @if (filtros.algumFiltro()) {
-        <button type="button" class="botao-claro limpar" (click)="filtros.limpar()">Limpar a busca e os filtros</button>
-      }
-    }
+    </div>
     <app-dados-atualizados />
     <app-anuncio />
   `,
@@ -328,6 +333,9 @@ export class PaginaBlocos {
 
   /** Verdade enquanto a lista de lugares e zonas está aberta. */
   protected readonly lugaresAbertos = signal(false);
+
+  /** Ainda não se sabe o dia de hoje (a página pronta, antes do relógio entrar). */
+  protected readonly esperandoODia = computed(() => this.relogio.agora() === null);
 
   /** O nome do lugar ou da zona do filtro, para a etiqueta que tira o filtro. */
   protected readonly lugarEscolhido = computed(() => {

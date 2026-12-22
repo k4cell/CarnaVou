@@ -287,6 +287,17 @@ a:focus-visible {
   background: var(--noite);
 }
 
+// O que muda com o dia de hoje (a lista da aba Blocos, a vitrine do Descobrir). A página pronta não sabe
+// o dia: até o relógio entrar, esse pedaço fica invisível, mas ocupando o lugar. Assim, quando o conteúdo
+// certo aparece, nada do que a pessoa já via pula de lugar (e ela não toca no bloco errado).
+.conforme-o-dia {
+  display: contents;
+}
+
+.conforme-o-dia.esperando-o-dia {
+  visibility: hidden;
+}
+
 // O aviso que flutua logo acima do menu de baixo (versão nova, tela que não abriu).
 .aviso-flutuante {
   position: fixed;

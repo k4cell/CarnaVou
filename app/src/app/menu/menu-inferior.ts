@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, Location } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -26,7 +26,9 @@ export class MenuInferior {
       filter((evento): evento is NavigationEnd => evento instanceof NavigationEnd),
       map((evento) => evento.urlAfterRedirects),
     ),
-    { initialValue: this.router.url },
+    // Antes da primeira navegação, o router.url ainda é "/": o endereço de verdade vem do Location (que
+    // dá "" na raiz).
+    { initialValue: inject(Location).path() || '/' },
   );
 
   /**
