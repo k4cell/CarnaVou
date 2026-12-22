@@ -44,6 +44,14 @@ const BLOCOS_NO_CARTAO = 3;
 /** Quantos lugares a lista "Perto de você" mostra no mapa do After. */
 const PERTO_NO_AFTER = 4;
 
+/** O que o mapa mostra: tudo, só os blocos ou só os bares e pontos de encontro do After. */
+export type OQueOMapaMostra = 'tudo' | 'blocos' | 'after';
+const OPCOES_DO_MAPA: readonly { id: OQueOMapaMostra; nome: string }[] = [
+  { id: 'tudo', nome: 'Tudo' },
+  { id: 'blocos', nome: 'Blocos' },
+  { id: 'after', nome: 'After' },
+];
+
 /** Quanto puxar a alça do cartão (em pixels) para ele abrir, encolher ou fechar. */
 const PUXAO = 30;
 /** Um toque que mexe menos que isso é toque, não arrasto. */
@@ -121,10 +129,16 @@ export class PaginaMapa {
   /** A lista "Perto de você" foi fechada no ×? Ela volta no próximo "onde estou". */
   private readonly pertoFechado = signal(false);
 
+  protected readonly opcoesDoMapa = OPCOES_DO_MAPA;
+  /** O filtro de baixo: tudo, só os blocos ou só o After. */
+  protected readonly mostrar = signal<OQueOMapaMostra>('tudo');
+
   /** O mapa está mostrando o After de hoje, e não os blocos da aba? */
   protected readonly modoAfter = computed(() => this.after() !== undefined);
 
-  protected readonly vazio = computed(() => !this.modoAfter() && this.filtro.cartoes().length === 0);
+  protected readonly vazio = computed(
+    () => !this.modoAfter() && this.mostrar() !== 'after' && this.filtro.cartoes().length === 0,
+  );
   protected readonly mensagemVazia = this.filtro.mensagemVazia;
 
   protected readonly voce = this.localizacao.posicao;
@@ -141,7 +155,7 @@ export class PaginaMapa {
   );
 
   protected readonly pontos = computed<PontoNoMapa[]>(() => [
-    ...this.concentracoes().map(({ id, local, blocos, lat, lng }) => ({
+    ...(this.mostrar() === 'after' ? [] : this.concentracoes()).map(({ id, local, blocos, lat, lng }) => ({
       id,
       nome: blocos.length === 1 ? blocos[0].nome : `${blocos[0].nome} e mais ${blocos.length - 1}`,
       lat,
@@ -151,7 +165,7 @@ export class PaginaMapa {
     })),
     // Os bares e pontos de encontro do After ficam sempre no mapa. Fora do After, o mapa enquadra só
     // os blocos da aba: os bares estão lá, mas não mudam o zoom.
-    ...PONTOS_DO_AFTER.map(({ ponto, nome, lat, lng, zona, lugares }) => ({
+    ...(this.mostrar() === 'blocos' ? [] : PONTOS_DO_AFTER).map(({ ponto, nome, lat, lng, zona, lugares }) => ({
       id: ponto,
       nome,
       lat,
@@ -278,8 +292,9 @@ export class PaginaMapa {
     if (!achou || !agora || this.pertoFechado() || this.cartao() || this.pontoDoAfter()) {
       return null;
     }
-    if (this.modoAfter()) {
-      return this.pertoNoAfter(voce, agora);
+    // Com o filtro After, a lista também fica só com os bares e pontos de encontro.
+    if (this.modoAfter() || this.mostrar() === 'after') {
+      return this.pertoNoAfter(voce, agora, this.mostrar());
     }
     const blocos = blocosPertoDeVoce(voce, agora);
     const titulo =
@@ -341,6 +356,7 @@ export class PaginaMapa {
       }
       pedidoJaAberto = pedido;
       untracked(() => {
+        this.mostrar.set('tudo');
         if (!bloco && !lugar) {
           this.escolhido.set(pontoDoLugarDoAfter(after ?? '')?.ponto ?? null);
           this.lugarDoAfter.set(after && after !== 'sim' ? after : null);
@@ -364,9 +380,22 @@ export class PaginaMapa {
   }
 
   protected escolher(id: string, lugarDoAfter: string | null = null): void {
+    // Escolher o que o filtro esconde (pela lista "Perto de você") volta a mostrar tudo.
+    const doAfter = PONTOS_DO_AFTER.some((ponto) => ponto.ponto === id);
+    if (this.mostrar() === (doAfter ? 'blocos' : 'after')) {
+      this.mostrar.set('tudo');
+    }
     this.escolhido.set(id);
     this.lugarDoAfter.set(lugarDoAfter);
     this.mostrarPequeno();
+  }
+
+  /** O filtro de baixo. O cartão do que sumiu do mapa fecha. */
+  protected mostrarSo(oQue: OQueOMapaMostra): void {
+    this.mostrar.set(oQue);
+    if ((oQue === 'after' && this.cartao()) || (oQue === 'blocos' && this.pontoDoAfter())) {
+      this.fechar();
+    }
   }
 
   protected fechar(): void {
@@ -510,8 +539,8 @@ export class PaginaMapa {
   }
 
   /** No After: os lugares e os blocos da noite mais perto da pessoa, do mais perto para o mais longe. */
-  private pertoNoAfter(voce: Ponto, agora: Date) {
-    const blocos = this.concentracoes().flatMap((ponto) =>
+  private pertoNoAfter(voce: Ponto, agora: Date, mostrar: OQueOMapaMostra) {
+    const blocos = (mostrar === 'after' ? [] : this.concentracoes()).flatMap((ponto) =>
       ponto.blocos.map((bloco) => {
         const metros = distanciaEmMetros(voce, ponto);
         const rolando = momentoDoBloco(bloco, agora) === 'rolando';
@@ -529,7 +558,7 @@ export class PaginaMapa {
         };
       }),
     );
-    const lugares = LUGARES_DO_AFTER.map((lugar) => {
+    const lugares = (mostrar === 'blocos' ? [] : LUGARES_DO_AFTER).map((lugar) => {
       const metros = distanciaEmMetros(voce, lugar);
       return {
         id: `after:${lugar.id}`,

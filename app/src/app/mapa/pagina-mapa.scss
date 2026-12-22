@@ -69,6 +69,53 @@ app-mapa-base {
   }
 }
 
+// O filtro e o botão "onde estou" dividem a linha; o espaço entre os dois deixa o toque passar para o mapa.
+.rodape > .linha-dos-botoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// Uma caixa branca, como a das abas, com três pílulas; a escolhida fica amarela, como a aba escolhida.
+.o-que-mostrar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cartao);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 20%);
+}
+
+.opcao {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: var(--amarelo);
+    color: var(--texto);
+    font-weight: 800;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+  }
+}
+
 .botao-redondo {
   display: flex;
   align-items: center;

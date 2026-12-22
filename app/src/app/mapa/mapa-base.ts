@@ -27,6 +27,7 @@ import type {
 import { Zona } from '../dados/tipos';
 import {
   TAMANHO_DO_PINO_PEQUENO,
+  MioloDoPino,
   ZONAS_DE_NUMERO_ESCURO,
   areaDaPrecisao,
   bolinhasDosPontos,
@@ -128,15 +129,13 @@ const FONTE_DA_PRECISAO = 'voce-precisao';
  */
 const FONTE_DOS_TRAJETOS = 'trajetos';
 /**
- * Os pontos são bolinhas desenhadas pelo próprio mapa, e não botões na tela: assim cabem centenas
- * sem pesar no celular. Só o ponto escolhido ganha o pino de verdade (um botão, com nome).
+ * Os pontos são pinos pequenos desenhados pelo próprio mapa, e não botões na tela: assim cabem centenas
+ * sem pesar no celular. Só o ponto escolhido ganha o pino grande (um botão, com nome).
  */
 const FONTE_DOS_PONTOS = 'pontos';
 const CAMADA_DOS_PONTOS = 'pontos-bolinhas';
-/** Os bares e pontos de encontro do After: pinos pequenos, e não bolinhas. */
-const CAMADA_DOS_PINOS_DO_AFTER = 'pontos-pinos-do-after';
-const IMAGEM_DO_PINO_DO_AFTER = 'pino-do-after';
-const IMAGEM_DO_PINO_DO_AFTER_COM_NUMERO = 'pino-do-after-com-numero';
+/** Os pinos pequenos dos pontos sozinhos (os grupos ficam na camada das bolinhas). */
+const CAMADA_DOS_PINOS = 'pontos-pinos';
 /** O número de blocos, dentro da bolinha do ponto que junta dois ou mais. */
 const CAMADA_DOS_NUMEROS = 'pontos-numeros';
 /** As letras guardadas no site (a mesma do estilo do mapa, em `public/mapa/letras`). */
@@ -189,7 +188,7 @@ const ZOOM_AO_ACHAR_A_PESSOA = 15;
 export function tamanhoDaPessoa(zoom: number): number {
   return Math.round(Math.min(16, Math.max(10, 10 + (zoom - 11) * 1.5)));
 }
-/** O número no pino pequeno do After, em pixels. */
+/** O número no pino pequeno, em pixels. */
 const TAMANHO_DO_NUMERO_NO_PINO = 10;
 /**
  * Quanto o número sobe para ficar no meio da bolinha do pino pequeno, em tamanhos da letra: o meio
@@ -265,6 +264,7 @@ export class MapaBase {
   /** O pino do ponto escolhido. Os outros pontos são bolinhas da camada do mapa. */
   private pino?: Pino;
   private pontosEnquadrados = '';
+  private jaEnquadrou = false;
   private ultimoSelecionado: string | null = null;
 
   constructor() {
@@ -360,11 +360,14 @@ export class MapaBase {
       }
     }
 
-    const chave = pontos.map((ponto) => ponto.id).join('|');
-    if (chave !== this.pontosEnquadrados) {
-      const primeiraVez = this.pontosEnquadrados === '';
+    // Enquadra de novo só quando mudam os pontos que contam para o zoom. Esconder um tipo de ponto
+    // (o filtro Blocos ou After) não mexe no mapa: ele fica onde a pessoa deixou.
+    const contam = pontos.filter((ponto) => !ponto.foraDoEnquadramento);
+    const chave = contam.map((ponto) => ponto.id).join('|');
+    if (!this.jaEnquadrou || (contam.length > 0 && chave !== this.pontosEnquadrados)) {
       this.pontosEnquadrados = chave;
-      this.enquadrar(pontos, primeiraVez ? 0 : 500);
+      this.enquadrar(pontos, this.jaEnquadrou ? 500 : 0);
+      this.jaEnquadrou = pontos.length > 0;
     }
 
     if (selecionado !== this.ultimoSelecionado) {
@@ -393,7 +396,7 @@ export class MapaBase {
     if (!mapa || this.destruido) {
       return;
     }
-    const camadas = [CAMADA_DOS_PONTOS, CAMADA_DOS_PINOS_DO_AFTER].filter((camada) => mapa.getLayer(camada));
+    const camadas = [CAMADA_DOS_PONTOS, CAMADA_DOS_PINOS].filter((camada) => mapa.getLayer(camada));
     const tocados =
       camadas.length > 0
         ? mapa.queryRenderedFeatures(
@@ -456,13 +459,13 @@ export class MapaBase {
       clusterMaxZoom: ZOOM_MAXIMO - 1,
       clusterProperties: SOMAS_DO_GRUPO,
     });
-    // O grupo é uma bolinha maior, na cor de quem tem mais blocos nele, com a borda branca.
+    // O grupo é uma bolinha, na cor de quem tem mais blocos nele, com a borda branca e o número.
     const branco = corDoTema('--cartao', '#fff');
     const escuro = corDoTema('--texto', '#121214');
     const corDoGrupo = corPorQuemTemMais(corDoAfter(), corDaZona);
     const numeroDoGrupo = corPorQuemTemMais(branco, (zona) => (ZONAS_DE_NUMERO_ESCURO.includes(zona) ? escuro : branco));
     const temNumero: ExpressionSpecification = ['!=', ['get', 'numero'], ''];
-    // As bolinhas ficam por cima das linhas dos trajetos (a bolinha do fim de um trajeto não cobre
+    // Os pontos ficam por cima das linhas dos trajetos (a bolinha do fim de um trajeto não cobre
     // outro ponto) e embaixo do círculo da pessoa, se ele já estiver no mapa.
     const embaixoDe = mapa.getLayer(`${FONTE_DA_PRECISAO}-area`) ? `${FONTE_DA_PRECISAO}-area` : undefined;
     mapa.addLayer(
@@ -470,47 +473,47 @@ export class MapaBase {
         id: CAMADA_DOS_PONTOS,
         type: 'circle',
         source: FONTE_DOS_PONTOS,
-        // Os lugares do After sozinhos são pinos (a camada de baixo); em grupo, viram bolinha.
-        filter: ['any', E_GRUPO, ['!', E_DO_AFTER]],
+        // Os pontos sozinhos são pinos (a camada de baixo); só o grupo é bolinha.
+        filter: E_GRUPO,
         paint: {
-          'circle-color': ['case', E_GRUPO, corDoGrupo, ['get', 'cor']],
-          // De longe ficam pequenas, para a cidade toda caber sem virar uma mancha. A que tem número
-          // fica maior, para ele caber dentro, e a do grupo, maior ainda.
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            10,
-            ['case', E_GRUPO, 11, temNumero, 8, 4],
-            14,
-            ['case', E_GRUPO, 14, temNumero, 11, 8],
-            17,
-            ['case', E_GRUPO, 16, temNumero, 13, 11],
-          ],
+          'circle-color': corDoGrupo,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 11, 14, 14, 17, 16],
           'circle-stroke-color': branco,
-          'circle-stroke-width': ['case', E_GRUPO, 3, 2],
+          'circle-stroke-width': 3,
         },
       },
       embaixoDe,
     );
-    // Duas imagens: a da lua (um lugar só) e a da bolinha branca, onde vai o número (os que juntam alguns).
-    for (const [nome, comNumero] of [
-      [IMAGEM_DO_PINO_DO_AFTER, false],
-      [IMAGEM_DO_PINO_DO_AFTER_COM_NUMERO, true],
-    ] as const) {
-      const pino = imagemDoPinoPequeno(corDoAfter(), comNumero);
-      if (pino && !mapa.hasImage(nome)) {
-        mapa.addImage(nome, pino, { pixelRatio: 2 });
+    // Um pino para cada zona e um para o After, cada um em duas versões: a de um lugar só (a bolinha
+    // branca ou, no After, a lua) e a dos que juntam alguns (a bolinha maior, onde vai o número).
+    const tipos: [string, string, MioloDoPino][] = [
+      ['after', corDoAfter(), 'lua'],
+      ...ZONAS.map((zona): [string, string, MioloDoPino] => [zona, corDaZona(zona), 'bolinha']),
+    ];
+    for (const [tipo, cor, miolo] of tipos) {
+      for (const [nome, desenho] of [
+        [`pino-${tipo}`, miolo],
+        [`pino-${tipo}-com-numero`, 'numero'],
+      ] as const) {
+        const pino = imagemDoPinoPequeno(cor, desenho);
+        if (pino && !mapa.hasImage(nome)) {
+          mapa.addImage(nome, pino, { pixelRatio: 2 });
+        }
       }
     }
     mapa.addLayer(
       {
-        id: CAMADA_DOS_PINOS_DO_AFTER,
+        id: CAMADA_DOS_PINOS,
         type: 'symbol',
         source: FONTE_DOS_PONTOS,
-        filter: ['all', ['!', E_GRUPO], E_DO_AFTER],
+        filter: ['!', E_GRUPO],
         layout: {
-          'icon-image': ['case', temNumero, IMAGEM_DO_PINO_DO_AFTER_COM_NUMERO, IMAGEM_DO_PINO_DO_AFTER],
+          'icon-image': [
+            'concat',
+            'pino-',
+            ['case', E_DO_AFTER, 'after', ['get', 'zona']],
+            ['case', temNumero, '-com-numero', ''],
+          ],
           'icon-anchor': 'bottom',
           'icon-allow-overlap': true,
           'icon-ignore-placement': true,
@@ -528,28 +531,24 @@ export class MapaBase {
         layout: {
           'text-field': ['case', E_GRUPO, ['to-string', ['get', 'quantos']], ['get', 'numero']],
           'text-font': [LETRA_DO_MAPA],
-          // No pino pequeno do After, o número fica na bolinha do meio, com um tamanho só.
+          // No pino pequeno, o número fica na bolinha branca do meio, com um tamanho só.
           'text-size': [
             'interpolate',
             ['linear'],
             ['zoom'],
             10,
-            ['case', E_GRUPO, 10, E_DO_AFTER, TAMANHO_DO_NUMERO_NO_PINO, 10],
+            ['case', E_GRUPO, 10, TAMANHO_DO_NUMERO_NO_PINO],
             14,
-            ['case', E_GRUPO, 12, E_DO_AFTER, TAMANHO_DO_NUMERO_NO_PINO, 12],
+            ['case', E_GRUPO, 12, TAMANHO_DO_NUMERO_NO_PINO],
             17,
-            ['case', E_GRUPO, 13, E_DO_AFTER, TAMANHO_DO_NUMERO_NO_PINO, 13],
+            ['case', E_GRUPO, 13, TAMANHO_DO_NUMERO_NO_PINO],
           ],
-          'text-offset': [
-            'case',
-            ['all', ['!', E_GRUPO], E_DO_AFTER],
-            ['literal', [0, -ALTURA_DO_MEIO_DO_PINO]],
-            ['literal', [0, 0]],
-          ],
+          'text-offset': ['case', E_GRUPO, ['literal', [0, 0]], ['literal', [0, -ALTURA_DO_MEIO_DO_PINO]]],
           'text-allow-overlap': true,
           'text-ignore-placement': true,
         },
-        paint: { 'text-color': ['case', E_GRUPO, numeroDoGrupo, ['get', 'corDoNumero']] },
+        // No pino, o número fica na bolinha branca, então é escuro.
+        paint: { 'text-color': ['case', E_GRUPO, numeroDoGrupo, escuro] },
       },
       embaixoDe,
     );

@@ -88,20 +88,10 @@ export function numeroDoPonto(ponto: PontoNoMapa): string {
 }
 
 /**
- * Verde e amarelo (Sul e Leste) pedem número escuro; as outras, branco. No pino pequeno do After, o
- * número fica na bolinha branca do meio, então é escuro.
- */
-function corDoNumero(ponto: PontoNoMapa): string {
-  return ponto.after || ZONAS_DE_NUMERO_ESCURO.includes(ponto.zona)
-    ? corDoTema('--texto', '#121214')
-    : corDoTema('--cartao', '#fff');
-}
-
-/**
- * Os pontos. O de um bloco é uma bolinha cheia, na cor da zona, com a borda branca. O de um lugar do
- * After é um pino pequeno roxo, com a lua, para não se confundir (veja `imagemDoPinoPequeno`). O que junta dois
- * ou mais leva o número dentro. O ponto escolhido vira o pino grande, então sai daqui. Os pontos muito
- * perto um do outro o próprio mapa junta num grupo (veja `MapaBase`).
+ * Os pontos. Cada um é um pino pequeno, com a ponta no lugar exato: o de um bloco na cor da zona, com a
+ * bolinha branca no meio, e o de um lugar do After roxo, com a lua (veja `imagemDoPinoPequeno`). O que
+ * junta dois ou mais leva o número na bolinha branca. O ponto escolhido vira o pino grande, então sai
+ * daqui. Os pontos muito perto um do outro o próprio mapa junta num grupo, uma bolinha (veja `MapaBase`).
  */
 export function bolinhasDosPontos(pontos: PontoNoMapa[], selecionado: string | null): Desenho {
   return {
@@ -118,7 +108,6 @@ export function bolinhasDosPontos(pontos: PontoNoMapa[], selecionado: string | n
           // Para o grupo saber de que zona tem mais blocos e ficar na cor dela.
           zona: ponto.zona,
           numero: numeroDoPonto(ponto),
-          corDoNumero: corDoNumero(ponto),
           // Para o mapa somar, quando o ponto entra num grupo.
           quantos: ponto.quantos ?? 1,
         },
@@ -137,15 +126,18 @@ export function criarBolinhaDaPessoa(): HTMLDivElement {
 
 /** A gota do pino, num quadro de 32 × 44. */
 const GOTA = 'M16 1C8 1 2 7.2 2 15c0 10.5 14 28 14 28s14-17.5 14-28C30 7.2 24 1 16 1z';
-/** O pino pequeno do After, em pixels da tela. */
+/** O pino pequeno dos pontos, em pixels da tela. */
 export const TAMANHO_DO_PINO_PEQUENO = { largura: 22, altura: 30 };
 
+/** O que vai no meio do pino pequeno: a bolinha branca (bloco), a lua (After) ou o lugar do número. */
+export type MioloDoPino = 'bolinha' | 'lua' | 'numero';
+
 /**
- * O desenho do pino pequeno do After, para o mapa: a gota na cor dada, com a borda branca e, no meio,
- * a lua (ou, com número, a bolinha branca onde ele vai), em dobro de resolução (para ficar nítido).
- * Volta nulo onde não dá para desenhar (nos testes, sem canvas).
+ * O desenho do pino pequeno, para o mapa: a gota na cor dada, com a borda branca e, no meio, a bolinha
+ * branca, a lua ou a bolinha maior onde vai o número, em dobro de resolução (para ficar nítido). Volta
+ * nulo onde não dá para desenhar (nos testes, sem canvas).
  */
-export function imagemDoPinoPequeno(cor: string, comNumero = false): ImageData | null {
+export function imagemDoPinoPequeno(cor: string, miolo: MioloDoPino): ImageData | null {
   if (typeof Path2D === 'undefined') {
     return null;
   }
@@ -166,10 +158,10 @@ export function imagemDoPinoPequeno(cor: string, comNumero = false): ImageData |
   pincel.lineWidth = 2.5;
   pincel.stroke(gota);
   pincel.beginPath();
-  pincel.arc(16, 15, comNumero ? 9 : 7, 0, 2 * Math.PI);
+  pincel.arc(16, 15, { numero: 9, lua: 7, bolinha: 5.5 }[miolo], 0, 2 * Math.PI);
   pincel.fillStyle = branco;
   pincel.fill();
-  if (!comNumero) {
+  if (miolo === 'lua') {
     // A lua: um círculo da cor do pino tira um pedaço da bolinha branca.
     pincel.beginPath();
     pincel.arc(19, 12.5, 6, 0, 2 * Math.PI);

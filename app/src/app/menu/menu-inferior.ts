@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 
-import { Trilha, eAbaDoMenu, soOCaminho } from '../voltar/trilha';
+import { ABAS_DO_MENU, Trilha, eAbaDoMenu, soOCaminho } from '../voltar/trilha';
+import { Toque, abaDoLado, arrastoEDeOutraCoisa, ladoDoArrasto } from './arrastar-entre-abas';
 
 /** Abrir um lugar ou um bloco por um link compartilhado cai na árvore do Descobrir. */
 const ABA_DE_QUEM_VEIO_DE_FORA = '/descobrir';
@@ -39,6 +41,44 @@ export class MenuInferior {
     }
     return this.trilha.ultimaAba() ?? (caminho.startsWith('/local') ? ABA_DE_QUEM_VEIO_DE_FORA : '');
   });
+
+  constructor() {
+    // Arrastar o dedo para o lado, numa aba, passa para a aba vizinha (menos no Mapa, onde arrastar
+    // move o mapa). Os ouvintes são passivos: não atrasam a rolagem da tela.
+    const documento = inject(DOCUMENT);
+    const aoSair = inject(DestroyRef);
+    afterNextRender(() => {
+      let inicio: Toque | null = null;
+      const comecar = (evento: TouchEvent) => {
+        const [dedo] = Array.from(evento.touches);
+        inicio =
+          evento.touches.length === 1 && !arrastoEDeOutraCoisa(evento.target)
+            ? { x: dedo.clientX, y: dedo.clientY, quando: evento.timeStamp }
+            : null;
+      };
+      const terminar = (evento: TouchEvent) => {
+        const [dedo] = Array.from(evento.changedTouches);
+        const comeco = inicio;
+        inicio = null;
+        if (!comeco || !dedo) {
+          return;
+        }
+        const largura = documento.defaultView?.innerWidth ?? 0;
+        const lado = ladoDoArrasto(comeco, { x: dedo.clientX, y: dedo.clientY, quando: evento.timeStamp }, largura);
+        const caminho = soOCaminho(this.endereco());
+        const destino = lado !== 0 && caminho !== '/mapa' && eAbaDoMenu(caminho) ? abaDoLado(ABAS_DO_MENU, caminho, lado) : null;
+        if (destino) {
+          void this.router.navigateByUrl(destino);
+        }
+      };
+      documento.addEventListener('touchstart', comecar, { passive: true });
+      documento.addEventListener('touchend', terminar, { passive: true });
+      aoSair.onDestroy(() => {
+        documento.removeEventListener('touchstart', comecar);
+        documento.removeEventListener('touchend', terminar);
+      });
+    });
+  }
 
   protected ativo(aba: string): boolean {
     return this.abaAtual() === aba;

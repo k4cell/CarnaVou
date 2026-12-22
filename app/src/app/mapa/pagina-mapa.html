@@ -26,20 +26,30 @@
 </div>
 
 <div class="rodape">
-  <button
-    #botaoOndeEstou
-    type="button"
-    class="botao-redondo"
-    aria-label="Mostrar onde eu estou"
-    [attr.aria-busy]="procurando()"
-    (click)="ondeEstou()"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="6.5" />
-      <circle cx="12" cy="12" r="1.5" class="miolo" />
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-    </svg>
-  </button>
+  <!-- O filtro (Tudo, Blocos, After) e o botão "onde estou", na mesma linha. -->
+  <div class="linha-dos-botoes">
+    <div class="o-que-mostrar" role="group" aria-label="O que mostrar no mapa">
+      @for (opcao of opcoesDoMapa; track opcao.id) {
+        <button type="button" class="opcao" [attr.aria-pressed]="mostrar() === opcao.id" (click)="mostrarSo(opcao.id)">
+          {{ opcao.nome }}
+        </button>
+      }
+    </div>
+    <button
+      #botaoOndeEstou
+      type="button"
+      class="botao-redondo"
+      aria-label="Mostrar onde eu estou"
+      [attr.aria-busy]="procurando()"
+      (click)="ondeEstou()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="6.5" />
+        <circle cx="12" cy="12" r="1.5" class="miolo" />
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+      </svg>
+    </button>
+  </div>
 
   @if (aviso(); as texto) {
     <div class="aviso" role="status">

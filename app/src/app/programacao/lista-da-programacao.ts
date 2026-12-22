@@ -16,15 +16,15 @@ import { separarEmPartes } from './programacao';
   template: `
     @for (parte of partes(); track parte.parte) {
       <section class="parte">
-        <h3 class="nome-da-parte">
-          {{ parte.nome }} <span class="periodo">{{ parte.periodo }}</span>
+        <h3 class="nome-da-parte" [attr.data-parte]="parte.parte">
+          <span class="rotulo">{{ parte.nome }}</span>&ngsp;<span class="periodo">{{ parte.periodo }}</span>
         </h3>
         <ul>
           @for (linha of parte.linhas; track linha.id) {
-            <li class="linha" [class.passou]="linha.situacao">
+            <li class="linha" [class.passou]="linha.situacao" [attr.data-zona]="linha.zona">
               <a class="bloco" [routerLink]="linha.caminho"
                 ><strong class="nome-do-bloco">{{ linha.nome }}</strong
-                >@if (linha.artista) {<span class="artista"> · {{ linha.artista }}</span>}<span class="onde">&ngsp;({{ linha.dia }}{{ comHora() ? ', ' + linha.hora : '' }}) - {{ linha.lugar }}</span
+                >@if (linha.artista) {<span class="artista"> · {{ linha.artista }}</span>}<span class="onde">&ngsp;(<b class="dia">{{ linha.dia }}{{ comHora() ? ', ' + linha.hora : '' }}</b>) - {{ linha.lugar }}</span
                 >@if (linha.situacao === 'cancelado') {<strong class="cancelado">&ngsp;Cancelado</strong>}</a
               >
               @if (botao() === 'por') {
@@ -59,9 +59,28 @@ import { separarEmPartes } from './programacao';
     }
 
     .nome-da-parte {
-      margin: 0 0 2px;
-      color: var(--roxo-escuro);
+      margin: 0 0 6px;
       font-size: 1rem;
+    }
+
+    // Cada parte numa etiqueta de cor: o pré no azul, o carnaval no rosa e o pós no verde (com texto escuro).
+    .rotulo {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--azul);
+      color: var(--cartao);
+      font-size: 0.875rem;
+      font-weight: 800;
+    }
+
+    [data-parte='carnaval'] .rotulo {
+      background: var(--rosa);
+    }
+
+    [data-parte='pos'] .rotulo {
+      background: var(--verde);
+      color: var(--texto);
     }
 
     .periodo {
@@ -80,6 +99,21 @@ import { separarEmPartes } from './programacao';
       display: flex;
       align-items: center;
       min-height: 36px;
+
+      // A faixa da cor da zona do lugar, como na etiqueta da zona.
+      &::before {
+        content: '';
+        flex: none;
+        align-self: stretch;
+        width: 4px;
+        margin: 5px 10px 5px 0;
+        border-radius: 2px;
+        background: var(--cor-da-zona, var(--borda));
+      }
+    }
+
+    .dia {
+      color: var(--roxo-escuro);
     }
 
     .bloco {
@@ -137,7 +171,7 @@ import { separarEmPartes } from './programacao';
         width: 28px;
         height: 28px;
         border-radius: 50%;
-        background: var(--fundo);
+        background: color-mix(in srgb, var(--roxo) 12%, transparent);
         font-size: 1.125rem;
         font-weight: 800;
         line-height: 1;

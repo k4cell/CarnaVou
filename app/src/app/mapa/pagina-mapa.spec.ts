@@ -897,4 +897,40 @@ describe('PaginaMapa', () => {
       expect(distancias.some((texto) => texto.startsWith(textoDaDistancia(distanciaEmMetros(voce, maisPerto))))).toBe(true);
     });
   });
+
+  describe('o filtro Tudo, Blocos e After', () => {
+    const tocarNoFiltro = async (tela: HTMLElement, fixture: Parameters<typeof esperarOMapa>[0], nome: string) => {
+      Array.from(tela.querySelectorAll<HTMLButtonElement>('.o-que-mostrar button'))
+        .find((botao) => botao.textContent?.trim() === nome)!
+        .click();
+      await esperarOMapa(fixture);
+    };
+
+    it('Blocos tira os bares do mapa, After tira os blocos, e o zoom não muda', async () => {
+      const { tela, fixture, falso, posicoes } = await renderizar(SABADO_14H);
+      const blocos = posicoes();
+      const doAfter = () => falso.mapas[0].pontos().filter((ponto) => ponto.id.startsWith('after:')).length;
+      const enquadramentos = falso.mapas[0].enquadramentos.length;
+      expect(tela.querySelector('.o-que-mostrar [aria-pressed="true"]')?.textContent?.trim()).toBe('Tudo');
+      expect(doAfter()).toBe(PONTOS_DO_AFTER.length);
+      await tocarNoFiltro(tela, fixture, 'Blocos');
+      expect(doAfter()).toBe(0);
+      expect(posicoes()).toEqual(blocos);
+      await tocarNoFiltro(tela, fixture, 'After');
+      expect(posicoes()).toEqual([]);
+      expect(doAfter()).toBe(PONTOS_DO_AFTER.length);
+      await tocarNoFiltro(tela, fixture, 'Tudo');
+      expect(posicoes()).toEqual(blocos);
+      expect(falso.mapas[0].enquadramentos.length).toBe(enquadramentos);
+    });
+
+    it('fecha o cartão do que o filtro escondeu', async () => {
+      const { tela, fixture, cartao, tocarNoBloco } = await renderizar(SABADO_14H);
+      await tocarNoBloco(acharPonto('hoje', umBloco)[0]);
+      await tocarNoFiltro(tela, fixture, 'Blocos');
+      expect(cartao()).not.toBeNull();
+      await tocarNoFiltro(tela, fixture, 'After');
+      expect(cartao()).toBeNull();
+    });
+  });
 });

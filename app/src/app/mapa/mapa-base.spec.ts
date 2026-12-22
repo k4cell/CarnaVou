@@ -44,6 +44,10 @@ function avaliar(expressao: unknown, propriedades: Record<string, unknown>): unk
       return Math.max(...partes.map((parte) => valor(parte) as number));
     case '==':
       return valor(partes[0]) === valor(partes[1]);
+    case '!=':
+      return valor(partes[0]) !== valor(partes[1]);
+    case 'concat':
+      return partes.map(valor).join('');
     case 'case':
       for (let i = 0; i < partes.length - 1; i += 2) {
         if (valor(partes[i])) {
@@ -143,7 +147,7 @@ describe('MapaBase', () => {
       [86, 186],
       [114, 214],
     ]);
-    expect(consulta?.opcoes).toEqual({ layers: ['pontos-bolinhas', 'pontos-pinos-do-after'] });
+    expect(consulta?.opcoes).toEqual({ layers: ['pontos-bolinhas', 'pontos-pinos'] });
   });
 
   it('avisa quando alguém toca no mapa fora dos pontos', async () => {
@@ -194,8 +198,6 @@ describe('MapaBase', () => {
       expect(corDoGrupo({ 'zona-centro': 9, 'zona-oeste': 3 })).toBe('#e21d89');
       expect(corDoGrupo({ 'zona-centro': 2, 'zona-sul': 13 })).toBe('#00e676');
       expect(corDoGrupo({ after: 3, 'zona-norte': 1 })).toBe('#6a0dad');
-      // O ponto sozinho continua com a cor dele.
-      expect(avaliar(pintura['circle-color'], { cor: '#d62828' })).toBe('#d62828');
       expect(pintura['circle-stroke-color']).toBe('#fff');
       // O número do grupo é escuro no verde e no amarelo, e branco nas outras cores.
       const numeroDoGrupo = (somas: Record<string, number>) =>
@@ -205,29 +207,24 @@ describe('MapaBase', () => {
       expect(numeroDoGrupo({ 'zona-oeste': 5 })).toBe('#fff');
     });
 
-    it('desenha os lugares do After como pinos pequenos, e não como bolinhas', async () => {
+    it('desenha cada ponto sozinho como um pino pequeno, na cor da zona ou no roxo do After, e o grupo como bolinha', async () => {
       const BAR: PontoNoMapa = { id: 'after:bar', nome: 'Bar', lat: -23.56, lng: -46.69, zona: 'oeste', after: true };
       const { falso, fixture } = await renderizar([SE, BAR]);
       falso.mapas[0].carregar();
       await esperarOMapa(fixture);
       const camada = (id: string) => falso.mapas[0].camadas.find((c) => c['id'] === id)!;
-      const pinos = camada('pontos-pinos-do-after');
+      const pinos = camada('pontos-pinos');
       expect(pinos['type']).toBe('symbol');
-      expect(pinos['filter']).toEqual(['all', ['!', ['has', 'point_count']], ['==', ['get', 'after'], true]]);
+      expect(pinos['filter']).toEqual(['!', ['has', 'point_count']]);
       expect((pinos['layout'] as Record<string, unknown>)['icon-anchor']).toBe('bottom');
-      expect(camada('pontos-bolinhas')['filter']).toEqual([
-        'any',
-        ['has', 'point_count'],
-        ['!', ['==', ['get', 'after'], true]],
-      ]);
+      expect(camada('pontos-bolinhas')['filter']).toEqual(['has', 'point_count']);
       expect(falso.mapas[0].pontos().map((ponto) => ponto.cor)).toEqual(['#e21d89', '#6a0dad']);
-      // A lua (um lugar só) e a bolinha branca do número (os que juntam alguns).
-      expect((pinos['layout'] as Record<string, unknown>)['icon-image']).toEqual([
-        'case',
-        ['!=', ['get', 'numero'], ''],
-        'pino-do-after-com-numero',
-        'pino-do-after',
-      ]);
+      // Cada zona e o After têm o seu pino, com a bolinha branca maior quando o ponto leva número.
+      const imagem = (propriedades: Record<string, unknown>) =>
+        avaliar((pinos['layout'] as Record<string, unknown>)['icon-image'], propriedades);
+      expect(imagem({ after: true, zona: 'oeste', numero: '' })).toBe('pino-after');
+      expect(imagem({ after: false, zona: 'sul', numero: '3' })).toBe('pino-sul-com-numero');
+      expect(imagem({ after: false, zona: 'centro', numero: '' })).toBe('pino-centro');
     });
 
     it('tocar num grupo aproxima o mapa em volta dele, sem escolher nenhum ponto', async () => {
@@ -346,12 +343,12 @@ describe('MapaBase', () => {
       expect(bolinhas(falso).map((bolinha) => bolinha['numero'])).toEqual(['3', '2', '']);
     });
 
-    it('é branco no roxo, no vermelho e no azul, e escuro no verde e no amarelo', async () => {
-      const NO_LESTE: PontoNoMapa = { id: 'leste', nome: 'Leste', lat: -23.54, lng: -46.48, zona: 'leste', quantos: 4 };
-      const { falso, fixture } = await renderizar([COM_TRES, COM_DOIS_NO_SUL, NO_LESTE, { ...PINHEIROS, quantos: 2 }]);
+    it('no pino, fica escuro, na bolinha branca do meio', async () => {
+      const { falso, fixture } = await renderizar([COM_TRES, COM_DOIS_NO_SUL]);
       falso.mapas[0].carregar();
       await esperarOMapa(fixture);
-      expect(bolinhas(falso).map((bolinha) => bolinha['corDoNumero'])).toEqual(['#fff', '#121214', '#121214', '#fff']);
+      const numeros = falso.mapas[0].camadas.find((camada) => camada['id'] === 'pontos-numeros');
+      expect(avaliar((numeros?.['paint'] as Record<string, unknown>)['text-color'], { numero: '3' })).toBe('#121214');
     });
 
     it('fica numa camada por cima das bolinhas, só nas que têm número', async () => {
