@@ -1,8 +1,11 @@
+import { TestBed } from '@angular/core/testing';
+
 import arquivoDeCorrecoes from '../../../public/correcoes.json';
 import metroETrem from '../../../public/mapa/metro-e-trem.json';
 import { linksQueNaoExistem } from '../guia/links-do-guia';
 import { estaNaGrandeSP } from '../mapa/limites';
 import { codigoDoBloco } from '../programacao/programacao';
+import { PROGRAMACOES_PRONTAS } from '../programacao/prontas';
 import { BLOCOS } from './blocos';
 import { FAMA_DO_MEGABLOCO, blocosDoLocal, famaDoBloco } from './consultas';
 import { problemasDoArquivo } from './correcoes';
@@ -148,6 +151,19 @@ describe('os dados que vão para o ar', () => {
     it('não deixam um megabloco lá embaixo na ordem por fama', () => {
       const megablocos = BLOCOS.filter((bloco) => bloco.megabloco);
       expect(megablocos.filter((bloco) => famaDoBloco(bloco) < FAMA_DO_MEGABLOCO).map((bloco) => bloco.id)).toEqual([]);
+    });
+
+    it('as programações prontas têm blocos dos dados, do mesmo dia, em ordem de horário', () => {
+      const porId = new Map(BLOCOS.map((bloco) => [bloco.id, bloco]));
+      const problemas = TestBed.inject(PROGRAMACOES_PRONTAS).flatMap((pronta) => {
+        const blocos = pronta.blocos.map((id) => porId.get(id));
+        if (blocos.length < 2 || blocos.some((bloco) => !bloco)) {
+          return [`${pronta.id}: precisa de dois blocos ou mais, todos dos dados`];
+        }
+        const emOrdem = blocos.every((bloco, i) => i === 0 || (bloco!.data === blocos[0]!.data && bloco!.inicio > blocos[i - 1]!.inicio));
+        return emOrdem ? [] : [`${pronta.id}: os blocos têm que ser do mesmo dia, em ordem de horário`];
+      });
+      expect(problemas).toEqual([]);
     });
 
     it('têm um código só para cada bloco, no link da programação', () => {

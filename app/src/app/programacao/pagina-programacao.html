@@ -71,7 +71,37 @@
     }
   }
   @default {
+    @if (prontas().length > 0) {
+      <h2 class="titulo-da-secao">Prontas para usar</h2>
+      <!-- Os panfletos: um dia, dois ou três blocos em sequência. Deslizam para o lado. -->
+      <ul class="prontas" aria-label="Programações prontas">
+        @for (pronta of prontas(); track pronta.id; let i = $index) {
+          <li class="pronta" [attr.data-faixa]="coresDasProntas[i % coresDasProntas.length]">
+            <p class="quando">{{ pronta.quando }}</p>
+            <h3 class="nome-da-programacao">{{ pronta.titulo }}</h3>
+            <p class="chamada">{{ pronta.chamada }}</p>
+            <ol class="passos">
+              @for (linha of pronta.linhas; track linha.id) {
+                <li [class.passou]="linha.situacao">
+                  <span class="hora">{{ linha.hora }}</span>&ngsp;<span
+                    ><a [routerLink]="linha.caminho">{{ linha.nome }}</a>&ngsp;<span class="lugar">· {{ linha.lugar }}</span
+                    >@if (linha.situacao === 'cancelado') {<strong class="cancelado">&ngsp;Cancelado</strong>}</span
+                  >
+                </li>
+              }
+            </ol>
+            <div class="acoes acoes-da-pronta">
+              <button type="button" class="botao botao-principal" (click)="usarPronta(pronta)">Salvar</button>
+              <a class="botao whatsapp" [href]="pronta.whatsApp" target="_blank" rel="noopener" [attr.aria-label]="'Mandar no WhatsApp: ' + pronta.titulo">
+                <app-logo-do-whatsapp />
+              </a>
+            </div>
+          </li>
+        }
+      </ul>
+    }
     @if (emAlta().length > 0) {
+      <h2 class="titulo-da-secao">Os blocos em alta</h2>
       <div class="mensagem">
         <app-lista-da-programacao botao="por" [blocos]="emAlta()" [marcados]="minhas.bilhete().blocos" (tocou)="minhas.trocar($event)" />
       </div>

@@ -21,7 +21,7 @@ import { separarEmPartes } from './programacao';
         </h3>
         <ul>
           @for (linha of parte.linhas; track linha.id) {
-            <li class="linha" [class.passou]="linha.situacao" [attr.data-zona]="linha.zona">
+            <li class="linha" [class.passou]="linha.situacao" [class.novo-dia]="!$first && linha.dia !== parte.linhas[$index - 1].dia">
               <a class="bloco" [routerLink]="linha.caminho"
                 ><strong class="nome-do-bloco">{{ linha.nome }}</strong
                 >@if (linha.artista) {<span class="artista"> · {{ linha.artista }}</span>}<span class="onde">&ngsp;(<b class="dia">{{ linha.dia }}{{ comHora() ? ', ' + linha.hora : '' }}</b>) - {{ linha.lugar }}</span
@@ -84,6 +84,7 @@ import { separarEmPartes } from './programacao';
     }
 
     .periodo {
+      margin-left: 6px;
       color: var(--texto-suave);
       font-size: 0.8125rem;
       font-weight: 600;
@@ -100,16 +101,21 @@ import { separarEmPartes } from './programacao';
       align-items: center;
       min-height: 36px;
 
-      // A faixa da cor da zona do lugar, como na etiqueta da zona.
+      // Uma faixa fina, de uma cor só, ao lado de cada bloco.
       &::before {
         content: '';
         flex: none;
         align-self: stretch;
-        width: 4px;
+        width: 3px;
         margin: 5px 10px 5px 0;
         border-radius: 2px;
-        background: var(--cor-da-zona, var(--borda));
+        background: var(--azul);
       }
+    }
+
+    // Quando o dia muda, um respiro separa os blocos de um dia dos do outro.
+    .novo-dia {
+      margin-top: 10px;
     }
 
     .dia {

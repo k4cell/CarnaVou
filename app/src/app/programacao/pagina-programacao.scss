@@ -163,3 +163,100 @@
 .texto-da-barra {
   flex: 1;
 }
+
+.titulo-da-secao {
+  margin: 4px 0 8px;
+  color: var(--roxo-escuro);
+  font-size: 1rem;
+}
+
+// Os panfletos deslizam para o lado, de ponta a ponta da tela, e param um de cada vez.
+.prontas {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px 16px;
+  padding: 2px 16px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  list-style: none;
+}
+
+.pronta {
+  display: flex;
+  flex: 0 0 min(280px, 82%);
+  flex-direction: column;
+  padding: 12px 14px;
+  border-top: 6px solid var(--cor-da-faixa, var(--roxo));
+  border-radius: var(--canto-do-cartao);
+  background: var(--cartao);
+  scroll-snap-align: start;
+
+  .quando {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .nome-da-programacao {
+    margin: 2px 0 0;
+    color: var(--roxo-escuro);
+    font-size: 1.0625rem;
+  }
+
+  .chamada {
+    margin: 2px 0 8px;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+  }
+}
+
+.passos {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+
+  // A hora numa coluna e, ao lado, o bloco e o lugar: quando o nome quebra, ele não passa por baixo da hora.
+  li {
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    gap: 4px;
+    padding: 3px 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hora {
+    color: var(--roxo-escuro);
+    font-weight: 800;
+  }
+
+  .lugar {
+    color: var(--texto-suave);
+  }
+
+  .passou a {
+    color: var(--texto-suave);
+    text-decoration: line-through;
+  }
+
+  .cancelado {
+    color: var(--vermelho);
+  }
+}
+
+.acoes-da-pronta {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+
+  .botao-principal {
+    flex: 1;
+  }
+}

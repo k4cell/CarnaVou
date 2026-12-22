@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { criarBusca } from '../dados/busca';
 import { LogoDoWhatsApp } from '../divulgacao/logo-do-whatsapp';
@@ -18,6 +18,7 @@ import { Bilhete } from './bilhete';
 import { ListaDaProgramacao } from './lista-da-programacao';
 import { AbaDaProgramacao, MinhasProgramacoes, blocosDa } from './minhas-programacoes';
 import { blocosParaEscolher, lerDoLink, whatsAppDaProgramacao } from './programacao';
+import { CartaoDaPronta, PROGRAMACOES_PRONTAS, cartoesDasProntas } from './prontas';
 
 /**
  * A aba Programação: os blocos em alta numa lista curta, como a que o povo manda no grupo, e a montagem da
@@ -26,7 +27,7 @@ import { blocosParaEscolher, lerDoLink, whatsAppDaProgramacao } from './programa
  */
 @Component({
   selector: 'app-pagina-programacao',
-  imports: [Bilhete, ListaDaProgramacao, LogoDoWhatsApp],
+  imports: [Bilhete, ListaDaProgramacao, LogoDoWhatsApp, RouterLink],
   templateUrl: './pagina-programacao.html',
   styleUrl: './pagina-programacao.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +51,11 @@ export class PaginaProgramacao {
   });
 
   private readonly paraEscolher = computed(() => blocosParaEscolher(this.relogio.agora()));
+  private readonly listaDasProntas = inject(PROGRAMACOES_PRONTAS);
+  /** As programações prontas, como panfletos, em cima da lista dos blocos em alta. */
+  protected readonly prontas = computed(() => cartoesDasProntas(this.listaDasProntas, this.relogio.agora()));
+  /** As cores das faixas dos panfletos, uma depois da outra. */
+  protected readonly coresDasProntas = ['roxo', 'azul', 'rosa', 'laranja'];
   protected readonly emAlta = computed(() => this.paraEscolher().filter((bloco) => bloco.emAlta));
   protected readonly achados = computed(() => {
     const busca = this.minhas.busca().trim();
@@ -117,6 +123,15 @@ export class PaginaProgramacao {
   }
 
   /** Guarda a que chegou pelo link nas minhas e tira ela do endereço, para não aparecer de novo ao voltar. */
+  /** Salva a pronta nas minhas, com o nome dela, para a pessoa mudar e mandar. */
+  protected usarPronta(pronta: CartaoDaPronta): void {
+    this.minhas.guardar(
+      pronta.titulo,
+      pronta.blocos.map((bloco) => bloco.id),
+    );
+    this.escolherAba('minhas');
+  }
+
   protected async guardarARecebida(): Promise<void> {
     const recebida = this.recebida();
     if (recebida) {

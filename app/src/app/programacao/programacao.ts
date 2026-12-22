@@ -3,7 +3,7 @@ import { acharLocal, artistasPorFama, semAData } from '../dados/consultas';
 import { todosOsBlocos } from '../dados/correcoes';
 import { artistaEstaNoNome, dataPorExtenso, formatarHora } from '../dados/formato';
 import { NOMES_DAS_PARTES, ParteDoCarnaval, parteDoCarnaval } from '../dados/partes-do-carnaval';
-import { Bloco, Local, Zona } from '../dados/tipos';
+import { Bloco, Local } from '../dados/tipos';
 import { enderecoCompleto } from '../divulgacao/endereco-do-site';
 
 /*
@@ -22,8 +22,6 @@ export interface LinhaDaProgramacao {
   /** "8h" */
   hora: string;
   lugar: string;
-  /** A zona do lugar: a cor da faixa ao lado da linha. */
-  zona: Zona | null;
   situacao: 'cancelado' | 'acabou' | null;
   caminho: string[];
 }
@@ -57,7 +55,7 @@ export function periodo(dias: string[]): string {
   return `${mesmoMes ? primeiro.split(' de ')[0] : primeiro} ${unicos.length === 2 ? 'e' : 'a'} ${ultimo}`;
 }
 
-function linhaDoBloco(bloco: Bloco, agora: Date | null): LinhaDaProgramacao {
+export function linhaDoBloco(bloco: Bloco, agora: Date | null): LinhaDaProgramacao {
   const [, mes, dia] = bloco.data.split('-');
   const local = acharLocal(bloco.localId);
   return {
@@ -67,7 +65,6 @@ function linhaDoBloco(bloco: Bloco, agora: Date | null): LinhaDaProgramacao {
     dia: `${dia}/${mes}`,
     hora: formatarHora(bloco.inicio),
     lugar: lugarCurto(local),
-    zona: local?.zona ?? null,
     situacao: bloco.cancelado ? 'cancelado' : momentoDoBloco(bloco, agora) === 'acabou' ? 'acabou' : null,
     caminho: ['/local', bloco.localId, bloco.id],
   };

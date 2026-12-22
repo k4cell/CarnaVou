@@ -6,6 +6,7 @@ import { BLOCOS } from '../dados/blocos';
 import { Relogio } from '../relogio/relogio';
 import { PaginaProgramacao } from './pagina-programacao';
 import { linkDaProgramacao } from './programacao';
+import { PROGRAMACOES_PRONTAS } from './prontas';
 
 const CHAVE = 'carnavou.programacoes';
 
@@ -17,7 +18,15 @@ describe('PaginaProgramacao', () => {
   afterEach(() => localStorage.removeItem(CHAVE));
 
   async function abrir(fragmento = '', agora = new Date(2026, 1, 1, 12, 0)) {
-    TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'programacao', component: PaginaProgramacao }])] });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: 'programacao', component: PaginaProgramacao }]),
+        {
+          provide: PROGRAMACOES_PRONTAS,
+          useValue: [{ id: 'domingo', titulo: 'Domingo', chamada: 'Dois blocos', blocos: ['monobloco', 'agrada-gregos'] }],
+        },
+      ],
+    });
     TestBed.inject(Relogio).definir(agora, true);
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`/programacao${fragmento}`, PaginaProgramacao);
@@ -141,6 +150,20 @@ describe('PaginaProgramacao', () => {
     expect(tela.querySelector('.recebida')).toBeNull();
     expect(TestBed.inject(Router).url).toBe('/programacao');
     expect(tela.querySelector('.salva .nome-da-programacao')?.textContent).toBe('Da Malu');
+  });
+
+  it('mostra as prontas em cartões, e Salvar guarda nas minhas', async () => {
+    const { tela, tocar } = await abrir();
+    const pronta = tela.querySelector('.pronta')!;
+    expect(pronta.querySelector('.quando')?.textContent).toBe('Dom, 08/02 · Pré-carnaval');
+    expect(Array.from(pronta.querySelectorAll('.passos li')).map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+      '15h Monobloco · Ibirapuera',
+      '13h Agrada Gregos · Ibirapuera',
+    ]);
+    expect(pronta.querySelector('a.whatsapp')?.getAttribute('aria-label')).toBe('Mandar no WhatsApp: Domingo');
+    await tocar('Salvar', pronta);
+    expect(tela.querySelector('.aba[aria-pressed="true"]')?.textContent?.trim()).toBe('Minhas (1)');
+    expect(tela.querySelector('.salva .nome-da-programacao')?.textContent).toBe('Domingo');
   });
 
   it('risca o que já passou numa salva', async () => {
