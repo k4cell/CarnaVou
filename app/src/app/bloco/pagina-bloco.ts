@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Anuncio } from '../anuncios/anuncio';
 import { CopiarLink } from '../copiar-link/copiar-link';
 import { DadosAtualizados } from '../correcoes/dados-atualizados';
-import { TipoDoSelo, diaIso, diaSeguinte, momentoDoBloco } from '../dados/agenda';
+import { TipoDoSelo, desfileQueJaSaiu, diaIso, diaSeguinte, momentoDoBloco } from '../dados/agenda';
 import { acharBloco, acharLocal } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { faixaDoLocal } from '../dados/cores';
@@ -93,6 +93,12 @@ export class PaginaBloco {
     return momento === 'rolando' ? 'agora' : momento === 'antes' ? 'em-breve' : 'acabou';
   });
 
+  /** A hora do desfile, quando o bloco está rolando e o desfile já saiu (veja `desfileQueJaSaiu`). */
+  protected readonly desfileSaiu = computed(() => {
+    const bloco = this.achado();
+    return bloco ? desfileQueJaSaiu(bloco, this.relogio.agora()) : null;
+  });
+
   /**
    * O dia, em destaque ("Hoje", "Amanhã" ou a data curta, "Sáb, 14/2"), e as linhas do horário embaixo
    * (veja `linhasDoHorario`).
@@ -121,9 +127,11 @@ export class PaginaBloco {
     if (!bloco) {
       return undefined;
     }
+    const aproximado = !!trajetoDoBloco(bloco.id)?.aproximado;
     // Quando o ponto da concentração é aproximado, a distância também é.
-    const cerca = trajetoDoBloco(bloco.id)?.aproximado ? 'cerca de ' : '';
+    const cerca = aproximado ? 'cerca de ' : '';
     return {
+      aproximado,
       itinerario: itinerarioDoBloco(bloco.id),
       atracoes: atracoesPorHorario(bloco.atracoes),
       estacoes: estacoesPertoDoBloco(bloco.id).map((estacao) => ({

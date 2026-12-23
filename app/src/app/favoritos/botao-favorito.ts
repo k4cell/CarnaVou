@@ -3,7 +3,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Bloco } from '../dados/tipos';
 import { Favoritos } from './favoritos';
 
-/** A estrela que marca um bloco. Com `comTexto`, vira um botão com o nome, na página do bloco. */
+/**
+ * A estrela que marca um bloco. Com `comTexto`, vira um botão com o nome, na página do bloco. Só a estrela
+ * leva o nome do bloco para o leitor de tela; com texto, ele lê o que está escrito (o nome lido tem que
+ * conter o que se vê).
+ */
 @Component({
   selector: 'app-botao-favorito',
   template: `
@@ -13,7 +17,7 @@ import { Favoritos } from './favoritos';
       [class.botao-claro]="comTexto()"
       [class.marcado]="marcado()"
       [attr.aria-pressed]="marcado()"
-      [attr.aria-label]="'Favorito: ' + bloco().nome"
+      [attr.aria-label]="comTexto() ? null : 'Favorito: ' + bloco().nome"
       (click)="trocar()"
     >
       <!-- Estrela: Lucide (licença ISC). -->

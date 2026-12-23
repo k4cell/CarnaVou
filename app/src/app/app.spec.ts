@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
-import { DATA_DE_DEMONSTRACAO } from './relogio/relogio';
+import { DATA_DE_DEMONSTRACAO, Relogio } from './relogio/relogio';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -51,8 +51,18 @@ describe('App', () => {
     // Sem nada no endereço, vale a data de demonstração do app: domingo, 8/2/2026, meio-dia.
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const aviso = (fixture.nativeElement as HTMLElement).querySelector('header app-aviso-de-teste');
+    const aviso = (fixture.nativeElement as HTMLElement).querySelector('header app-aviso-de-teste .texto');
     expect(aviso?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Carnaval 2026 como se hoje fosse dom, 8/2, 12h');
+  });
+
+  it('"Voltar para hoje", no aviso, troca a data de teste pelo relógio do celular e some', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const tela = fixture.nativeElement as HTMLElement;
+    tela.querySelector<HTMLButtonElement>('header .voltar-para-hoje')!.click();
+    await fixture.whenStable();
+    expect(TestBed.inject(Relogio).simulado()).toBe(false);
+    expect(tela.querySelector('header .voltar-para-hoje')).toBeNull();
   });
 
   it('não aparece com o relógio de verdade', async () => {

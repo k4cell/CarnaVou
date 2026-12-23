@@ -133,7 +133,7 @@ describe('MapaBase', () => {
     const { falso, fixture } = await renderizar([SE, SANTO_AMARO, PINHEIROS]);
     falso.mapas[0].carregar();
     await esperarOMapa(fixture);
-    expect(falso.mapas[0].pontos().map((ponto) => ponto.cor)).toEqual(['#e21d89', '#00e676', '#d62828']);
+    expect(falso.mapas[0].pontos().map((ponto) => ponto.cor)).toEqual(['#dd1b86', '#00e676', '#cc2424']);
   });
 
   it('avisa qual ponto foi escolhido quando alguém toca na bolinha, com folga em volta do dedo', async () => {
@@ -195,7 +195,7 @@ describe('MapaBase', () => {
       const pintura = bolinhas?.['paint'] as Record<string, unknown>;
       const corDoGrupo = (somas: Record<string, number>) =>
         avaliar(pintura['circle-color'], { point_count: 2, after: 0, ...somas });
-      expect(corDoGrupo({ 'zona-centro': 9, 'zona-oeste': 3 })).toBe('#e21d89');
+      expect(corDoGrupo({ 'zona-centro': 9, 'zona-oeste': 3 })).toBe('#dd1b86');
       expect(corDoGrupo({ 'zona-centro': 2, 'zona-sul': 13 })).toBe('#00e676');
       expect(corDoGrupo({ after: 3, 'zona-norte': 1 })).toBe('#6a0dad');
       expect(pintura['circle-stroke-color']).toBe('#fff');
@@ -218,7 +218,7 @@ describe('MapaBase', () => {
       expect(pinos['filter']).toEqual(['!', ['has', 'point_count']]);
       expect((pinos['layout'] as Record<string, unknown>)['icon-anchor']).toBe('bottom');
       expect(camada('pontos-bolinhas')['filter']).toEqual(['has', 'point_count']);
-      expect(falso.mapas[0].pontos().map((ponto) => ponto.cor)).toEqual(['#e21d89', '#6a0dad']);
+      expect(falso.mapas[0].pontos().map((ponto) => ponto.cor)).toEqual(['#dd1b86', '#6a0dad']);
       // Cada zona e o After têm o seu pino, com a bolinha branca maior quando o ponto leva número.
       const imagem = (propriedades: Record<string, unknown>) =>
         avaliar((pinos['layout'] as Record<string, unknown>)['icon-image'], propriedades);
@@ -424,7 +424,7 @@ describe('MapaBase', () => {
       falso.mapas[0].carregar();
       await mudar({ trajetos: [NA_SE, VOLTA] });
       expect(fins(falso).map((fim) => fim.geometry.coordinates)).toEqual([NA_SE.linha.at(-1)]);
-      expect(fins(falso)[0].properties['cor']).toBe('#e21d89');
+      expect(fins(falso)[0].properties['cor']).toBe('#dd1b86');
     });
 
     it('desenha uma linha por trajeto, seguindo os pontos, na cor da zona', async () => {
@@ -433,7 +433,7 @@ describe('MapaBase', () => {
       await mudar({ trajetos: [NA_SE, EM_SANTO_AMARO] });
       const [doCentro, doSul] = linhas(falso)!.features;
       expect(doCentro.geometry.coordinates).toEqual(NA_SE.linha);
-      expect(doCentro.properties['cor']).toBe('#e21d89');
+      expect(doCentro.properties['cor']).toBe('#dd1b86');
       expect(doSul.properties['cor']).toBe('#00e676');
     });
 

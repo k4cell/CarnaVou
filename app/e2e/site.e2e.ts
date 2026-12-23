@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /*
@@ -19,6 +20,19 @@ function anotarErros(page: Page): string[] {
     }
   });
   return erros;
+}
+
+/**
+ * Com o relógio falso do Playwright, a hora do site (o cabeçalho Date das correções) faria o app voltar para
+ * a hora de verdade (veja `Relogio.acertarPeloSite`): aqui a resposta chega sem ela.
+ */
+async function semAHoraDoSite(page: Page): Promise<void> {
+  await page.route('**/correcoes.json*', async (rota) => {
+    const resposta = await rota.fetch();
+    const cabecalhos = { ...resposta.headers() };
+    delete cabecalhos['date'];
+    await rota.fulfill({ response: resposta, headers: cabecalhos });
+  });
 }
 
 /** O endereço completo do início do site (no GitHub Pages, com a pasta /CarnaVou/). */
@@ -106,6 +120,7 @@ test('"Perto de mim", no Descobrir, põe a distância e o tempo a pé em cada bl
   await context.setGeolocation({ latitude: -23.5614, longitude: -46.6559 });
   const descobrir = await context.newPage();
   const erros = anotarErros(descobrir);
+  await semAHoraDoSite(descobrir);
   await descobrir.clock.install({ time: new Date(bloco.inicio.getTime() + 30 * MINUTO) });
   await descobrir.goto('descobrir?hoje=relogio');
   const perto = descobrir.getByRole('button', { name: 'Perto de mim' });
@@ -170,6 +185,7 @@ test('relógio de verdade: a virada da meia-noite e o bloco começando e acaband
   const bloco = await umBloco(page);
   const pagina = await context.newPage();
   const erros = anotarErros(pagina);
+  await semAHoraDoSite(pagina);
   // Dois minutos antes da meia-noite da véspera do bloco, em São Paulo.
   await pagina.clock.install({ time: new Date(emSaoPaulo(bloco.dia, '00:00').getTime() - 2 * MINUTO) });
   await pagina.goto(`${bloco.endereco}?hoje=relogio`);
@@ -213,4 +229,23 @@ test('sem internet: depois da primeira visita, o app abre sem rede', async ({ pa
   await page.goto('descobrir');
   await expect(page.getByText('Sem internet')).toBeVisible();
   await expect(page.locator('a.cartao[href*="/local/"]').first()).toBeVisible();
+});
+
+test('acessibilidade: as telas principais passam no axe (WCAG 2.1, níveis A e AA)', async ({ page }) => {
+  test.setTimeout(120_000);
+  const bloco = await umBloco(page);
+  // Meia hora depois de o bloco começar, para ter o "Rolando agora" e os selos na tela.
+  const inicio = new Date(bloco.inicio.getTime() + 30 * MINUTO - 3 * 60 * MINUTO).toISOString().slice(0, 16);
+  const problemas: string[] = [];
+  for (const endereco of ['', 'descobrir', 'programacao', 'after', 'mapa', 'guia', bloco.endereco]) {
+    await page.goto(`${endereco}${endereco.includes('?') ? '&' : '?'}hoje=${inicio}`);
+    // Espera o relógio entrar: antes disso, a lista fica invisível (veja .esperando-o-dia em styles.scss).
+    await expect(page.locator('.esperando-o-dia')).toHaveCount(0);
+    await expect(page.locator('main')).not.toBeEmpty();
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    for (const problema of violations) {
+      problemas.push(`${endereco || '/'}: ${problema.id} em ${problema.nodes.map((no) => no.target.join(' ')).slice(0, 3).join(', ')}`);
+    }
+  }
+  expect(problemas).toEqual([]);
 });

@@ -254,15 +254,13 @@ describe('PaginaMapa', () => {
       expect(cartao()?.querySelector('.trajeto')?.textContent).toBe(`Itinerário: ${itinerarioDoBloco(bloco.id)}`);
     });
 
-    it('avisa quando o ponto e a linha são aproximados, e só nesse caso', async () => {
-      const { cartao, tocarNoBloco, abrirOCartao } = await renderizar(SABADO_14H);
+    it('avisa, já no cartão pequeno, quando o ponto é aproximado, e só nesse caso', async () => {
+      const { cartao, tocarNoBloco } = await renderizar(SABADO_14H);
       const aproximado = acharPonto('hoje', (grupo) => grupo.every((b) => trajetoDoBloco(b.id)!.aproximado));
       const exato = acharPonto('hoje', (grupo) => grupo.every((b) => !trajetoDoBloco(b.id)!.aproximado));
       await tocarNoBloco(aproximado[0]);
-      await abrirOCartao();
-      expect(cartao()?.querySelector('.aproximado')?.textContent).toContain('aproximados');
+      expect(cartao()?.querySelector('.aproximado')?.textContent).toContain('Ponto aproximado');
       await tocarNoBloco(exato[0]);
-      await abrirOCartao();
       expect(cartao()?.querySelector('.aproximado')).toBeNull();
     });
 

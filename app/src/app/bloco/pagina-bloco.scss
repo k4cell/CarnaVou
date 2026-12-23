@@ -130,6 +130,15 @@
 }
 
 // Fundo forte e texto escuro, para ler no sol. O vermelho aguenta texto branco.
+// O desfile já saiu: amarelo só como fundo, com texto escuro, como o aviso de correção.
+.desfile-saiu {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--amarelo);
+  font-weight: 700;
+}
+
 .correcao {
   margin: 0 0 8px;
   padding: 8px 12px;

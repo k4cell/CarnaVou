@@ -294,6 +294,13 @@ app-mapa-base {
   font-size: 0.95rem;
 }
 
+// O desfile já saiu: mais forte que as outras linhas, porque muda aonde a pessoa vai.
+.desfile-saiu {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
 // Os outros blocos do ponto, ao abrir o cartão: uma linha cada, e o link leva para a página do bloco.
 .blocos {
   margin: 8px 0 0;

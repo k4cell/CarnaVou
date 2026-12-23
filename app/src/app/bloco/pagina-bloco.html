@@ -19,8 +19,15 @@
       <span class="rolando">Rolando agora</span>
     }
   </div>
+  <!-- Quem chega depois da saída do desfile não acha o bloco no ponto da concentração. -->
+  @if (desfileSaiu(); as hora) {
+    <p class="desfile-saiu">O desfile saiu às {{ hora }}: o bloco pode não estar mais na concentração.</p>
+  }
   @if (resumo()?.itinerario; as itinerario) {
     <p class="itinerario">Itinerário: {{ itinerario }}</p>
+  }
+  @if (resumo()?.aproximado) {
+    <p class="itinerario">No mapa, o ponto da concentração é aproximado.</p>
   }
 
   <!-- As estações mais perto da concentração: o que todo mundo pergunta antes de sair de casa. -->

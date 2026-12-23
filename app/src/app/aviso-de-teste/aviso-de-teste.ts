@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { diaIso, horaIso } from '../dados/agenda';
 import { BLOCOS } from '../dados/blocos';
@@ -16,16 +17,39 @@ const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
 @Component({
   selector: 'app-aviso-de-teste',
   template: `@if (dataDeTeste(); as data) {<p class="aviso">
-    <span class="selo-do-ano">Carnaval {{ ano }}</span><span class="data"> como se hoje fosse {{ data }}</span>
+    <span class="texto"><span class="selo-do-ano">Carnaval {{ ano }}</span><span class="data"> como se hoje fosse {{ data }}</span></span>
+    <!-- Para quem chegou por um link de teste sem saber: volta para a data de verdade, sem recarregar. -->
+    <button type="button" class="voltar-para-hoje" (click)="voltarParaHoje()">Voltar para hoje</button>
   </p>}`,
   styles: `
     .aviso {
+      display: flex;
+      gap: 8px;
+      align-items: center;
       margin: 0;
-      overflow: hidden;
       font-size: 0.8125rem;
       line-height: 24px;
+    }
+
+    .texto {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
+    }
+
+    .voltar-para-hoje {
+      flex: none;
+      min-height: 24px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     // Amarelo só como fundo, com texto escuro.
@@ -44,6 +68,7 @@ const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
 })
 export class AvisoDeTeste {
   private readonly relogio = inject(Relogio);
+  private readonly router = inject(Router);
 
   protected readonly ano = ANO_DOS_DADOS;
 
@@ -59,4 +84,10 @@ export class AvisoDeTeste {
     const semana = dataPorExtenso(diaIso(agora)).split(',')[0].slice(0, 3).toLowerCase();
     return `${semana}, ${agora.getDate()}/${agora.getMonth() + 1}, ${formatarHora(horaIso(agora))}`;
   });
+
+  /** Passa a usar o relógio do celular e tira o `?hoje=` do endereço, para ele não ir junto num link. */
+  protected voltarParaHoje(): void {
+    this.relogio.voltarParaHoje();
+    void this.router.navigate([], { queryParams: { hoje: null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
 }

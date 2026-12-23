@@ -17,13 +17,15 @@
   // Verde-mar (um azul esverdeado): só nas faixas dos cartões, sempre com texto escuro. Não entra na
   // faixa das sete cores do cabeçalho.
   --verde-mar: #00b3a4;
-  // Rosa: nunca em texto pequeno, o contraste não chega.
-  --rosa: #e21d89;
+  // Rosa: nunca em texto pequeno, o contraste não chega. Como fundo, aguenta texto branco (4,6:1, o mínimo
+  // é 4,5:1): por isso é um tiquinho mais escuro que o rosa da logo (#e21d89, que dava 4,4:1).
+  --rosa: #dd1b86;
   // Azul-claro: só a bolinha de quem está vendo o mapa (e o círculo de precisão dela), a cor de sempre
   // da posição nos apps de mapa.
   --azul-da-pessoa: #3d9bff;
-  // Vermelho e azul: aguentam texto branco. Entram nas faixas dos cartões e nas zonas.
-  --vermelho: #d62828;
+  // Vermelho e azul: aguentam texto branco. Entram nas faixas dos cartões e nas zonas. O vermelho também é
+  // o texto pequeno do "Rolando agora", que no fundo cinza precisa de 4,5:1 de contraste (dá 4,6:1).
+  --vermelho: #cc2424;
   --azul: #2563eb;
   // As cores do Instagram: só no botão que leva ao perfil de um artista lá, para ele se reconhecer de
   // longe. É o único degradê do app. Rosa, roxo e azul aguentam texto branco; amarelo e laranja, não.

@@ -147,6 +147,13 @@
       @if (distancia(); as perto) {
         <p class="distancia">{{ perto }}</p>
       }
+      <!-- Quem chega depois da saída do desfile não acha o bloco aqui; e o ponto pode não ser exato. -->
+      @for (aviso of achado.desfiles; track aviso) {
+        <p class="desfile-saiu">{{ aviso }}</p>
+      }
+      @if (achado.aproximado) {
+        <p class="aproximado">Ponto aproximado: o itinerário oficial não diz o bastante.</p>
+      }
 
       <div class="acoes">
         <a class="botao botao-principal" [href]="links()?.aPe" target="_blank" rel="noopener">Ir a pé</a>
@@ -157,9 +164,6 @@
       @if (aberto()) {
         @if (achado.itinerario) {
           <p class="trajeto">Itinerário: {{ achado.itinerario }}</p>
-        }
-        @if (achado.aproximado) {
-          <p class="aproximado">O ponto e a linha são aproximados: o itinerário oficial não diz o bastante.</p>
         }
 
         @if (blocos().outros.length > 0) {

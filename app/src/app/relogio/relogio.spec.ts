@@ -138,5 +138,56 @@ describe('Relogio', () => {
       expect(relogio.simulado()).toBe(false);
       expect(relogio.agora()).not.toBeNull();
     });
+
+    describe('com o celular na hora errada', () => {
+      // O celular marca 17h em Londres (14h em São Paulo).
+      const NO_CELULAR = Date.UTC(2026, 1, 14, 17, 0);
+      const HORA = 60 * 60_000;
+
+      it('passa a usar a hora do site quando a diferença passa de 15 minutos, e continua andando', () => {
+        vi.useFakeTimers({ now: NO_CELULAR });
+        const relogio = TestBed.inject(Relogio);
+        relogio.iniciar('');
+        // O site diz que são duas horas a mais: o celular está atrasado.
+        relogio.acertarPeloSite(new Date(NO_CELULAR + 2 * HORA), NO_CELULAR);
+        expect(relogio.agora()).toEqual(new Date(2026, 1, 14, 16, 0));
+        vi.advanceTimersByTime(60_000);
+        expect(relogio.agora()).toEqual(new Date(2026, 1, 14, 16, 1));
+      });
+
+      it('não mexe numa diferença pequena (o tempo do pedido)', () => {
+        vi.useFakeTimers({ now: NO_CELULAR });
+        const relogio = TestBed.inject(Relogio);
+        relogio.iniciar('');
+        relogio.acertarPeloSite(new Date(NO_CELULAR + 10 * 60_000), NO_CELULAR);
+        expect(relogio.agora()).toEqual(new Date(2026, 1, 14, 14, 0));
+      });
+
+      it('volta para a hora do celular quando ela é acertada', () => {
+        vi.useFakeTimers({ now: NO_CELULAR });
+        const relogio = TestBed.inject(Relogio);
+        relogio.iniciar('');
+        relogio.acertarPeloSite(new Date(NO_CELULAR + 2 * HORA), NO_CELULAR);
+        relogio.acertarPeloSite(new Date(NO_CELULAR), NO_CELULAR);
+        expect(relogio.agora()).toEqual(new Date(2026, 1, 14, 14, 0));
+      });
+
+      it('não mexe na data de teste', () => {
+        const relogio = TestBed.inject(Relogio);
+        relogio.iniciar('?hoje=2026-02-14T10:00');
+        relogio.acertarPeloSite(new Date(Date.now() + 5 * HORA), Date.now());
+        expect(relogio.agora()).toEqual(new Date(2026, 1, 14, 10, 0));
+      });
+    });
+
+    it('"Voltar para hoje" deixa a data de teste e liga o relógio do celular', () => {
+      vi.useFakeTimers({ now: Date.UTC(2026, 1, 14, 17, 0) });
+      const relogio = TestBed.inject(Relogio);
+      relogio.iniciar('?hoje=2026-02-07T10:00');
+      expect(relogio.simulado()).toBe(true);
+      relogio.voltarParaHoje();
+      expect(relogio.simulado()).toBe(false);
+      expect(relogio.agora()).toEqual(new Date(2026, 1, 14, 14, 0));
+    });
   });
 });

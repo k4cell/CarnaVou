@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, InjectionToken, inject, isDevMode, signal } from '@angular/core';
 
 import { definirCorrecoes, lerCorrecoes } from '../dados/correcoes';
+import { Relogio } from '../relogio/relogio';
 
 const CHAVE = 'carnavou.correcoes';
 /** De quanto em quanto tempo olha se tem correção nova, com a tela à vista. */
@@ -12,12 +13,20 @@ const TEMPO_LIMITE = 10_000;
 /**
  * Baixa o arquivo de correções. O `no-cache` só confere se ele mudou: quando não mudou, o servidor
  * responde sem mandar o arquivo de novo. O `ngsw-bypass` faz o service worker deixar o pedido passar.
+ * A resposta traz a hora do site (o cabeçalho Date), que vai para `aoSaberAHora`: assim o relógio confere
+ * a hora do celular sem pedido a mais.
  */
-async function baixarDoSite(): Promise<string | null> {
+async function baixarDoSite(aoSaberAHora: (horaDoSite: Date, chegouEm: number) => void): Promise<string | null> {
   const controle = new AbortController();
   const limite = setTimeout(() => controle.abort(), TEMPO_LIMITE);
   try {
     const resposta = await fetch('correcoes.json?ngsw-bypass=1', { cache: 'no-cache', signal: controle.signal });
+    const horaDoSite = Date.parse(resposta.headers.get('Date') ?? '');
+    if (!Number.isNaN(horaDoSite)) {
+      // Uma cópia guardada no caminho diz, no Age, há quantos segundos foi feita.
+      const idade = Number(resposta.headers.get('Age')) || 0;
+      aoSaberAHora(new Date(horaDoSite + idade * 1000), Date.now());
+    }
     return resposta.ok ? await resposta.text() : null;
   } catch {
     return null;
@@ -29,7 +38,13 @@ async function baixarDoSite(): Promise<string | null> {
 /** Baixa as correções. Só no site publicado; nos testes, é trocado por um falso. */
 export const BAIXAR_CORRECOES = new InjectionToken<() => Promise<string | null>>('BAIXAR_CORRECOES', {
   providedIn: 'root',
-  factory: () => (isDevMode() ? () => Promise.resolve(null) : baixarDoSite),
+  factory: () => {
+    if (isDevMode()) {
+      return () => Promise.resolve(null);
+    }
+    const relogio = inject(Relogio);
+    return () => baixarDoSite((horaDoSite, chegouEm) => relogio.acertarPeloSite(horaDoSite, chegouEm));
+  },
 });
 
 /**

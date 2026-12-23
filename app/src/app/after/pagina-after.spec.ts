@@ -93,7 +93,7 @@ describe('PaginaAfter', () => {
       const noMapa = `/mapa?after=${LUGARES_DO_AFTER[posicao].id}`;
       expect(links[0].getAttribute('href')).toBe(noMapa);
       expect(links[0].getAttribute('target')).toBeNull();
-      expect(links[0].getAttribute('aria-label')).toBe(`Ver ${LUGARES_DO_AFTER[posicao].nome} no mapa`);
+      expect(links[0].getAttribute('aria-label')).toBe(`Onde é? ${LUGARES_DO_AFTER[posicao].nome}, no mapa`);
       expect(cartao.querySelector('a.nome')?.getAttribute('href')).toBe(noMapa);
     }
   });

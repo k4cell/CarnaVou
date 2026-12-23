@@ -71,9 +71,14 @@ describe('PaginaBloco', () => {
       expect(linhas.map((linha) => linha.style.getPropertyValue('--cor-da-linha'))).toEqual(['#D9001C', '#FFD500']);
     });
 
-    it('com o ponto aproximado, a distância é "cerca de"', async () => {
+    it('com o ponto aproximado, a distância é "cerca de" e a página avisa', async () => {
       const tela = await renderizar('consolacao', 'bloco-skol');
       expect(estacoesDe(tela)[0]).toEqual(['Estação Higienópolis-Mackenzie', 'Linha 4-Amarela', 'cerca de 270 m, uns 5 min a pé']);
+      expect(tela.textContent).toContain('No mapa, o ponto da concentração é aproximado.');
+    });
+
+    it('com o ponto exato, não fala em aproximado', async () => {
+      expect((await renderizar('ibirapuera', 'agrada-gregos')).textContent).not.toContain('aproximado');
     });
 
     it('longe de qualquer estação, a parte some', async () => {
@@ -118,6 +123,17 @@ describe('PaginaBloco', () => {
       expect(tela.querySelector('h2')?.textContent).toBe('Agrada Gregos');
       expect(horario(tela)?.getAttribute('data-selo')).toBe('agora');
       expect(linhasDe(tela)).toEqual(['Hoje', 'Começou às 13h', 'Desfile às 14h · termina às 18h']);
+    });
+
+    it('depois da saída do desfile, avisa que o bloco pode não estar mais na concentração', async () => {
+      const tela = await renderizarAs(new Date(2026, 1, 14, 15, 0));
+      expect(tela.querySelector('.desfile-saiu')?.textContent).toBe(
+        'O desfile saiu às 14h: o bloco pode não estar mais na concentração.',
+      );
+    });
+
+    it('na concentração, antes do desfile, não avisa', async () => {
+      expect((await renderizarAs(new Date(2026, 1, 14, 13, 30))).querySelector('.desfile-saiu')).toBeNull();
     });
 
     it('ainda hoje: o horário em amarelo, sem o aviso', async () => {

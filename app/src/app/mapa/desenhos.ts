@@ -18,10 +18,10 @@ const DISTANCIA_PARA_MARCAR_O_FIM = 0.0003;
 
 /** A cor de cada zona: a mesma dos pinos e das etiquetas (variáveis de `styles.scss`). */
 const CORES_DAS_ZONAS: Record<Zona, [string, string]> = {
-  centro: ['--rosa', '#e21d89'],
+  centro: ['--rosa', '#dd1b86'],
   sul: ['--verde', '#00e676'],
   leste: ['--amarelo', '#ffc200'],
-  oeste: ['--vermelho', '#d62828'],
+  oeste: ['--vermelho', '#cc2424'],
   norte: ['--azul', '#2563eb'],
 };
 

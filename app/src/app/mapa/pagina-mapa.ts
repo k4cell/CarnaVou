@@ -14,7 +14,7 @@ import { RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
 import { APARELHO } from '../aparelho/aparelho';
-import { momentoDoBloco } from '../dados/agenda';
+import { desfileQueJaSaiu, momentoDoBloco } from '../dados/agenda';
 import { concentracoesDaAba, concentracoesDaNoite } from '../dados/concentracoes';
 import { artistasPorFama } from '../dados/consultas';
 import { artistaEstaNoNome, formatarHora, partesDaData, textoDoHorario } from '../dados/formato';
@@ -56,6 +56,22 @@ const OPCOES_DO_MAPA: readonly { id: OQueOMapaMostra; nome: string }[] = [
 const PUXAO = 30;
 /** Um toque que mexe menos que isso é toque, não arrasto. */
 const TREMIDA_DO_DEDO = 8;
+
+/**
+ * Os blocos do ponto que estão rolando e cujo desfile já saiu: podem não estar mais ali. Com vários blocos
+ * no ponto, cada aviso começa pelo nome do bloco.
+ */
+function avisosDoDesfile(blocos: Bloco[], agora: Date | null): string[] {
+  return blocos.flatMap((bloco) => {
+    const hora = desfileQueJaSaiu(bloco, agora);
+    if (!hora) {
+      return [];
+    }
+    return blocos.length === 1
+      ? [`O desfile saiu às ${hora}: o bloco pode não estar mais aqui.`]
+      : [`${bloco.nome}: o desfile saiu às ${hora} e o bloco pode não estar mais aqui.`];
+  });
+}
 
 /** O horário no cartão do ponto: enquanto o bloco está rolando, ele avisa, como os cartões da lista. */
 function horarioNoCartao(bloco: Bloco, momento: MomentoDoBloco): string {
@@ -193,6 +209,7 @@ export class PaginaMapa {
       titulo: ponto.blocos.length === 1 ? primeiro.nome : ponto.local.nome,
       itinerario: itinerarioDoBloco(primeiro.id),
       aproximado: ponto.trajetos.some((trajeto) => trajeto.aproximado),
+      desfiles: avisosDoDesfile(ponto.blocos, this.relogio.agora()),
     };
   });
 

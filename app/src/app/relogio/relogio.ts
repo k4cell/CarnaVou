@@ -30,6 +30,12 @@ export function horaDeSaoPaulo(instante: Date): Date {
   return new Date(partes['year'], partes['month'] - 1, partes['day'], partes['hour'], partes['minute'], partes['second']);
 }
 
+/**
+ * Quanto o relógio do celular pode errar sem o app corrigir. Abaixo disso, a diferença é só o tempo do pedido
+ * (o cabeçalho Date tem a precisão de um segundo).
+ */
+const ERRO_TOLERADO = 15 * 60_000;
+
 /** O "hoje" de demonstração, quando os dados pedem um. Nulo: vale o relógio de verdade. */
 export const DATA_DE_DEMONSTRACAO = new InjectionToken<Date | null>('DATA_DE_DEMONSTRACAO', {
   providedIn: 'root',
@@ -67,8 +73,9 @@ export function lerDataDeTeste(texto: string | null): Date | undefined {
  * Sabe que dia e hora são "agora".
  * Ordem: 1) a data do endereço, como `?hoje=2026-02-14T14:00`; 2) o "hoje" de demonstração
  * dos dados, quando existe um (menos com `?hoje=relogio`); 3) o relógio do
- * celular, na hora de São Paulo. Nos dois primeiros casos "agora" fica parado e a tela avisa que é uma
- * data de teste. A data de teste já é a hora de São Paulo.
+ * celular, na hora de São Paulo (acertado pela hora do site quando o celular está muito errado). Nos dois
+ * primeiros casos "agora" fica parado e a tela avisa que é uma data de teste. A data de teste já é a hora de
+ * São Paulo.
  */
 @Injectable({ providedIn: 'root' })
 export class Relogio {
@@ -78,6 +85,10 @@ export class Relogio {
   private readonly dataAtual = signal<Date | null>(null);
   private readonly dataDeTeste = signal(false);
   private iniciado = false;
+  /** O que somar à hora do celular quando ela está muito errada (veja `acertarPeloSite`). */
+  private correcao = 0;
+  /** Acerta "agora" pelo relógio do celular. Existe quando ele está ligado. */
+  private acertar: (() => void) | null = null;
 
   /** Nulo no servidor e antes da primeira pintura, quando ainda não dá para saber. */
   readonly agora = this.dataAtual.asReadonly();
@@ -101,8 +112,38 @@ export class Relogio {
       this.definir(new Date(this.demonstracao), true);
       return;
     }
+    this.ligarORelogioDoCelular();
+  }
 
-    const acertar = () => this.definir(horaDeSaoPaulo(new Date()));
+  /** Deixa a data de teste e passa a usar o relógio do celular (o "Voltar para hoje" do aviso de teste). */
+  voltarParaHoje(): void {
+    if (this.dataDeTeste()) {
+      this.ligarORelogioDoCelular();
+    }
+  }
+
+  /**
+   * A hora do site, tirada do cabeçalho Date de uma resposta, e o instante (do celular) em que ela chegou.
+   * Quando o relógio do celular está errado em mais de 15 minutos, o app passa a usar a hora do site: senão o
+   * "Rolando agora" e as abas Hoje e Amanhã ficariam todos errados. Não vale para a data de teste.
+   */
+  acertarPeloSite(horaDoSite: Date, chegouEm: number): void {
+    const diferenca = horaDoSite.getTime() - chegouEm;
+    if (Number.isNaN(diferenca)) {
+      return;
+    }
+    this.correcao = Math.abs(diferenca) > ERRO_TOLERADO ? diferenca : 0;
+    if (!this.dataDeTeste()) {
+      this.acertar?.();
+    }
+  }
+
+  private ligarORelogioDoCelular(): void {
+    if (this.acertar) {
+      return;
+    }
+    const acertar = () => this.definir(horaDeSaoPaulo(new Date(Date.now() + this.correcao)));
+    this.acertar = acertar;
     acertar();
     // Atualiza a cada minuto, para o "Rolando agora" aparecer na hora certa com o site aberto.
     const intervalo = setInterval(acertar, 60_000);

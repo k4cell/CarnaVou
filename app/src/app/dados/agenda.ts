@@ -82,6 +82,19 @@ export function momentoDoBloco(bloco: Bloco, agora: Date | null): MomentoDoBloco
   return jaAcabou(bloco, hora) ? 'acabou' : 'rolando';
 }
 
+/**
+ * A hora do desfile ("15h") de um bloco que está rolando e cujo desfile já saiu: ele pode não estar mais na
+ * concentração. Antes do desfile, sem a hora dele ou fora de "rolando", nulo. Um desfile antes da
+ * concentração (depois da meia-noite) não conta.
+ */
+export function desfileQueJaSaiu(bloco: Bloco, agora: Date | null): string | null {
+  const { desfile } = bloco;
+  if (!agora || !desfile || bloco.cancelado || desfile < bloco.inicio || momentoDoBloco(bloco, agora) !== 'rolando') {
+    return null;
+  }
+  return horaIso(agora) >= desfile ? formatarHora(desfile) : null;
+}
+
 export function diaSeguinte(data: Date): Date {
   const seguinte = new Date(data);
   seguinte.setDate(seguinte.getDate() + 1);

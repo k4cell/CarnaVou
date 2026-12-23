@@ -1,4 +1,4 @@
-import { CartaoDoLugar, blocosDaAba, cartoesDaAba, diaIso, diaSeguinte, horaIso, momentoDoBloco } from './agenda';
+import { CartaoDoLugar, blocosDaAba, cartoesDaAba, desfileQueJaSaiu, diaIso, diaSeguinte, horaIso, momentoDoBloco } from './agenda';
 import { BLOCOS } from './blocos';
 import { faixaDoLocal } from './cores';
 import { horarioDoCartao, textoDoHorario } from './formato';
@@ -280,6 +280,21 @@ describe('agenda', () => {
     it('sem saber a hora (a página pronta), conta como antes', () => {
       expect(momentoDoBloco(ivete, null)).toBe('antes');
       expect(textoDoHorario(ivete)).toBe('Começa às 9h · vai até 14h');
+    });
+
+    it('avisa que o desfile já saiu só com o bloco rolando, depois da hora do desfile', () => {
+      const comDesfile = { ...ivete, desfile: '10:00' };
+      expect(desfileQueJaSaiu(comDesfile, new Date(2026, 1, 7, 9, 30))).toBeNull();
+      expect(desfileQueJaSaiu(comDesfile, new Date(2026, 1, 7, 10, 0))).toBe('10h');
+      expect(desfileQueJaSaiu(comDesfile, sabado7(13))).toBe('10h');
+      // Depois do fim, noutro dia, sem saber o dia, cancelado ou sem a hora do desfile: nada.
+      expect(desfileQueJaSaiu(comDesfile, sabado7(15))).toBeNull();
+      expect(desfileQueJaSaiu(comDesfile, new Date(2026, 1, 8, 13, 0))).toBeNull();
+      expect(desfileQueJaSaiu(comDesfile, null)).toBeNull();
+      expect(desfileQueJaSaiu({ ...comDesfile, cancelado: true }, sabado7(13))).toBeNull();
+      expect(desfileQueJaSaiu({ ...ivete, desfile: undefined }, sabado7(13))).toBeNull();
+      // Um desfile antes da concentração é depois da meia-noite: ainda não saiu.
+      expect(desfileQueJaSaiu({ ...ivete, desfile: '00:30' }, sabado7(13))).toBeNull();
     });
   });
 });
