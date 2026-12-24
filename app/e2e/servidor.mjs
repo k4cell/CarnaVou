@@ -1,6 +1,7 @@
 // Serve o site montado (dist/app/browser) para o teste no navegador, do jeito do GitHub Pages: na
-// pasta /CarnaVou/, com a página pronta de cada endereço (pasta/index.html), o 404.html para o
-// endereço que não existe e o .mjs como JavaScript (sem isso, o mapa não abre).
+// pasta /CarnaVou/, com a página pronta de cada endereço (pasta/index.html), o arquivo .html pelo
+// endereço sem o ".html" (como a Cloudflare), o 404.html para o endereço que não existe e o .mjs como
+// JavaScript (sem isso, o mapa não abre).
 //
 // Uso, dentro de app/: node e2e/servidor.mjs [porta]
 import { createReadStream, existsSync, statSync } from 'node:fs';
@@ -61,6 +62,8 @@ createServer((pedido, resposta) => {
     entregar(resposta, caminho);
   } else if (existsSync(join(caminho, 'index.html'))) {
     entregar(resposta, join(caminho, 'index.html'));
+  } else if (existsSync(`${caminho}.html`)) {
+    entregar(resposta, `${caminho}.html`);
   } else {
     // Como o GitHub Pages: o 404.html (a casca do app) com o status 404. A publicação cria o 404.html
     // copiando a casca; montado aqui, sem a cópia, vale a casca direto.

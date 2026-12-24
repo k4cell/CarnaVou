@@ -118,8 +118,9 @@ const pedirAFatia = `<script>
               }
             }
           }
+          // Sem o ".html": a Cloudflare entrega previa/<fatia>.html nesse endereço e, com ele, desvia antes.
           if (escolhida) {
-            window.previaDaLista = fetch('previa/' + escolhida + '.html')
+            window.previaDaLista = fetch('previa/' + escolhida)
               .then(function (resposta) { return resposta.ok ? resposta.text() : null; })
               .catch(function () { return null; });
           }
