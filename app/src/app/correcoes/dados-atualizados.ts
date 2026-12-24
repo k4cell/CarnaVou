@@ -15,7 +15,7 @@ import { Correcoes } from './correcoes';
     .dados-atualizados {
       margin: 24px 0 8px;
       color: var(--texto-suave);
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
       text-align: center;
     }
   `,

@@ -72,7 +72,8 @@ const NADA_NA_ABA: Record<Aba, string> = {
   selector: 'app-pagina-blocos',
   imports: [AbasDoDia, Anuncio, BannerBloco, CartaoDaFase, DadosAtualizados, DataDoDia, ListaDeLugares, RouterLink, ZonaTag],
   template: `
-    <h2 class="titulo">Blocos</h2>
+    <!-- O título fica só para o leitor de tela: o menu de baixo já diz em que aba a pessoa está. -->
+    <h2 class="titulo so-para-o-leitor">Blocos</h2>
     <!-- A busca e os filtros numa linha só: o campo e dois botões redondos, o do lugar e o da estrela. -->
     <div class="busca-e-filtros">
       <label class="campo">
@@ -84,7 +85,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
         <input
           class="busca"
           type="search"
-          placeholder="Buscar bloco, artista ou lugar"
+          placeholder="Bloco, artista ou lugar"
           aria-label="Buscar bloco, artista ou lugar"
           autocomplete="off"
           enterkeyhint="search"
@@ -161,17 +162,22 @@ const NADA_NA_ABA: Record<Aba, string> = {
         <ul class="lista">
           <!-- Os blocos do mesmo dia no mesmo lugar ficam num cartão só, com o nome do lugar no alto. -->
           @for (grupo of secao.grupos; track grupo[0].id) {
-            <li class="grupo" [attr.data-faixa]="faixaDo(grupo[0])">
+            <li class="grupo" [class.sem-data]="!comData()" [attr.data-faixa]="faixaDo(grupo[0])">
               <span class="lugar-do-grupo">
                 @if (localDo(grupo[0]); as local) {
                   <span class="nome-do-lugar">{{ local.nome }}</span>
                   <app-zona-tag [zona]="local.zona" />
                 }
               </span>
-              <!-- A data abre o primeiro bloco do cartão, como o nome dele. O leitor de tela já tem o link do nome. -->
-              <a class="data-do-grupo" [routerLink]="['/local', grupo[0].localId, grupo[0].id]" tabindex="-1" aria-hidden="true">
-                <app-data-do-dia [data]="grupo[0].data" />
-              </a>
+              <!--
+                A data abre o primeiro bloco do cartão, como o nome dele. O leitor de tela já tem o link do nome.
+                Só na Geral e na busca, que juntam vários dias: em Hoje e Amanhã, ela seria a mesma em todos.
+              -->
+              @if (comData()) {
+                <a class="data-do-grupo" [routerLink]="['/local', grupo[0].localId, grupo[0].id]" tabindex="-1" aria-hidden="true">
+                  <app-data-do-dia [data]="grupo[0].data" />
+                </a>
+              }
               <div class="blocos-do-grupo">
                 @for (bloco of grupo; track bloco.id) {
                   <app-banner-bloco [bloco]="bloco" [mostrarData]="false" />
@@ -194,18 +200,6 @@ const NADA_NA_ABA: Record<Aba, string> = {
     <app-anuncio />
   `,
   styles: `
-    // O título fica só para o leitor de tela: o menu de baixo já diz em que aba a pessoa está. O mesmo
-    // vale para o título de cada dia da Geral.
-    .titulo,
-    .so-para-o-leitor {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
     // O lugar da lista, na página pronta: a altura da tela, para o rodapé não aparecer e pular depois.
     .lugar-da-lista {
       min-height: 100vh;
@@ -230,7 +224,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
       align-items: center;
       min-height: 44px;
       border: 1px solid var(--borda);
-      border-radius: 999px;
+      border-radius: var(--canto-pilula);
       background: var(--cartao);
       color: var(--texto);
     }
@@ -279,7 +273,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
       scroll-margin-top: calc(var(--altura-topo) + 24px);
       padding: 0 14px 0 0;
       border: 0;
-      border-radius: 0 999px 999px 0;
+      border-radius: 0 var(--canto-pilula) var(--canto-pilula) 0;
       background: none;
       color: inherit;
       font: inherit;
@@ -322,10 +316,10 @@ const NADA_NA_ABA: Record<Aba, string> = {
       right: -4px;
       min-width: 20px;
       padding: 0 5px;
-      border-radius: 999px;
+      border-radius: var(--canto-pilula);
       background: var(--roxo);
       color: var(--cartao);
-      font-size: 0.75rem;
+      font-size: var(--letra-miuda);
       font-weight: 800;
       line-height: 20px;
       text-align: center;
@@ -346,7 +340,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
       min-height: 44px;
       padding: 0 12px;
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--canto-pilula);
       background: var(--amarelo);
       color: var(--texto);
       font: inherit;
@@ -391,6 +385,9 @@ export class PaginaBlocos {
   /** Quantos blocos a lista mostra: todos, menos na primeira abertura do app (veja lista-em-partes.ts). */
   private readonly limite = signal(Infinity);
   protected readonly secoesNaTela = computed(() => cortarSecoes(this.secoes(), this.limite()));
+
+  /** A lista junta vários dias (a Geral ou a busca)? Só aí cada cartão mostra a coluna da data. */
+  protected readonly comData = computed(() => this.filtros.buscando() || this.filtro.ativa() === 'geral');
 
   /** O nome do lugar ou da zona do filtro, para a etiqueta que tira o filtro. */
   protected readonly lugarEscolhido = computed(() => {

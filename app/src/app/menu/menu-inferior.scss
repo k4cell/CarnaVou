@@ -20,6 +20,14 @@
     flex: 1;
     min-width: 0;
   }
+
+  // Num celular estreito, "Programação" não cabe num quinto da tela: a aba dela fica um pouco mais
+  // larga que as outras, que têm nomes curtos.
+  @media (max-width: 359px) {
+    .programacao {
+      flex-grow: 1.25;
+    }
+  }
 }
 
 .item {
@@ -32,8 +40,8 @@
   padding: 6px 0 8px;
   border-top: 3px solid transparent;
   color: var(--texto-suave);
-  // Cinco abas: num celular estreito, a letra diminui para "Programação" caber inteira.
-  font-size: clamp(0.625rem, 3.1vw, 0.8125rem);
+  // A menor letra do app.
+  font-size: var(--letra-miuda);
   white-space: nowrap;
   text-decoration: none;
 

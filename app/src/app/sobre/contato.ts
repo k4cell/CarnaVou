@@ -26,6 +26,6 @@ export const ESTILO_DAS_PAGINAS_DE_TEXTO = `
 
   .atualizado {
     color: var(--texto-suave);
-    font-size: 0.9375rem;
+    font-size: var(--letra-texto);
   }
 `;

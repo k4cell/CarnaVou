@@ -86,38 +86,7 @@
       nela), ele cresce e mostra o resto; puxando para baixo, encolhe. O × minimiza (só os nomes e os
       botões de ir, para ver o pino) e, minimizado, fecha.
     -->
-    <section
-      class="cartao-do-ponto"
-      [class.aberto]="aberto()"
-      [class.minimizado]="minimizado()"
-      [class.arrastando]="arrasto() !== 0"
-      [style.transform]="arrasto() ? 'translateY(' + arrasto() + 'px)' : null"
-      aria-label="Ponto escolhido"
-    >
-      <button
-        type="button"
-        class="alca"
-        [attr.aria-expanded]="aberto()"
-        [attr.aria-label]="aberto() ? 'Mostrar menos' : 'Mostrar mais'"
-        (click)="alternar()"
-        (pointerdown)="comecarArrasto($event)"
-        (pointermove)="arrastar($event)"
-        (pointerup)="soltar()"
-        (pointercancel)="cancelarArrasto()"
-      >
-        <!-- Seta para cima (dá para crescer) ou para baixo (dá para encolher). -->
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path [attr.d]="aberto() ? 'M6 9l6 6 6-6' : 'M6 15l6-6 6 6'" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        class="fechar"
-        [attr.aria-label]="minimizado() ? 'Fechar' : 'Minimizar'"
-        (click)="minimizarOuFechar()"
-      >
-        ×
-      </button>
+    <app-cartao-arrastavel class="cartao-do-ponto" aria-label="Ponto escolhido" [(tamanho)]="tamanho" (fechar)="fechar()">
       <!-- A zona fica na linha da alça, à esquerda, para não gastar uma linha do cartão. -->
       <app-zona-tag class="zona-do-cartao" [zona]="achado.local.zona" />
 
@@ -129,14 +98,20 @@
         @for (bloco of blocos().destaque; track bloco.id) {
           <li>
             <a [routerLink]="bloco.caminho">
-              <strong class="nome">{{ bloco.nome }}</strong>
+              <!-- O "Rolando agora" fica ao lado do nome (ou embaixo, se não couber), como nos cartões das listas. -->
+              <span class="linha-do-nome">
+                <strong class="nome">{{ bloco.nome }}</strong>
+                @if (bloco.rolando) {
+                  <span class="rolando">Rolando agora</span>
+                }
+              </span>
               <span class="sobre">{{ bloco.sobre }}</span>
             </a>
           </li>
         }
       </ul>
-      @if (blocos().escondidos > 0 && !aberto() && !minimizado()) {
-        <button type="button" class="botao-claro mais-blocos" (click)="abrir()">
+      @if (blocos().escondidos > 0 && tamanho() === 'pequeno') {
+        <button type="button" class="botao-claro mais-blocos" (click)="tamanho.set('aberto')">
           + {{ blocos().escondidos }} blocos aqui
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
         </button>
@@ -158,7 +133,7 @@
         <a class="botao" [href]="links()?.metro" target="_blank" rel="noopener">Metrô</a>
       </div>
 
-      @if (aberto()) {
+      @if (tamanho() === 'aberto') {
         @if (achado.itinerario) {
           <p class="trajeto">Itinerário: {{ achado.itinerario }}</p>
         }
@@ -176,23 +151,16 @@
           }
         }
       }
-    </section>
+    </app-cartao-arrastavel>
   } @else if (pontoDoAfter(); as doAfter) {
-    <section class="cartao-do-ponto cartao-do-after" [class.minimizado]="minimizado()" aria-label="Lugar escolhido">
-      @if (minimizado()) {
-        <!-- Minimizado, a seta para cima volta a mostrar o que é e onde fica. -->
-        <button type="button" class="alca" aria-label="Mostrar mais" aria-expanded="false" (click)="mostrarPequeno()">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" /></svg>
-        </button>
-      }
-      <button
-        type="button"
-        class="fechar"
-        [attr.aria-label]="minimizado() ? 'Fechar' : 'Minimizar'"
-        (click)="minimizarOuFechar()"
-      >
-        ×
-      </button>
+    <!-- O cartão de um bar ou ponto de encontro não abre: só minimiza e, minimizado, a seta volta. -->
+    <app-cartao-arrastavel
+      class="cartao-do-ponto cartao-do-after"
+      aria-label="Lugar escolhido"
+      [podeAbrir]="false"
+      [(tamanho)]="tamanho"
+      (fechar)="fechar()"
+    >
       <!-- Cada lugar do ponto: o nome e, embaixo, o que é e onde fica, como os blocos de um ponto. -->
       <ul class="blocos-do-ponto">
         @for (lugar of lugaresNoCartao(); track lugar.id) {
@@ -213,7 +181,7 @@
         <a class="botao" [href]="links()?.uber" target="_blank" rel="noopener">Uber</a>
         <a class="botao" [href]="links()?.metro" target="_blank" rel="noopener">Metrô</a>
       </div>
-    </section>
+    </app-cartao-arrastavel>
   }
 </div>
 

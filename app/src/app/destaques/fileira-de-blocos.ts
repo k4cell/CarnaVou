@@ -110,7 +110,7 @@ import { BlocoNaVitrine } from './vitrine';
       justify-content: center;
       width: 56px;
       height: 56px;
-      border-radius: 10px;
+      border-radius: var(--canto-do-cartao);
       background: var(--cor-da-faixa);
       color: var(--cartao);
       line-height: 1.15;
@@ -125,19 +125,19 @@ import { BlocoNaVitrine } from './vitrine';
     }
 
     .pequeno {
-      font-size: 0.6875rem;
+      font-size: var(--letra-miuda);
       font-weight: 800;
       text-transform: uppercase;
     }
 
     .grande {
-      font-size: 1rem;
+      font-size: var(--letra-texto);
       font-weight: 800;
     }
 
     // Com o dia em destaque, o número do dia fica maior.
     .por-dia .grande {
-      font-size: 1.375rem;
+      font-size: var(--letra-titulo);
       line-height: 1;
     }
 
@@ -156,12 +156,12 @@ import { BlocoNaVitrine } from './vitrine';
     }
 
     .nome-do-item {
-      font-size: 1.0625rem;
+      font-size: var(--letra-media);
     }
 
     .sobre {
       color: var(--texto-suave);
-      font-size: 0.9375rem;
+      font-size: var(--letra-texto);
     }
 
     // Quem toca é o que mais chama para o bloco: escuro e em negrito (o lugar fica cinza).
@@ -179,7 +179,7 @@ import { BlocoNaVitrine } from './vitrine';
     }
 
     .distancia {
-      font-size: 0.8125rem;
+      font-size: var(--letra-pequena);
       font-weight: 700;
     }
   `,

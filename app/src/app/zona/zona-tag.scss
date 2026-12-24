@@ -12,10 +12,10 @@
   align-items: center;
   padding: 1px 10px 1px 8px;
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--cartao);
   color: var(--texto);
-  font-size: 0.8125rem;
+  font-size: var(--letra-pequena);
   font-weight: 700;
 
   &::before {

@@ -9,7 +9,7 @@ import { CopiarLink } from '../copiar-link/copiar-link';
 import { Aba, blocosDaAba } from '../dados/agenda';
 import { acharLocal, maisFamosos } from '../dados/consultas';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
-import { dataPorExtenso } from '../dados/formato';
+import { dataPorExtenso, partesDaData } from '../dados/formato';
 import { Bloco } from '../dados/tipos';
 import { FiltroDeDia } from '../filtro/filtro-de-dia';
 import { Relogio } from '../relogio/relogio';
@@ -73,6 +73,37 @@ export class PaginaLocal {
       return '';
     }
     return aba === 'geral' || this.blocos().length === 0 ? NADA_MAIS : NADA_NO_DIA[aba];
+  });
+
+  /**
+   * A página mostra vários dias (a Geral, a página pronta ou, sem nada no dia da aba, os próximos dias)?
+   * Só aí os cartões mostram a data: em Hoje e Amanhã, ela seria a mesma em todos.
+   */
+  protected readonly comData = computed(() => {
+    const aba = this.aba();
+    return aba === null || aba === 'geral' || this.daAba().length === 0;
+  });
+
+  /**
+   * Embaixo do nome: quantos blocos a página mostra e quando. "10 blocos hoje" em Hoje e Amanhã; na
+   * Geral (e na página pronta), "47 blocos de 30 jan a 14 fev".
+   */
+  protected readonly subtitulo = computed(() => {
+    const blocos = this.blocos();
+    if (blocos.length === 0) {
+      return '';
+    }
+    const quantos = blocos.length === 1 ? '1 bloco' : `${blocos.length} blocos`;
+    const aba = this.aba();
+    if ((aba === 'hoje' || aba === 'amanha') && this.daAba().length > 0) {
+      return `${quantos} ${aba === 'hoje' ? 'hoje' : 'amanhã'}`;
+    }
+    const dia = (iso: string) => {
+      const { dia, mes } = partesDaData(iso);
+      return `${dia} ${mes}`;
+    };
+    const [primeiro, ultimo] = [blocos[0].data, blocos[blocos.length - 1].data];
+    return primeiro === ultimo ? `${quantos} em ${dia(primeiro)}` : `${quantos} de ${dia(primeiro)} a ${dia(ultimo)}`;
   });
 
   /** Os blocos mais famosos, em destaque no topo (só os que têm artista conhecido). */

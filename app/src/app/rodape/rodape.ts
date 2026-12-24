@@ -22,7 +22,7 @@ import { RouterLink } from '@angular/router';
       padding-top: 12px;
       border-top: 1px solid var(--borda);
       color: var(--texto-suave);
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
       text-align: center;
     }
 

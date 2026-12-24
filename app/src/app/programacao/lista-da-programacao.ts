@@ -60,17 +60,17 @@ import { separarEmPartes } from './programacao';
 
     .nome-da-parte {
       margin: 0 0 6px;
-      font-size: 1rem;
+      font-size: var(--letra-texto);
     }
 
     // Cada parte numa etiqueta de cor: o pré no azul, o carnaval no rosa e o pós no verde (com texto escuro).
     .rotulo {
       display: inline-block;
       padding: 2px 10px;
-      border-radius: 999px;
+      border-radius: var(--canto-pilula);
       background: var(--azul);
       color: var(--cartao);
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
       font-weight: 800;
     }
 
@@ -86,8 +86,8 @@ import { separarEmPartes } from './programacao';
     .periodo {
       margin-left: 6px;
       color: var(--texto-suave);
-      font-size: 0.8125rem;
-      font-weight: 600;
+      font-size: var(--letra-pequena);
+      font-weight: 700;
     }
 
     ul {
@@ -96,10 +96,11 @@ import { separarEmPartes } from './programacao';
       list-style: none;
     }
 
+    // 44px de altura, para o dedo acertar a linha certa.
     .linha {
       display: flex;
       align-items: center;
-      min-height: 36px;
+      min-height: 44px;
 
       // Uma faixa fina, de uma cor só, ao lado de cada bloco.
       &::before {
@@ -122,11 +123,16 @@ import { separarEmPartes } from './programacao';
       color: var(--roxo-escuro);
     }
 
+    // O dia e o lugar vêm em letra menor que o nome: a linha cabe numa só, quase sempre.
+    .onde {
+      font-size: var(--letra-pequena);
+    }
+
     .bloco {
       flex: 1;
       min-width: 0;
       padding: 5px 0;
-      font-size: 0.9375rem;
+      font-size: var(--letra-texto);
       line-height: 1.3;
       overflow-wrap: anywhere;
       text-decoration: none;
@@ -137,7 +143,7 @@ import { separarEmPartes } from './programacao';
     }
 
     .artista {
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .onde {
@@ -178,7 +184,7 @@ import { separarEmPartes } from './programacao';
         height: 28px;
         border-radius: 50%;
         background: color-mix(in srgb, var(--roxo) 12%, transparent);
-        font-size: 1.125rem;
+        font-size: var(--letra-media);
         font-weight: 800;
         line-height: 1;
       }
@@ -186,7 +192,7 @@ import { separarEmPartes } from './programacao';
       &[aria-pressed='true'] span {
         background: var(--amarelo);
         color: var(--texto);
-        font-size: 0.9375rem;
+        font-size: var(--letra-texto);
       }
 
       &:active span {
@@ -196,7 +202,7 @@ import { separarEmPartes } from './programacao';
       &:focus-visible {
         outline: 3px solid var(--texto);
         outline-offset: -3px;
-        border-radius: 8px;
+        border-radius: var(--canto-pequeno);
       }
     }
 

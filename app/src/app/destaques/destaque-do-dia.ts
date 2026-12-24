@@ -65,7 +65,7 @@ import { BlocoNaVitrine } from './vitrine';
     }
 
     .rotulo {
-      font-size: 0.8125rem;
+      font-size: var(--letra-pequena);
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -76,10 +76,10 @@ import { BlocoNaVitrine } from './vitrine';
     .quando {
       align-self: flex-start;
       padding: 4px 12px;
-      border-radius: 999px;
+      border-radius: var(--canto-pilula);
       background: var(--cartao);
       color: var(--texto);
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
       font-weight: 800;
 
       &[data-tipo='hoje'] {
@@ -88,13 +88,13 @@ import { BlocoNaVitrine } from './vitrine';
     }
 
     .nome-do-destaque {
-      font-size: 1.5rem;
+      font-size: var(--letra-titulo);
       line-height: 1.2;
       overflow-wrap: anywhere;
     }
 
     .artistas-do-destaque {
-      font-size: 1.0625rem;
+      font-size: var(--letra-media);
       font-weight: 700;
     }
 
@@ -118,7 +118,7 @@ import { BlocoNaVitrine } from './vitrine';
       align-self: flex-end;
       margin-top: 4px;
       padding: 10px 16px;
-      border-radius: 999px;
+      border-radius: var(--canto-pilula);
       background: var(--amarelo);
       color: var(--texto);
       font-weight: 800;

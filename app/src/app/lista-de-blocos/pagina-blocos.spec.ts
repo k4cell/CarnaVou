@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { BLOCOS } from '../dados/blocos';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { Favoritos } from '../favoritos/favoritos';
+import { FiltroDeDia } from '../filtro/filtro-de-dia';
 import { Relogio } from '../relogio/relogio';
 import { LISTA_EM_PARTES } from './lista-em-partes';
 import { PaginaBlocos, cortarSecoes } from './pagina-blocos';
@@ -93,11 +94,20 @@ describe('PaginaBlocos', () => {
     expect(cartao.getAttribute('data-faixa')).toBe(faixaDoBloco(BLOCOS.find((bloco) => bloco.nome === 'Carnafacul - Quem Pede, Pede')!));
     // O lugar fica só no alto, e não repete dentro dos blocos.
     expect(cartao.querySelectorAll('app-banner-bloco .lugar').length).toBe(0);
-    // A data aparece uma vez só, no cartão, e não em cada bloco.
+    // Em Hoje, a data seria a mesma em todos os cartões: ela não aparece.
+    expect(cartao.querySelectorAll('time').length).toBe(0);
+    expect(cartao.classList.contains('sem-data')).toBe(true);
+  });
+
+  it('na Geral, a data aparece uma vez em cada cartão, e tocar nela abre o primeiro bloco', async () => {
+    const { fixture, tela } = await renderizar(new Date(2026, 1, 7, 12, 0));
+    TestBed.inject(FiltroDeDia).escolher('geral');
+    await fixture.whenStable();
+    const cartao = Array.from(tela.querySelectorAll('li.grupo')).find((li) => li.textContent?.includes('Quem Pede, Pede'))!;
+    expect(cartao.classList.contains('sem-data')).toBe(false);
     expect(cartao.querySelectorAll('time').length).toBe(1);
     expect(cartao.querySelectorAll('app-banner-bloco time').length).toBe(0);
     expect(cartao.querySelector('.data-do-grupo time')?.getAttribute('datetime')).toBe('2026-02-07');
-    // Tocar na data abre o primeiro bloco do cartão, como tocar no nome dele.
     const primeiroBloco = cartao.querySelector('app-banner-bloco a.cartao')?.getAttribute('href');
     expect(primeiroBloco).toMatch(/^\/local\/ibirapuera\//);
     expect(cartao.querySelector('a.data-do-grupo')?.getAttribute('href')).toBe(primeiroBloco);

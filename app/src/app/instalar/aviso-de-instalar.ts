@@ -67,7 +67,7 @@ import { Instalacao } from './instalacao';
 
     .dica {
       margin-top: 4px;
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
       opacity: 0.85;
     }
 
@@ -96,7 +96,7 @@ import { Instalacao } from './instalacao';
     .aviso-flutuante .agora-nao {
       background: none;
       color: #fff;
-      font-weight: 600;
+      font-weight: 700;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -3,7 +3,9 @@
   <app-abas-do-dia />
   <h2 class="titulo">{{ achado.nome }}</h2>
   <app-zona-tag [zona]="achado.zona" />
-  <p class="subtitulo">Dias de festa e principais artistas</p>
+  @if (subtitulo(); as texto) {
+    <p class="subtitulo">{{ texto }}</p>
+  }
   <div class="acoes-da-pagina">
     <a class="botao-claro ver-no-mapa" routerLink="/mapa" [queryParams]="{ lugar: achado.id }">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -23,7 +25,7 @@
     <h3 class="secao">Destaques</h3>
     <ul class="lista destaques">
       @for (bloco of destaques(); track bloco.id) {
-        <li><app-banner-bloco [bloco]="bloco" /></li>
+        <li><app-banner-bloco [bloco]="bloco" [mostrarData]="comData()" /></li>
       }
     </ul>
     @if (dias().length > 0) {
@@ -34,11 +36,13 @@
   <!-- Os blocos do mesmo dia ficam juntos num cartão só, um embaixo do outro. -->
   <ul class="lista">
     @for (dia of dias(); track dia.data) {
-      <li class="grupo" [attr.aria-label]="dia.nome" [attr.data-faixa]="faixaDoDia(dia.blocos)">
+      <li class="grupo" [class.sem-data]="!comData()" [attr.aria-label]="dia.nome" [attr.data-faixa]="faixaDoDia(dia.blocos)">
         <!-- A data abre o primeiro bloco do dia, como o nome dele. O leitor de tela já tem o link do nome. -->
-        <a class="data-do-grupo" [routerLink]="['/local', dia.blocos[0].localId, dia.blocos[0].id]" tabindex="-1" aria-hidden="true">
-          <app-data-do-dia [data]="dia.data" />
-        </a>
+        @if (comData()) {
+          <a class="data-do-grupo" [routerLink]="['/local', dia.blocos[0].localId, dia.blocos[0].id]" tabindex="-1" aria-hidden="true">
+            <app-data-do-dia [data]="dia.data" />
+          </a>
+        }
         <div class="blocos-do-grupo">
           @for (bloco of dia.blocos; track bloco.id) {
             <app-banner-bloco [bloco]="bloco" [mostrarData]="false" />

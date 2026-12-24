@@ -51,7 +51,7 @@ import { Favoritos } from './favoritos';
     .favorito:focus-visible {
       outline: 3px solid var(--roxo);
       outline-offset: -3px;
-      border-radius: 8px;
+      border-radius: var(--canto-pequeno);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

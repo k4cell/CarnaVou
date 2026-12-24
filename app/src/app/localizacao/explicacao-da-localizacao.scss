@@ -14,9 +14,9 @@
   width: 100%;
   max-width: 420px;
   padding: 24px 20px 20px;
-  border-radius: 16px;
+  border-radius: var(--canto-grande);
   background: var(--cartao);
-  box-shadow: 0 2px 16px rgb(0 0 0 / 30%);
+  box-shadow: var(--sombra-forte);
 
   h2 {
     margin: 0 0 12px;
@@ -44,7 +44,7 @@
   min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--cartao);
   color: var(--texto);
   font: inherit;

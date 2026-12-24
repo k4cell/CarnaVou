@@ -27,6 +27,16 @@
     <p class="aproximado">No mapa, o ponto da concentração é aproximado.</p>
   }
 
+  <!-- O dia em destaque e, embaixo, quando começa e quando termina, com a cor de como o bloco está agora. -->
+  @if (horario(); as horario) {
+    <div class="horario" [attr.data-selo]="situacao()">
+      <p class="dia">{{ horario.dia }}</p>
+      @for (linha of horario.linhas; track linha) {
+        <p>{{ linha }}</p>
+      }
+    </div>
+  }
+
   <!-- As estações mais perto da concentração: o que todo mundo pergunta antes de sair de casa. -->
   @if (resumo()?.estacoes?.length) {
     <div class="estacoes">
@@ -46,16 +56,6 @@
       </ul>
     </div>
   }
-  <!-- O dia em destaque e, embaixo, quando começa e quando termina, com a cor de como o bloco está agora. -->
-  @if (horario(); as horario) {
-    <div class="horario" [attr.data-selo]="situacao()">
-      <p class="dia">{{ horario.dia }}</p>
-      @for (linha of horario.linhas; track linha) {
-        <p>{{ linha }}</p>
-      }
-    </div>
-  }
-
   <div class="acoes-da-pagina acoes-do-bloco">
     <!-- O bloco cancelado sai do mapa. -->
     @if (!bloco.cancelado) {
@@ -79,7 +79,26 @@
           @if (grupo.hora) {
             <span class="hora">{{ grupo.hora }}</span>
           }
-          <span class="nomes-da-hora">{{ grupo.nomes }}</span>
+          <!-- Quem tem Instagram vira um botão com o degradê de lá, ali mesmo na linha do horário. -->
+          <span class="nomes-da-hora">
+            @for (artista of grupo.nomes; track artista.nome) {
+              <span class="artista-da-linha">
+                @if (artista.instagram) {
+                  <a class="no-instagram" [href]="artista.instagram" target="_blank" rel="noopener" [attr.aria-label]="artista.nome + ' no Instagram'">
+                    <!-- Instagram: Lucide (licença ISC). -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <path d="M17.5 6.5h.01" /></svg
+                    >{{ artista.nome }}</a
+                  >
+                } @else {
+                  <span>{{ artista.nome }}</span>
+                }
+                <span class="depois">{{ artista.depois }}</span>
+              </span>
+            }
+          </span>
         </li>
       }
     </ul>
@@ -87,23 +106,6 @@
     <p class="sem-atracoes">Ainda não tem atrações divulgadas.</p>
   }
 
-  @if (instagram().length > 0) {
-    <!-- Os botões já dizem que levam ao Instagram: o título só diz de quem são. -->
-    <h3 class="secao">Quem toca no bloco</h3>
-    <div class="acoes-da-pagina instagram">
-      @for (artista of instagram(); track artista.endereco) {
-        <a class="botao-claro" [href]="artista.endereco" target="_blank" rel="noopener" [attr.aria-label]="artista.nome + ' no Instagram'">
-          <!-- Instagram: Lucide (licença ISC). -->
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="2" y="2" width="20" height="20" rx="5" />
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-            <path d="M17.5 6.5h.01" />
-          </svg>
-          {{ artista.nome }}
-        </a>
-      }
-    </div>
-  }
   <app-dados-atualizados />
   <app-anuncio />
 

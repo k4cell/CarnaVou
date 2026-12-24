@@ -196,7 +196,7 @@ describe('App', () => {
       await fixture.whenStable();
       const compiled = fixture.nativeElement as HTMLElement;
       expect(aviso(compiled)?.textContent?.trim()).toBe('');
-      expect(aviso(compiled)?.classList.contains('visivel')).toBe(false);
+      expect(aviso(compiled)?.classList.contains('so-para-o-leitor')).toBe(true);
     });
 
     it('aparece quando a internet cai e some quando ela volta', async () => {
@@ -206,7 +206,7 @@ describe('App', () => {
       window.dispatchEvent(new Event('offline'));
       await fixture.whenStable();
       expect(aviso(compiled)?.textContent?.trim()).toBe('Sem internet');
-      expect(aviso(compiled)?.classList.contains('visivel')).toBe(true);
+      expect(aviso(compiled)?.classList.contains('so-para-o-leitor')).toBe(false);
       expect(aviso(compiled)?.getAttribute('role')).toBe('status');
       window.dispatchEvent(new Event('online'));
       await fixture.whenStable();

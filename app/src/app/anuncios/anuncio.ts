@@ -81,7 +81,7 @@ function carregarOScript(documento: Document, conta: string): Promise<boolean> {
     .rotulo {
       margin: 0 0 4px;
       color: var(--texto-suave);
-      font-size: 0.75rem;
+      font-size: var(--letra-miuda);
       text-align: center;
     }
   `,

@@ -23,7 +23,7 @@ describe('PaginaBloco', () => {
   function atracoesDe(tela: HTMLElement) {
     return Array.from(tela.querySelectorAll('.atracao')).map((a) => ({
       hora: a.querySelector('.hora')?.textContent ?? '',
-      nomes: a.querySelector('.nomes-da-hora')?.textContent,
+      nomes: a.querySelector('.nomes-da-hora')?.textContent?.replace(/\s+/g, ' ').trim(),
     }));
   }
 
@@ -189,22 +189,21 @@ describe('PaginaBloco', () => {
   });
 
   describe('o Instagram dos artistas', () => {
-    it('leva ao perfil de cada artista que tem o perfil nos dados, numa aba nova', async () => {
+    it('na linha das atrações, o nome de quem tem perfil leva até ele, numa aba nova', async () => {
       // No Agrada Gregos tocam Gloria Groove (com perfil) e Gretchen (sem).
       const tela = await renderizar('ibirapuera', 'agrada-gregos');
-      const links = Array.from(tela.querySelectorAll<HTMLAnchorElement>('.instagram a'));
+      const links = Array.from(tela.querySelectorAll<HTMLAnchorElement>('.atracao a.no-instagram'));
       expect(links.map((link) => link.textContent?.trim())).toEqual(['Gloria Groove']);
       expect(links[0].getAttribute('href')).toBe('https://www.instagram.com/gloriagroove/');
       expect(links[0].getAttribute('target')).toBe('_blank');
       expect(links[0].getAttribute('rel')).toBe('noopener');
       expect(links[0].getAttribute('aria-label')).toBe('Gloria Groove no Instagram');
-      expect(tela.querySelector('.instagram')?.previousElementSibling?.textContent).toBe('Quem toca no bloco');
     });
 
-    it('não aparece quando nenhum artista do bloco tem o perfil', async () => {
-      const tela = await renderizar('ibirapuera', 'galo-da-madrugada');
-      expect(tela.querySelector('.instagram')).toBeNull();
+    it('não repete os artistas numa seção à parte', async () => {
+      const tela = await renderizar('ibirapuera', 'agrada-gregos');
       expect(tela.textContent).not.toContain('Quem toca no bloco');
+      expect(Array.from(tela.querySelectorAll('h3')).map((h) => h.textContent?.trim())).toContain('Atrações');
     });
   });
 

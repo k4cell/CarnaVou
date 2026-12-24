@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { Router, RouterLink } from '@angular/router';
 
 import { BannerBloco } from '../banner/banner-bloco';
-import { FAIXAS } from '../dados/cores';
 import { blocosDaNoite } from '../dados/lista-de-blocos';
 import { Bloco } from '../dados/tipos';
 import { LUGARES_DO_AFTER } from '../dados/lugares-do-after';
@@ -11,11 +10,11 @@ import { Localizacao } from '../localizacao/localizacao';
 import { Relogio } from '../relogio/relogio';
 import { ZonaTag } from '../zona/zona-tag';
 
-/** Os lugares do After, cada um com a sua cor de faixa (as cores se revezam). */
-const LUGARES = LUGARES_DO_AFTER.map((lugar, posicao) => ({
-  ...lugar,
-  faixa: FAIXAS[posicao % FAIXAS.length],
-}));
+/**
+ * Os lugares do After, todos com a faixa roxa, a cor do After (a mesma dos pinos dele no mapa): uma cor
+ * que se revezasse pareceria dizer alguma coisa, como a zona.
+ */
+const LUGARES = LUGARES_DO_AFTER.map((lugar) => ({ ...lugar, faixa: 'roxo' }));
 
 /**
  * A aba After: para onde ir agora, depois dos blocos. Vale sempre o hoje (sem as abas de dia):

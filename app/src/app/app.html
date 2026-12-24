@@ -21,7 +21,7 @@
       </a>
     </h1>
     <!-- Sempre na página, para o leitor de tela avisar quando o texto aparece. -->
-    <span class="sem-internet" role="status" [class.visivel]="conexao.aviso()">{{ conexao.aviso() }}</span>
+    <span class="sem-internet" role="status" [class.so-para-o-leitor]="!conexao.aviso()">{{ conexao.aviso() }}</span>
   </div>
   <div class="miolo">
     <app-aviso-de-teste />

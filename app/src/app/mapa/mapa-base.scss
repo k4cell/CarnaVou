@@ -62,7 +62,7 @@ app-mapa-base .maplibregl-ctrl-bottom-right {
   }
 
   &:focus-visible svg {
-    border-radius: 8px;
+    border-radius: var(--canto-pequeno);
     outline: 3px solid var(--texto);
     outline-offset: 2px;
   }
@@ -139,9 +139,9 @@ app-mapa-base .maplibregl-ctrl-bottom-right {
   left: 50%;
   margin: 0;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--cartao);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 20%);
+  box-shadow: var(--sombra);
   font-weight: 700;
   transform: translate(-50%, -50%);
   animation: aparecer-devagar 0.2s 0.5s both;
@@ -162,7 +162,7 @@ app-mapa-base .maplibregl-ctrl-bottom-right {
   padding: 16px;
   max-width: 420px;
   border: 1px solid var(--borda);
-  border-radius: 8px;
+  border-radius: var(--canto-pequeno);
   background: var(--cartao);
   text-align: center;
   transform: translateY(-50%);

@@ -27,7 +27,7 @@ const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
       gap: 8px;
       align-items: center;
       margin: 0;
-      font-size: 0.8125rem;
+      font-size: var(--letra-pequena);
       line-height: 24px;
     }
 
@@ -56,10 +56,10 @@ const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
     .selo-do-ano {
       margin-right: 4px;
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: var(--canto-pequeno);
       background: var(--amarelo);
       color: var(--texto);
-      font-size: 0.75rem;
+      font-size: var(--letra-miuda);
       font-weight: 800;
       text-transform: uppercase;
     }

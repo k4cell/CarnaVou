@@ -43,9 +43,25 @@
   --borda: #dcdce2;
   --texto: #121214;
   --texto-suave: #55556a;
-  // O canto redondo dos cartões. Eles não têm borda nem sombra: o branco do cartão se destaca no fundo
+  // Os tamanhos das letras: use sempre um destes, nunca um tamanho solto. Nada abaixo de 12px, para
+  // ler no sol. (Os ícones feitos de letra, como o × de fechar, ficam no tamanho deles.)
+  --letra-miuda: 0.75rem; // 12px: o que está no menu de baixo, os rótulos e as contas pequenas
+  --letra-pequena: 0.875rem; // 14px: a zona, os selos, o rodapé e os detalhes
+  --letra-texto: 1rem; // 16px: o texto, o lugar, as listas e os botões
+  --letra-media: 1.125rem; // 18px: os títulos das seções e os nomes nas listas
+  --letra-nome: 1.25rem; // 20px: o nome do bloco no cartão
+  --letra-titulo: 1.5rem; // 24px: o título da página e o número do dia em destaque
+  --letra-enorme: 2rem; // 32px: o dia do cartão e o nome na página do bloco
+  // Os cantos redondos. Os cartões não têm borda nem sombra: o branco do cartão se destaca no fundo
   // cinza da página.
-  --canto-do-cartao: 12px;
+  --canto-pequeno: 8px; // as etiquetas, os selos, os quadros de dentro das páginas
+  --canto-do-cartao: 12px; // os cartões
+  --canto-grande: 16px; // o que flutua por cima: as folhas, o cartão do mapa, a barra do bilhete
+  --canto-pilula: 999px; // as abas, a busca e os botões
+  // As sombras, só no que flutua por cima do conteúdo: a leve nos botões e caixas pequenas, a forte nas
+  // folhas e nos cartões que flutuam.
+  --sombra: 0 2px 10px rgb(0 0 0 / 22%);
+  --sombra-forte: 0 2px 14px rgb(0 0 0 / 30%);
   // Alturas do cabeçalho e do menu de baixo.
   --altura-topo: 86px;
   --altura-menu: calc(62px + env(safe-area-inset-bottom));
@@ -86,7 +102,7 @@ a:focus-visible {
 // O título da página: o mesmo espaço em cima em todas as telas.
 .titulo {
   margin: 16px 0 0;
-  font-size: 1.5rem;
+  font-size: var(--letra-titulo);
   line-height: 1.2;
   color: var(--roxo-escuro);
 }
@@ -116,7 +132,7 @@ a:focus-visible {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--cartao);
   color: var(--texto);
   // Vale também quando é um <button>, que não herda a letra sozinho.
@@ -157,7 +173,7 @@ a:focus-visible {
   padding: 0 10px;
   white-space: nowrap;
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--cartao);
   color: var(--texto);
   font-weight: 700;
@@ -183,7 +199,7 @@ a:focus-visible {
 // O título de uma parte da página ("Destaques", "Atrações"…).
 .secao {
   margin: 24px 0 8px;
-  font-size: 1.1rem;
+  font-size: var(--letra-media);
   color: var(--roxo-escuro);
 
   + .lista {
@@ -197,7 +213,8 @@ a:focus-visible {
 // na faixa nem na data. O cartão é o grupo: os blocos dentro dele não têm borda nem faixa.
 .grupo {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
+  // A coluna da data cabe o "14" de 32 px, com folga; o resto fica para o nome e o "Rolando agora".
+  grid-template-columns: 68px minmax(0, 1fr);
   border-radius: var(--canto-do-cartao);
   background: var(--cartao);
   // A faixa da cor do lugar, na esquerda (veja o .cartao).
@@ -245,7 +262,7 @@ a:focus-visible {
   grid-column: 1 / -1;
   padding: 12px 16px 0 20px;
   color: var(--texto-suave);
-  font-size: 0.9375rem;
+  font-size: var(--letra-texto);
   font-weight: 700;
 
   app-zona-tag {
@@ -273,6 +290,39 @@ a:focus-visible {
 .blocos-do-grupo {
   grid-column: 2;
   min-width: 0;
+}
+
+// Em Hoje e Amanhã, todos os cartões são do mesmo dia: sem a coluna da data, o nome ganha a largura dela.
+// Os blocos começam depois da faixa, para a linha entre eles (e o fundo do toque) não cortar a cor; o
+// texto fica a 20px da borda, como nos outros cartões.
+.grupo.sem-data {
+  grid-template-columns: minmax(0, 1fr);
+
+  .blocos-do-grupo {
+    grid-column: 1;
+    margin-left: 6px;
+  }
+
+  .cartao {
+    padding-left: 14px;
+  }
+
+  .blocos-do-grupo:first-child app-banner-bloco:first-child .cartao {
+    border-top-right-radius: var(--canto-do-cartao);
+  }
+}
+
+// Escondido só para os olhos: o leitor de tela continua lendo (o título que o menu de baixo já diz, um
+// número que a tela já mostra de outro jeito, o aviso de "Sem internet" quando tem internet).
+.so-para-o-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 // A tela de abertura, enquanto o app carrega. Ela só existe na casca do app (index.csr.html), que é o
@@ -314,11 +364,11 @@ a:focus-visible {
   max-width: 480px;
   margin: 0 auto;
   padding: 8px 8px 8px 16px;
-  border-radius: 12px;
+  border-radius: var(--canto-do-cartao);
   background: var(--noite);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 30%);
+  box-shadow: var(--sombra-forte);
   color: #fff;
-  font-weight: 600;
+  font-weight: 700;
 
   // Amarelo só como fundo, com texto escuro.
   button {
@@ -326,7 +376,7 @@ a:focus-visible {
     min-height: 44px;
     padding: 0 16px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--canto-pilula);
     background: var(--amarelo);
     color: var(--texto);
     font: inherit;
@@ -391,7 +441,7 @@ a:focus-visible {
 .nome-marcado {
   margin: 0 -6px;
   padding: 0 6px;
-  border-radius: 6px;
+  border-radius: var(--canto-pequeno);
   background: color-mix(in srgb, var(--cor-da-faixa, var(--roxo)) 20%, var(--cartao));
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -439,7 +489,7 @@ $faixa-no-texto: (
 
 .nome {
   min-width: 0;
-  font-size: 1.25rem;
+  font-size: var(--letra-nome);
   overflow-wrap: anywhere;
 }
 
@@ -456,10 +506,10 @@ $faixa-no-texto: (
   flex: none;
   padding: 4px 10px;
   border: 1px solid var(--texto-suave);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--cartao);
   color: var(--texto);
-  font-size: 0.875rem;
+  font-size: var(--letra-pequena);
   font-weight: 800;
   white-space: nowrap;
 
@@ -484,11 +534,11 @@ $faixa-no-texto: (
 .artistas,
 .nomes {
   margin-top: 4px;
-  font-size: 1rem;
+  font-size: var(--letra-texto);
 }
 
 .principal {
-  font-size: 1.125rem;
+  font-size: var(--letra-media);
 }
 
 // "Rolando agora": pequeno e vermelho, com a bolinha que pisca de quem está ao vivo. Fica ao lado do
@@ -499,7 +549,7 @@ $faixa-no-texto: (
   gap: 5px;
   align-items: center;
   color: var(--vermelho);
-  font-size: 0.8125rem;
+  font-size: var(--letra-pequena);
   font-weight: 800;
   white-space: nowrap;
 

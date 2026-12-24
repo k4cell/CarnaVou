@@ -48,7 +48,7 @@ function diaNaFrase(dia: string): string {
 
     .destaque {
       color: var(--roxo-escuro);
-      font-size: 1.25rem;
+      font-size: var(--letra-nome);
       font-weight: 800;
     }
   `,

@@ -70,7 +70,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
       max-height: 88vh;
       max-height: 88dvh;
       padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
-      border-radius: 16px 16px 0 0;
+      border-radius: var(--canto-grande) var(--canto-grande) 0 0;
       background: var(--cartao);
     }
 
@@ -82,7 +82,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
         flex: 1;
         margin: 0;
         color: var(--roxo-escuro);
-        font-size: 1.125rem;
+        font-size: var(--letra-media);
       }
     }
 
@@ -101,7 +101,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
       &:focus-visible {
         outline: 3px solid var(--texto);
         outline-offset: -3px;
-        border-radius: 8px;
+        border-radius: var(--canto-pequeno);
       }
     }
 
@@ -114,7 +114,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
     .salva-sozinha {
       margin: 0;
       color: var(--texto-suave);
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
     }
 
     // 16px de letra: com menos, o iPhone aproxima a tela ao tocar no campo.
@@ -124,11 +124,11 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
       margin: 8px 0 12px;
       padding: 0 14px;
       border: 1px solid var(--borda);
-      border-radius: 10px;
+      border-radius: var(--canto-do-cartao);
       background: var(--cartao);
       color: var(--texto);
       font: inherit;
-      font-size: 1rem;
+      font-size: var(--letra-texto);
 
       &:focus-visible {
         outline: 3px solid var(--roxo);

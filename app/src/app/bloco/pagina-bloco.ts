@@ -22,9 +22,20 @@ import { tempoAPe, textoDaDistancia } from '../localizacao/distancia';
 import { Relogio } from '../relogio/relogio';
 import { marcaDaLinha } from './marca-da-linha';
 
-/** "A, B e C" */
-function juntarNomes(nomes: string[]): string {
-  return nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : (nomes[0] ?? '');
+/** Um artista na linha do horário: o perfil no Instagram, se a gente souber, e o que vem depois ("A, B e C"). */
+interface ArtistaNaLinha {
+  nome: string;
+  instagram: string | null;
+  depois: string;
+}
+
+/** "A, B e C", com o Instagram de cada um. */
+function juntarNomes(atracoes: Atracao[]): ArtistaNaLinha[] {
+  return atracoes.map((atracao, i) => ({
+    nome: atracao.nome,
+    instagram: atracao.perfil ? `https://www.instagram.com/${atracao.perfil}/` : null,
+    depois: i === atracoes.length - 1 ? '' : i === atracoes.length - 2 ? ' e ' : ', ',
+  }));
 }
 
 /**
@@ -33,11 +44,11 @@ function juntarNomes(nomes: string[]): string {
  * tarde. Dentro de cada horário fica a ordem dos dados (do mais famoso para o menos). A fonte não
  * diz a ordem de quem canta na mesma hora, então ela não é inventada.
  */
-function atracoesPorHorario(atracoes: Atracao[]): { hora: string; nomes: string }[] {
-  const porHora = new Map<string, string[]>();
+function atracoesPorHorario(atracoes: Atracao[]): { hora: string; nomes: ArtistaNaLinha[] }[] {
+  const porHora = new Map<string, Atracao[]>();
   for (const atracao of atracoes) {
     const hora = atracao.inicio ?? '';
-    porHora.set(hora, [...(porHora.get(hora) ?? []), atracao.nome]);
+    porHora.set(hora, [...(porHora.get(hora) ?? []), atracao]);
   }
   return [...porHora]
     .sort(([a], [b]) => a.localeCompare(b))
@@ -188,10 +199,4 @@ export class PaginaBloco {
     const endereco = enderecoCompleto(`/local/${bloco.localId}/${bloco.id}`);
     return `https://wa.me/?text=${encodeURIComponent(`${this.paraCompartilhar()}\n${endereco}`)}`;
   });
-
-  protected readonly instagram = computed(() =>
-    (this.achado()?.atracoes ?? [])
-      .filter((atracao): atracao is Atracao & { perfil: string } => !!atracao.perfil)
-      .map((atracao) => ({ nome: atracao.nome, endereco: `https://www.instagram.com/${atracao.perfil}/` })),
-  );
 }

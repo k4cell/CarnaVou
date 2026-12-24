@@ -45,30 +45,29 @@
   gap: 8px;
 }
 
-// Cada aba é uma pílula, como a busca e os botões redondos. As outras têm um fundo um pouco mais
-// escuro que o de trás (na lista e na caixa branca do mapa); a escolhida tem fundo amarelo cheio,
-// para se ver de relance no sol (amarelo só como fundo, com texto escuro).
+// Cada aba é uma pílula, como a busca e os botões redondos: as outras são brancas, com borda, e a
+// escolhida tem fundo amarelo cheio, para se ver de relance no sol (amarelo só como fundo, com texto escuro).
 .aba {
   flex: 1;
   min-height: 44px;
   padding: 0 8px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--texto) 7%, transparent);
-  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  border-radius: var(--canto-pilula);
+  background: var(--cartao);
+  color: var(--texto);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 
   &[aria-pressed='true'] {
+    border-color: var(--amarelo);
     background: var(--amarelo);
-    color: var(--texto);
     font-weight: 800;
   }
 
   // Enquanto o dedo está em cima de uma aba que não está escolhida, o fundo escurece mais um pouco.
   &:not([aria-pressed='true']):active {
-    background: color-mix(in srgb, var(--texto) 14%, transparent);
+    background: color-mix(in srgb, var(--texto) 8%, var(--cartao));
   }
 
   &:focus-visible {

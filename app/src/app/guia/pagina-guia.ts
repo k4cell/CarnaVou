@@ -50,13 +50,13 @@ const FAIXAS_DO_GUIA = ['roxo', 'azul', 'laranja', 'verde-mar', 'rosa', 'verde']
       }
 
       .nome {
-        font-size: 1.125rem;
+        font-size: var(--letra-media);
         color: var(--roxo-escuro);
       }
 
       .resumo {
         color: var(--texto-suave);
-        font-size: 0.9375rem;
+        font-size: var(--letra-texto);
       }
     `,
   ],

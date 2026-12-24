@@ -85,7 +85,7 @@ type ParteNaTela =
     `
       .chapeu {
         margin: 16px 0 0;
-        font-size: 0.9375rem;
+        font-size: var(--letra-texto);
         font-weight: 700;
       }
 
@@ -94,14 +94,14 @@ type ParteNaTela =
       }
 
       .fontes {
-        font-size: 0.9375rem;
+        font-size: var(--letra-texto);
         overflow-wrap: anywhere;
       }
 
       .nao-oficial {
         margin-top: 24px;
         color: var(--texto-suave);
-        font-size: 0.9375rem;
+        font-size: var(--letra-texto);
       }
 
       // Os links da lista com área de toque de 44 px de altura.

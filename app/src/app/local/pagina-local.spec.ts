@@ -150,10 +150,19 @@ describe('PaginaLocal', () => {
       expect(abas.map((aba) => aba.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
     });
 
-    it('vindo de Hoje, mostra só os blocos de hoje', async () => {
-      const { datas } = await renderizarNoDia('ibirapuera', 'hoje');
-      expect(datas().length).toBe(BLOCOS.filter((b) => b.localId === 'ibirapuera' && b.data === '2026-02-14').length);
-      expect(datas().every((data) => data === '2026-02-14')).toBe(true);
+    it('vindo de Hoje, mostra só os blocos de hoje, sem a data em cada cartão (seria a mesma em todos)', async () => {
+      const { tela, datas } = await renderizarNoDia('ibirapuera', 'hoje');
+      const ids = Array.from(tela.querySelectorAll('app-banner-bloco a.cartao')).map((a) => a.getAttribute('href')!.split('/').at(-1));
+      const deHoje = BLOCOS.filter((b) => b.localId === 'ibirapuera' && b.data === '2026-02-14').map((b) => b.id);
+      expect(ids.sort()).toEqual(deHoje.sort());
+      expect(datas()).toEqual([]);
+      expect(tela.querySelector('.subtitulo')?.textContent?.trim()).toBe(`${deHoje.length} blocos hoje`);
+    });
+
+    it('na Geral, cada cartão tem a data, e embaixo do nome vem quantos blocos e de quando a quando', async () => {
+      const { tela, datas } = await renderizarNoDia('ibirapuera', 'geral');
+      expect(datas().length).toBeGreaterThan(1);
+      expect(tela.querySelector('.subtitulo')?.textContent?.trim()).toMatch(/^\d+ blocos de \d+ \w+ a \d+ \w+$/);
     });
 
     it('tocar na aba Geral troca os blocos sem sair da página, e vale nas outras telas', async () => {

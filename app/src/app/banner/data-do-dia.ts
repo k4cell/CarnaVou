@@ -28,12 +28,12 @@ import { partesDaData } from '../dados/formato';
 
     .semana,
     .mes {
-      font-size: 0.875rem;
+      font-size: var(--letra-pequena);
       font-weight: 700;
     }
 
     .dia {
-      font-size: 2rem;
+      font-size: var(--letra-enorme);
       font-weight: 800;
     }
   `,

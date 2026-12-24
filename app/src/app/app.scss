@@ -80,20 +80,15 @@
   flex: none;
   margin-left: auto;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: var(--amarelo);
   color: var(--texto);
-  font-size: 0.875rem;
+  font-size: var(--letra-pequena);
   font-weight: 700;
 
-  // Com internet, fica escondido só para os olhos: o leitor de tela continua acompanhando.
-  &:not(.visivel) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+  // Com internet, fica escondido só para os olhos (.so-para-o-leitor): o leitor de tela continua acompanhando.
+  &.so-para-o-leitor {
     padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 
@@ -109,7 +104,7 @@
     &:focus-visible {
       outline-color: var(--amarelo);
       outline-offset: 4px;
-      border-radius: 8px;
+      border-radius: var(--canto-pequeno);
     }
   }
 }

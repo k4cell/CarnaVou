@@ -15,7 +15,7 @@
   border: 1px solid var(--borda);
   border-radius: var(--canto-do-cartao);
   background: var(--cartao);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 30%);
+  box-shadow: var(--sombra-forte);
 }
 
 .opcoes {
@@ -64,7 +64,7 @@
 .toda {
   margin-left: auto;
   color: var(--texto-suave);
-  font-size: 0.8125rem;
+  font-size: var(--letra-pequena);
   font-weight: 400;
 }
 
