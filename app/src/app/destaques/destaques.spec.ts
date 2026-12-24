@@ -187,6 +187,44 @@ describe('Destaques', () => {
     });
   });
 
+  describe('de noite, quando os blocos de hoje já acabaram', () => {
+    // Sábado de carnaval de 2026, onze da noite: o último bloco do dia acabou às 18h.
+    const SABADO_23H = new Date(2026, 1, 14, 23, 0);
+    const deDomingo = BLOCOS.filter((bloco) => bloco.data === '2026-02-15' && !bloco.cancelado);
+    const primeiroDeDomingo = [...deDomingo].sort((a, b) => a.inicio.localeCompare(b.inicio))[0];
+
+    it('em vez da vitrine vazia, diz quantos blocos tem amanhã e leva para lá', async () => {
+      const { tela, abaAtiva, tocar } = await renderizar(SABADO_23H, true);
+      await tocar('Hoje');
+      const aviso = tela.querySelector('.acabou-hoje')!;
+      expect(aviso.querySelector('.destaque-do-aviso')?.textContent).toBe('Os blocos de hoje já acabaram');
+      const hora = primeiroDeDomingo.inicio.replace(/^0/, '').replace(':00', 'h').replace(':', 'h');
+      expect(aviso.textContent).toContain(`Amanhã tem ${deDomingo.length} blocos, o primeiro às ${hora}.`);
+      expect(aviso.querySelector('a')?.getAttribute('href')).toBe('/after');
+      aviso.querySelector<HTMLButtonElement>('button')!.click();
+      await new Promise((r) => setTimeout(r));
+      expect(abaAtiva()).toBe('Amanhã');
+      expect(tela.querySelector('.acabou-hoje')).toBeNull();
+    });
+
+    it('não aparece de tarde, com blocos rolando', async () => {
+      const { tela } = await renderizar(SABADO_14H, true);
+      expect(tela.querySelector('.acabou-hoje')).toBeNull();
+    });
+  });
+
+  describe('depois do último bloco do carnaval', () => {
+    it('não mostra os bairros: o aviso do alto já diz que acabou', async () => {
+      const { tela, tocar } = await renderizar(new Date(2026, 1, 25, 12, 0), true);
+      for (const aba of ['Hoje', 'Amanhã', 'Geral']) {
+        await tocar(aba);
+        const partes = Array.from(tela.querySelectorAll('.secao')).map((titulo) => titulo.textContent);
+        expect(partes).not.toContain('Bairros');
+        expect(tela.querySelector('.vazio')).toBeNull();
+      }
+    });
+  });
+
   /** Os itens da fileira que vem depois do título dado (pulando o botão e o aviso que podem vir entre os dois). */
   const itens = (tela: HTMLElement, titulo: string) => {
     const secao = Array.from(tela.querySelectorAll('.secao')).find((s) => s.textContent === titulo);
@@ -255,6 +293,23 @@ describe('Destaques', () => {
       expect(primeiro.querySelector('.quadro .grande')?.textContent).toBe(dia);
       expect(primeiro.querySelector('.sobre')?.textContent?.trim()).not.toMatch(/\d+h|min/);
       expect(fileira(tela, 'Rolando e começando')).toEqual([]);
+    });
+
+    it('em Hoje, os quadradinhos das fileiras mostram a hora, e não o dia (que é o mesmo em todos)', async () => {
+      // Sábado do pré-carnaval de 2026, às 7h: nada acabou ainda, e tem quatro blocos com artista famoso.
+      const { tela } = await renderizar(new Date(2026, 1, 7, 7, 0), true);
+      expect(itens(tela, 'Os mais famosos de hoje').length).toBeGreaterThan(0);
+      const rotulos = Array.from(tela.querySelectorAll('app-fileira-de-blocos .quadro .pequeno')).map((r) => r.textContent);
+      expect(rotulos.every((rotulo) => ['Até', 'Desde', 'Hoje'].includes(rotulo!))).toBe(true);
+    });
+
+    it('em Amanhã, os quadradinhos das fileiras dizem "Às" e a hora (a aba já diz o dia)', async () => {
+      // Sexta, 06/02/2026: amanhã é o sábado do pré-carnaval, com quatro blocos com artista famoso.
+      const { tela, tocar } = await renderizar(new Date(2026, 1, 6, 12, 0), true);
+      await tocar('Amanhã');
+      expect(itens(tela, 'Os mais famosos de amanhã').length).toBeGreaterThan(0);
+      const rotulos = Array.from(tela.querySelectorAll('app-fileira-de-blocos .quadro .pequeno')).map((r) => r.textContent);
+      expect(rotulos.every((rotulo) => rotulo === 'Às')).toBe(true);
     });
 
     it('mostra os blocos LGBTQIA+ do dia (os que uma notícia chama assim) na parte deles', async () => {

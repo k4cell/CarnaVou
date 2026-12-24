@@ -9,6 +9,20 @@
   <h2 class="titulo so-para-o-leitor">Descobrir</h2>
 
   <!-- Na página pronta ainda não se sabe o dia: a vitrine só aparece depois; os bairros, sempre. -->
+  @if (acabouHoje(); as aviso) {
+    <!-- De noite, com os blocos de hoje já acabados: quando vem o próximo e, para quem quer continuar, o After. -->
+    <section class="acabou-hoje">
+      <p class="destaque-do-aviso">Os blocos de hoje já acabaram</p>
+      <p>{{ aviso.texto }}</p>
+      <div class="acoes">
+        <button type="button" class="botao botao-principal" (click)="verAba(aviso.aba)">
+          {{ aviso.aba === 'amanha' ? 'Ver os de amanhã' : 'Ver os próximos' }}
+        </button>
+        <a class="botao" routerLink="/after">Ir para o After</a>
+      </div>
+    </section>
+  }
+
   @if (vitrine(); as vitrine) {
     @if (vitrine.destaque; as destaque) {
       <app-destaque-do-dia [destaque]="destaque" [rotulo]="vitrine.rotulo" />
@@ -28,7 +42,7 @@
 
     @if (vitrine.famosos.length >= 2) {
       <h3 class="secao com-marca">{{ vitrine.tituloDosFamosos }}</h3>
-      <app-fileira-de-blocos [itens]="vitrine.famosos" destaque="dia" />
+      <app-fileira-de-blocos [itens]="vitrine.famosos" [destaque]="vitrine.destaqueDasFileiras" />
     }
 
     <!-- Os blocos principais, com artista famoso ou não (como o Casa Comigo): a lista vem das notícias. -->
@@ -78,10 +92,13 @@
     />
   }
 
-  <h3 class="secao com-marca">Bairros</h3>
-  @if (cartoes().length === 0) {
+  @if (acabouOCarnaval()) {
+    <!-- O carnaval acabou: o aviso do alto já diz, e a lista vazia dos bairros só repetiria. -->
+  } @else if (cartoes().length === 0) {
+    <h3 class="secao com-marca">Bairros</h3>
     <p class="vazio caixa-vazia">{{ mensagemVazia() }}</p>
   } @else {
+    <h3 class="secao com-marca">Bairros</h3>
     <!-- Os bairros juntos por zona, cada zona com a sua cor; a do lugar mais famoso vem primeiro. -->
     @for (grupo of zonas(); track grupo.zona) {
       <h4 class="zona-do-grupo" [attr.data-zona]="grupo.zona">{{ nomeDaZona(grupo.zona) }}</h4>

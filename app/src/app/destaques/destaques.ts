@@ -4,8 +4,9 @@ import { Router, RouterLink } from '@angular/router';
 import { AbasDoDia } from '../abas/abas-do-dia';
 import { Anuncio } from '../anuncios/anuncio';
 import { APARELHO } from '../aparelho/aparelho';
-import { Aba } from '../dados/agenda';
-import { NOMES_DAS_ZONAS } from '../dados/formato';
+import { Aba, diaIso, diaSeguinte } from '../dados/agenda';
+import { faseDoCarnaval } from '../dados/fase-do-carnaval';
+import { NOMES_DAS_ZONAS, diaNaFrase, formatarHora } from '../dados/formato';
 import { Bloco, Trajeto, Zona } from '../dados/tipos';
 import { CartaoDaFase } from '../fase-do-carnaval/cartao-da-fase';
 import { Favoritos } from '../favoritos/favoritos';
@@ -126,11 +127,37 @@ export class Destaques {
       // Só em Hoje: em Amanhã e na Geral, "agora" não quer dizer nada.
       proximos: aba === 'hoje' ? proximosDaVitrine(blocos, destaque, perto).map(mostrar) : [],
       lgbt: lgbtDaVitrine(blocos).map(mostrar),
-      // Em Hoje, todos são do mesmo dia: as fileiras dos megablocos e dos LGBTQIA+ destacam a hora; nas
-      // outras abas, o dia.
-      destaqueDasFileiras: aba === 'hoje' ? ('hora' as const) : ('dia' as const),
+      // Em Hoje e Amanhã, todos são do mesmo dia: as fileiras destacam a hora. Só na Geral, o dia.
+      destaqueDasFileiras: aba === 'geral' ? ('dia' as const) : ('hora' as const),
     };
   });
+
+  /**
+   * De noite, quando os blocos de hoje já acabaram, a vitrine de Hoje fica vazia: em vez dela, um aviso
+   * que diz quando vem o próximo e leva para lá (ou para o After). Nulo nas outras horas e abas.
+   */
+  protected readonly acabouHoje = computed(() => {
+    const agora = this.relogio.agora();
+    if (!agora || this.filtro.ativa() !== 'hoje' || this.cartoes().length === 0 || blocosDaVitrine('hoje', agora).length > 0) {
+      return null;
+    }
+    // Sem mais nenhum bloco pela frente, o aviso do alto já diz que o carnaval acabou.
+    const proximo = blocosDaVitrine('geral', agora)[0];
+    if (!proximo) {
+      return null;
+    }
+    if (proximo.data === diaIso(diaSeguinte(agora))) {
+      const quantos = blocosDaVitrine('amanha', agora).length;
+      return {
+        texto: `Amanhã tem ${quantos === 1 ? '1 bloco' : `${quantos} blocos`}, o primeiro às ${formatarHora(proximo.inicio)}.`,
+        aba: 'amanha' as const,
+      };
+    }
+    return { texto: `O próximo bloco é ${diaNaFrase(proximo.data)}, às ${formatarHora(proximo.inicio)}.`, aba: 'geral' as const };
+  });
+
+  /** Depois do último bloco do carnaval, o aviso do alto já diz que acabou: os bairros não aparecem. */
+  protected readonly acabouOCarnaval = computed(() => faseDoCarnaval(this.relogio.agora()) === 'depois');
 
   constructor() {
     if (this.porPerto()) {
@@ -189,6 +216,11 @@ export class Destaques {
 
   protected nomeDaZona(zona: Zona): string {
     return NOMES_DAS_ZONAS[zona];
+  }
+
+  /** Troca a aba do dia (o aviso de quando os blocos de hoje acabaram). */
+  protected verAba(aba: Aba): void {
+    this.filtro.escolher(aba);
   }
 
   /** Abre a aba Blocos só com os favoritos. */

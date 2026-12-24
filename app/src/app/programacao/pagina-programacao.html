@@ -92,8 +92,10 @@
       <div class="mensagem">
         <app-lista-da-programacao botao="por" [blocos]="achados()" [marcados]="minhas.bilhete().blocos" (tocou)="minhas.trocar($event)" />
       </div>
-    } @else {
+    } @else if (minhas.busca().trim()) {
       <p class="caixa-vazia">Não achei nenhum bloco com essa busca.</p>
+    } @else {
+      <p class="caixa-vazia">Não tem mais blocos pela frente.</p>
     }
   }
   @default {

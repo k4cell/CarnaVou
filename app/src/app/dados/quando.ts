@@ -30,7 +30,8 @@ export function quandoComeca(bloco: Bloco, agora: Date): QuandoComeca {
     return { texto: `Hoje às ${hora}`, rotulo: 'Hoje', hora, tipo: 'hoje' };
   }
   if (bloco.data === diaIso(diaSeguinte(agora))) {
-    return { texto: `Amanhã às ${hora}`, rotulo: 'Amanhã', hora, tipo: 'outro-dia' };
+    // No quadradinho, "Amanhã" não cabe: lá vai "Às 11h", e a aba Amanhã já diz o dia.
+    return { texto: `Amanhã às ${hora}`, rotulo: 'Às', hora, tipo: 'outro-dia' };
   }
   const { semana, dia, mes } = partesDaData(bloco.data);
   return { texto: `${semana} ${dia} ${mes} · ${hora}`, rotulo: `${semana} ${dia}`, hora, tipo: 'outro-dia' };

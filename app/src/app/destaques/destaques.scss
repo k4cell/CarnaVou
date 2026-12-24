@@ -136,3 +136,35 @@ app-explicacao-da-localizacao {
   position: fixed;
   z-index: 50;
 }
+
+// O aviso de quando os blocos de hoje acabaram: no mesmo jeito do aviso do alto (antes e depois do
+// carnaval), com a faixa roxa, e os botões embaixo.
+.acabou-hoje {
+  margin: 12px 0 4px;
+  padding: 12px 16px 16px 20px;
+  border-radius: var(--canto-do-cartao);
+  background: var(--cartao);
+  box-shadow: inset 6px 0 0 var(--roxo);
+
+  p {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  p + p {
+    margin-top: 6px;
+  }
+
+  .destaque-do-aviso {
+    color: var(--roxo-escuro);
+    font-size: var(--letra-nome);
+    font-weight: 800;
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+}

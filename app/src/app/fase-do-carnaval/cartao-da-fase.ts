@@ -1,14 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { diasAte, diasDoCarnaval, faseDoCarnaval } from '../dados/fase-do-carnaval';
-import { dataPorExtenso } from '../dados/formato';
+import { diaNaFrase } from '../dados/formato';
 import { Relogio } from '../relogio/relogio';
-
-/** "no sábado, 7 de fevereiro" ou "na sexta-feira, 13 de fevereiro", para o meio da frase. */
-function diaNaFrase(dia: string): string {
-  const texto = dataPorExtenso(dia).toLowerCase();
-  return `${/^(sábado|domingo)/.test(texto) ? 'no' : 'na'} ${texto}`;
-}
 
 /**
  * O aviso do alto das listas fora da época dos blocos. Antes do primeiro bloco: quantos dias faltam e

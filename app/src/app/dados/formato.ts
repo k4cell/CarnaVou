@@ -92,6 +92,12 @@ export function dataPorExtenso(iso: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/** "no sábado, 7 de fevereiro" ou "na sexta-feira, 13 de fevereiro", para o meio da frase. */
+export function diaNaFrase(dia: string): string {
+  const texto = dataPorExtenso(dia).toLowerCase();
+  return `${/^(sábado|domingo)/.test(texto) ? 'no' : 'na'} ${texto}`;
+}
+
 /**
  * As linhas do horário na página do bloco, só com as horas que a gente sabe: "Começa às 13h" e, embaixo,
  * "Desfile às 14h · termina às 18h". Rolando, "Começou às 13h"; depois, "Começou às 13h" e "Acabou às 18h".

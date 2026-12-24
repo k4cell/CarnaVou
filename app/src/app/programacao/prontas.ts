@@ -53,6 +53,24 @@ const PRONTAS_DE_2027: readonly ProgramacaoPronta[] = [
     blocos: ['bloco-da-lexa-31-01', 'academicos-do-baixo-augusta-31-01'],
   },
   {
+    id: 'sabado-de-carnaval-no-ibirapuera',
+    titulo: 'Sábado de carnaval no parque',
+    chamada: 'Lauana Prado e Agrada Gregos, no Ibirapuera',
+    blocos: ['carna-lau-06-02', 'agrada-gregos-06-02'],
+  },
+  {
+    id: 'sabado-de-carnaval-no-centro',
+    titulo: 'Sábado de carnaval no Centro',
+    chamada: 'Tarado Ni Você e MinhoQueens, na mesma avenida',
+    blocos: ['tarado-ni-voce-06-02', 'bloco-minhoqueens-06-02'],
+  },
+  {
+    id: 'domingo-de-carnaval-no-ibirapuera',
+    titulo: 'Domingo de carnaval no parque',
+    chamada: 'Michel Teló e Pocah, sem sair do Ibirapuera',
+    blocos: ['bloco-sertanejinho-do-telo-07-02', 'bloco-da-pocah-07-02'],
+  },
+  {
     id: 'segunda-na-laguna',
     titulo: 'Segunda na Laguna',
     chamada: 'Ne-Yo e Timbalada, na mesma rua',

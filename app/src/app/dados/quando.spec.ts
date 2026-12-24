@@ -46,7 +46,7 @@ describe('quandoComeca', () => {
   it('amanhã e nos outros dias: o dia e a hora', () => {
     expect(quandoComeca(bloco('2026-02-15', '10:00'), AGORA)).toEqual({
       texto: 'Amanhã às 10h',
-      rotulo: 'Amanhã',
+      rotulo: 'Às',
       hora: '10h',
       tipo: 'outro-dia',
     });

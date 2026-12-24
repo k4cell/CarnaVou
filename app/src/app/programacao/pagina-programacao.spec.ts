@@ -90,6 +90,14 @@ describe('PaginaProgramacao', () => {
     expect(tela.querySelector('.caixa-vazia')?.textContent).toContain('Não achei nenhum bloco');
   });
 
+  it('em Todos, depois do último bloco, diz que acabou, sem falar de busca', async () => {
+    const { tela, tocar, digitar } = await abrir('', new Date(2026, 1, 25, 12, 0));
+    await tocar('Todos');
+    expect(tela.querySelector('.caixa-vazia')?.textContent?.trim()).toBe('Não tem mais blocos pela frente.');
+    await digitar('.busca', 'xyzxyz');
+    expect(tela.querySelector('.caixa-vazia')?.textContent?.trim()).toBe('Não achei nenhum bloco com essa busca.');
+  });
+
   it('no bilhete, dá o nome, tira e manda no WhatsApp, e ela já está nas minhas', async () => {
     const { tela, tocar, digitar, linhas, abrirOBilhete } = await abrir();
     await tocar('Pôr na programação: Bloco da Pocah');
