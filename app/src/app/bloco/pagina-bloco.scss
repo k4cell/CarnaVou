@@ -5,11 +5,12 @@
   align-items: baseline;
   margin-top: 16px;
 
-  // O nome grande, em destaque: é a primeira coisa que se lê na página.
+  // O nome grande, na cor do cartão do bloco: é a primeira coisa que se lê na página.
   .titulo {
     margin: 0;
     font-size: 2rem;
     line-height: 1.15;
+    color: var(--cor-da-faixa-no-texto, var(--roxo-escuro));
   }
 }
 
@@ -18,29 +19,34 @@
   color: var(--texto-suave);
 }
 
-// As estações perto: cada uma num quadro, com o nome em destaque e, embaixo, a linha em marca-texto (na cor
-// dela, clarinha, para o texto escuro ler no sol) e a distância.
+// As estações perto, num quadro como o do horário: o título em destaque, dentro do quadro (o que todo mundo
+// pergunta antes de sair de casa), e cada estação com o nome e, embaixo, a linha em marca-texto (na cor dela,
+// forte, mas sem atrapalhar o texto escuro, para ler no sol) e a distância.
 .estacoes {
-  margin: 0;
+  margin: 16px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--cartao);
 
-  // Em destaque, como os outros títulos da página: o que todo mundo pergunta antes de sair de casa.
-  .secao {
-    margin: 16px 0 8px;
+  .titulo-das-estacoes {
+    margin: 0;
+    color: var(--roxo-escuro);
+    font-size: 1.1875rem;
+    font-weight: 800;
   }
 
   ul {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .estacao {
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: var(--cartao);
+    padding: 6px 0;
+
+    + .estacao {
+      border-top: 1px solid var(--borda);
+    }
   }
 
   .nome-da-estacao {
@@ -59,7 +65,8 @@
   .linha {
     padding: 1px 6px;
     border-radius: 4px;
-    background: color-mix(in srgb, var(--cor-da-linha) 50%, var(--cartao));
+    // A cor e a força vêm de marcaDaLinha: forte nas linhas claras, mais clarinha nas escuras.
+    background: color-mix(in srgb, var(--cor-da-linha) var(--forca-da-linha, 50%), var(--cartao));
     font-size: 0.9375rem;
     font-weight: 600;
   }
@@ -197,5 +204,21 @@
     background: var(--whatsapp);
     box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
     pointer-events: auto;
+  }
+}
+
+// "Ver no mapa" e "Copiar link" dividem a linha, lado a lado, mesmo com a letra grande do celular.
+.acoes-do-bloco {
+  flex-wrap: nowrap;
+
+  .ver-no-mapa,
+  app-copiar-link {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ver-no-mapa {
+    justify-content: center;
+    padding: 0 12px;
   }
 }

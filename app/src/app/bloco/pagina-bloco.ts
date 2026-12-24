@@ -20,6 +20,7 @@ import { enderecoCompleto } from '../divulgacao/endereco-do-site';
 import { LogoDoWhatsApp } from '../divulgacao/logo-do-whatsapp';
 import { tempoAPe, textoDaDistancia } from '../localizacao/distancia';
 import { Relogio } from '../relogio/relogio';
+import { marcaDaLinha } from './marca-da-linha';
 
 /** "A, B e C" */
 function juntarNomes(nomes: string[]): string {
@@ -134,7 +135,7 @@ export class PaginaBloco {
       atracoes: atracoesPorHorario(bloco.atracoes),
       estacoes: estacoesPertoDoBloco(bloco.id).map((estacao) => ({
         nome: estacao.nome,
-        linhas: estacao.linhas,
+        linhas: estacao.linhas.map((linha) => ({ nome: linha.nome, marca: marcaDaLinha(linha.nome, linha.cor) })),
         distancia: `${cerca}${textoDaDistancia(estacao.metros)}, ${tempoAPe(estacao.metros)}`,
       })),
     };

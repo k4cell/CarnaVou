@@ -147,12 +147,9 @@
       @if (distancia(); as perto) {
         <p class="distancia">{{ perto }}</p>
       }
-      <!-- Quem chega depois da saída do desfile não acha o bloco aqui; e o ponto pode não ser exato. -->
+      <!-- Quem chega depois da saída do desfile não acha o bloco aqui. -->
       @for (aviso of achado.desfiles; track aviso) {
         <p class="desfile-saiu">{{ aviso }}</p>
-      }
-      @if (achado.aproximado) {
-        <p class="aproximado">Ponto aproximado: o itinerário oficial não diz o bastante.</p>
       }
 
       <div class="acoes">

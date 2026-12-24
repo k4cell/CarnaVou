@@ -30,14 +30,14 @@
   <!-- As estações mais perto da concentração: o que todo mundo pergunta antes de sair de casa. -->
   @if (resumo()?.estacoes?.length) {
     <div class="estacoes">
-      <h3 class="secao">Metrô e trem perto</h3>
+      <h3 class="titulo-das-estacoes">Metrô e trem perto</h3>
       <ul>
         @for (estacao of resumo()?.estacoes; track estacao.nome) {
           <li class="estacao">
             <span class="nome-da-estacao">Estação {{ estacao.nome }}</span>
             <span class="linhas-e-distancia">
               @for (linha of estacao.linhas; track linha.nome) {
-                <span class="linha" [style.--cor-da-linha]="linha.cor">{{ linha.nome }}</span>
+                <span class="linha" [style.--cor-da-linha]="linha.marca.cor" [style.--forca-da-linha]="linha.marca.forca">{{ linha.nome }}</span>
               }
               <span class="distancia">{{ estacao.distancia }}</span>
             </span>
@@ -56,7 +56,7 @@
     </div>
   }
 
-  <div class="acoes-da-pagina">
+  <div class="acoes-da-pagina acoes-do-bloco">
     <!-- O bloco cancelado sai do mapa. -->
     @if (!bloco.cancelado) {
       <a class="botao-claro ver-no-mapa" routerLink="/mapa" [queryParams]="{ bloco: bloco.id }">
@@ -67,7 +67,7 @@
         Ver no mapa
       </a>
     }
-    <app-copiar-link [texto]="paraCompartilhar()" />
+    <app-copiar-link class="dividir" [texto]="paraCompartilhar()" />
   </div>
 
   <h3 class="secao">Atrações</h3>

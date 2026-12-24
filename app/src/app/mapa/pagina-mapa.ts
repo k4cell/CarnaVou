@@ -208,7 +208,6 @@ export class PaginaMapa {
       // O nome que vai para o Uber: o do bloco ou, num ponto de vários blocos, o do lugar.
       titulo: ponto.blocos.length === 1 ? primeiro.nome : ponto.local.nome,
       itinerario: itinerarioDoBloco(primeiro.id),
-      aproximado: ponto.trajetos.some((trajeto) => trajeto.aproximado),
       desfiles: avisosDoDesfile(ponto.blocos, this.relogio.agora()),
     };
   });

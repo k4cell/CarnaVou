@@ -400,9 +400,23 @@ a:focus-visible {
 // Uma cor de faixa para cada lugar, do rosa ao verde-mar (a ordem é a de FAIXAS, em consultas.ts).
 // Quem tem `data-faixa` passa a cor para tudo o que está dentro dele (`--cor-da-faixa`): o cartão
 // da lista, os banners da página do lugar e as atrações da página do bloco. A cor acompanha o lugar.
-@each $cor in (rosa, amarelo, verde, laranja, roxo, vermelho, azul, verde-mar) {
+// `--cor-da-faixa-no-texto` é a mesma cor para texto grande no fundo claro (o nome na página do bloco): as
+// cores fortes como são; o amarelo, o verde, o laranja e o verde-mar, misturados com o texto até dar para ler
+// (contraste de 4,2 ou mais; o texto grande pede 3).
+$faixa-no-texto: (
+  rosa: 100%,
+  amarelo: 50%,
+  verde: 50%,
+  laranja: 70%,
+  roxo: 100%,
+  vermelho: 100%,
+  azul: 100%,
+  verde-mar: 60%,
+);
+@each $cor, $quanto in $faixa-no-texto {
   [data-faixa='#{$cor}'] {
     --cor-da-faixa: var(--#{$cor});
+    --cor-da-faixa-no-texto: color-mix(in srgb, var(--#{$cor}) #{$quanto}, var(--texto));
   }
 }
 

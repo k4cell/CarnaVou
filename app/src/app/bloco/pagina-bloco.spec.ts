@@ -65,9 +65,10 @@ describe('PaginaBloco', () => {
         ['Estação República', 'Linha 3-Vermelha e Linha 4-Amarela', '120 m, uns 2 min a pé'],
         ['Estação Anhangabaú', 'Linha 3-Vermelha', '570 m, uns 10 min a pé'],
       ]);
-      // Cada linha grifada na cor dela, a mesma do mapa.
+      // Cada linha grifada na cor dela (a Linha 3, no vermelho Ferrari; veja marca-da-linha.ts).
       const linhas = Array.from(tela.querySelectorAll<HTMLElement>('.estacao:first-child .linha'));
-      expect(linhas.map((linha) => linha.style.getPropertyValue('--cor-da-linha'))).toEqual(['#D9001C', '#FFD500']);
+      expect(linhas.map((linha) => linha.style.getPropertyValue('--cor-da-linha'))).toEqual(['#d40000', '#FFD500']);
+      expect(linhas.map((linha) => linha.style.getPropertyValue('--forca-da-linha'))).toEqual(['60%', '70%']);
     });
 
     it('com o ponto aproximado, a distância é "cerca de" e a página avisa', async () => {
