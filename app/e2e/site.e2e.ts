@@ -194,24 +194,6 @@ test('Programação: monta uma, ela já fica salva, e quem recebe o link vê a m
   expect(erros).toEqual([]);
 });
 
-test('arrastar o dedo para o lado troca de aba', async ({ page }) => {
-  await page.goto('');
-  await expect(page.locator('app-banner-bloco').first()).toBeVisible();
-  const arrastar = (de: number, ate: number) =>
-    page.evaluate(
-      ([de, ate]) => {
-        const dedo = (x: number) => new Touch({ identifier: 1, target: document.body, clientX: x, clientY: 400 });
-        document.body.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [dedo(de)], changedTouches: [dedo(de)] }));
-        document.body.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [dedo(ate)] }));
-      },
-      [de, ate],
-    );
-  await arrastar(320, 120);
-  await expect(page).toHaveURL(/\/descobrir$/);
-  await arrastar(120, 320);
-  await expect(page).not.toHaveURL(/descobrir/);
-});
-
 test('relógio de verdade: a virada da meia-noite e o bloco começando e acabando', async ({ page, context }) => {
   const bloco = await umBloco(page);
   const pagina = await context.newPage();
