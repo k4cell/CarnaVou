@@ -526,3 +526,26 @@ $faixa-no-texto: (
     animation: none;
   }
 }
+
+// A prévia pronta da aba Blocos (veja app/previa/fatias.ts): a lista de agora, já montada, que aparece
+// antes de o app entrar. Ela fica no lugar da lista, que espera o relógio invisível.
+.com-previa {
+  visibility: visible;
+}
+
+// Ao arrastar entre as abas, a página anda para o lado com o dedo (menu/tela-que-desliza.ts): o que sai da
+// tela não pode abrir uma rolagem para o lado, nem alargar a página no celular. O corte fica no app, e não
+// no body: no body, ele passa para a janela, e o celular alarga a página mesmo assim.
+app-root {
+  overflow-x: clip;
+}
+
+// A cópia da aba que sai, ao trocar de aba arrastando: do tamanho da tela, por cima do cabeçalho e
+// embaixo do menu e dos avisos.
+.tela-que-sai {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}

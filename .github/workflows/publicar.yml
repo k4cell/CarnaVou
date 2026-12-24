@@ -73,8 +73,13 @@ jobs:
 
       # Para o teste no navegador, o site montado numa pasta (/CarnaVou/, a configuração github-pages do
       # angular.json), como no GitHub Pages: assim o teste também pega um caminho começando com "/".
+      # previa-da-lista.mjs: a prévia pronta da aba Blocos (as fatias da lista, que aparecem antes do app).
       - name: Montar o site para o teste no navegador
-        run: npx ng build --configuration production,github-pages
+        run: |
+          npx ng build --configuration production,github-pages
+          if [ -f ../scripts/publicar/previa-da-lista.mjs ]; then
+            node ../scripts/publicar/previa-da-lista.mjs dist/app/browser
+          fi
 
       # O teste no navegador: o site montado acima, num Chrome de verdade com a tela de um celular (o
       # mapa desenhando, sem internet, a localização e o relógio de verdade). Se falhar, nada vai para o ar.
@@ -104,6 +109,9 @@ jobs:
       - name: Montar o site para a Cloudflare
         run: |
           npx ng build --configuration production
+          if [ -f ../scripts/publicar/previa-da-lista.mjs ]; then
+            node ../scripts/publicar/previa-da-lista.mjs dist/app/browser
+          fi
           cp dist/app/browser/index.csr.html dist/app/browser/404.html
           if [ -f ../scripts/publicar/mapa-do-site.mjs ]; then
             node ../scripts/publicar/mapa-do-site.mjs dist/app/browser

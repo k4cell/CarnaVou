@@ -1,13 +1,13 @@
 {
   "name": "app",
-  "version": "0.53.3",
+  "version": "0.54.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "e2e": "ng build --configuration production,github-pages && playwright test"
+    "e2e": "ng build --configuration production,github-pages && node ../scripts/publicar/previa-da-lista.mjs dist/app/browser && playwright test"
   },
   "private": true,
   "packageManager": "npm@11.17.0",

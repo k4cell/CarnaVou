@@ -5,7 +5,8 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 
 import { ABAS_DO_MENU, Trilha, eAbaDoMenu, soOCaminho } from '../voltar/trilha';
-import { Toque, abaDoLado, arrastoEDeOutraCoisa, ladoDoArrasto } from './arrastar-entre-abas';
+import { Toque, abaDoLado, arrastoEDeOutraCoisa, eArrastoDeLado, ladoDoArrasto } from './arrastar-entre-abas';
+import { TelaQueDesliza } from './tela-que-desliza';
 
 /** Abrir um lugar ou um bloco por um link compartilhado cai na árvore do Descobrir. */
 const ABA_DE_QUEM_VEIO_DE_FORA = '/descobrir';
@@ -46,38 +47,74 @@ export class MenuInferior {
 
   constructor() {
     // Arrastar o dedo para o lado, numa aba, passa para a aba vizinha (menos no Mapa, onde arrastar
-    // move o mapa). Os ouvintes são passivos: não atrasam a rolagem da tela.
+    // move o mapa), e a tela acompanha o dedo (veja tela-que-desliza.ts). Os ouvintes são passivos: não
+    // atrasam a rolagem da tela.
     const documento = inject(DOCUMENT);
     const aoSair = inject(DestroyRef);
     afterNextRender(() => {
+      const janela = documento.defaultView;
+      const miolo = documento.querySelector<HTMLElement>('main');
+      const semAnimacao = () => janela?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+      const tela = miolo ? new TelaQueDesliza(miolo, semAnimacao) : null;
+      /** Numa aba que troca arrastando: a aba de agora. */
+      const abaQueArrasta = () => {
+        const caminho = soOCaminho(this.endereco());
+        return caminho !== '/mapa' && eAbaDoMenu(caminho) ? caminho : null;
+      };
       let inicio: Toque | null = null;
+      let acompanhando = false;
+      const toque = (dedo: Touch, evento: TouchEvent): Toque => ({ x: dedo.clientX, y: dedo.clientY, quando: evento.timeStamp });
       const comecar = (evento: TouchEvent) => {
         const [dedo] = Array.from(evento.touches);
-        inicio =
-          evento.touches.length === 1 && !arrastoEDeOutraCoisa(evento.target)
-            ? { x: dedo.clientX, y: dedo.clientY, quando: evento.timeStamp }
-            : null;
+        acompanhando = false;
+        inicio = evento.touches.length === 1 && !arrastoEDeOutraCoisa(evento.target) ? toque(dedo, evento) : null;
+      };
+      const mover = (evento: TouchEvent) => {
+        const [dedo] = Array.from(evento.touches);
+        const aba = abaQueArrasta();
+        if (!inicio || !dedo || !aba || evento.touches.length !== 1) {
+          return;
+        }
+        const agora = toque(dedo, evento);
+        acompanhando ||= eArrastoDeLado(inicio, agora);
+        if (acompanhando) {
+          const deslocamento = agora.x - inicio.x;
+          tela?.acompanhar(deslocamento, abaDoLado(ABAS_DO_MENU, aba, deslocamento < 0 ? 1 : -1) !== null);
+        }
       };
       const terminar = (evento: TouchEvent) => {
         const [dedo] = Array.from(evento.changedTouches);
         const comeco = inicio;
         inicio = null;
-        if (!comeco || !dedo) {
-          return;
-        }
-        const largura = documento.defaultView?.innerWidth ?? 0;
-        const lado = ladoDoArrasto(comeco, { x: dedo.clientX, y: dedo.clientY, quando: evento.timeStamp }, largura);
-        const caminho = soOCaminho(this.endereco());
-        const destino = lado !== 0 && caminho !== '/mapa' && eAbaDoMenu(caminho) ? abaDoLado(ABAS_DO_MENU, caminho, lado) : null;
-        if (destino) {
-          void this.router.navigateByUrl(destino);
+        acompanhando = false;
+        const aba = abaQueArrasta();
+        const lado = comeco && dedo && aba ? ladoDoArrasto(comeco, toque(dedo, evento), janela?.innerWidth ?? 0) : 0;
+        const destino = lado !== 0 && aba ? abaDoLado(ABAS_DO_MENU, aba, lado) : null;
+        if (lado !== 0 && destino) {
+          const navegar = () => this.router.navigateByUrl(destino);
+          if (tela) {
+            tela.trocar(lado, navegar);
+          } else {
+            void navegar();
+          }
+        } else {
+          tela?.voltar();
         }
       };
+      const cancelar = () => {
+        inicio = null;
+        acompanhando = false;
+        tela?.voltar();
+      };
       documento.addEventListener('touchstart', comecar, { passive: true });
+      documento.addEventListener('touchmove', mover, { passive: true });
       documento.addEventListener('touchend', terminar, { passive: true });
+      documento.addEventListener('touchcancel', cancelar, { passive: true });
       aoSair.onDestroy(() => {
         documento.removeEventListener('touchstart', comecar);
+        documento.removeEventListener('touchmove', mover);
         documento.removeEventListener('touchend', terminar);
+        documento.removeEventListener('touchcancel', cancelar);
       });
     });
   }

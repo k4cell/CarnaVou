@@ -9,7 +9,7 @@ import {
 } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+import { REMOVE_STYLES_ON_COMPONENT_DESTROY, provideClientHydration } from '@angular/platform-browser';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { TituloEDescricao } from './divulgacao/titulo-e-descricao';
@@ -35,6 +35,9 @@ export const appConfig: ApplicationConfig = {
     { provide: TitleStrategy, useClass: TituloEDescricao },
     // Na primeira abertura, a aba Blocos monta os cartões do alto primeiro e o resto em partes.
     { provide: LISTA_EM_PARTES, useValue: true },
+    // Os estilos de uma tela ficam depois que ela fecha: a cópia da aba que sai, ao trocar de aba
+    // arrastando (menu/tela-que-desliza.ts), continua com eles, e voltar à tela não os põe de novo.
+    { provide: REMOVE_STYLES_ON_COMPONENT_DESTROY, useValue: false },
     provideClientHydration(),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

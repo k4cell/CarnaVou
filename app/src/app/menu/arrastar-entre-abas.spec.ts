@@ -1,5 +1,5 @@
 import { ABAS_DO_MENU } from '../voltar/trilha';
-import { abaDoLado, arrastoEDeOutraCoisa, ladoDoArrasto } from './arrastar-entre-abas';
+import { abaDoLado, arrastoEDeOutraCoisa, eArrastoDeLado, ladoDoArrasto } from './arrastar-entre-abas';
 
 describe('arrastar entre as abas', () => {
   const de = (x: number, y = 300, quando = 0) => ({ x, y, quando });
@@ -9,12 +9,23 @@ describe('arrastar entre as abas', () => {
     expect(ladoDoArrasto(de(100), de(260, 290, 200), 400)).toBe(-1);
   });
 
-  it('não troca num arrasto curto, mais de pé que de lado, demorado ou que começa na borda', () => {
+  it('não troca num arrasto curto, mais de pé que de lado, demorado (sem levar a tela longe) ou que começa na borda', () => {
     expect(ladoDoArrasto(de(300), de(250, 300, 100), 400)).toBe(0);
     expect(ladoDoArrasto(de(300), de(180, 400, 200), 400)).toBe(0);
-    expect(ladoDoArrasto(de(300), de(100, 300, 1500), 400)).toBe(0);
+    expect(ladoDoArrasto(de(300), de(200, 300, 1500), 400)).toBe(0);
     expect(ladoDoArrasto(de(10), de(200, 300, 200), 400)).toBe(0);
     expect(ladoDoArrasto(de(390), de(200, 300, 200), 400)).toBe(0);
+  });
+
+  it('devagar, troca quando a pessoa leva a tela até 40% da largura', () => {
+    expect(ladoDoArrasto(de(300), de(140, 310, 1500), 400)).toBe(1);
+    expect(ladoDoArrasto(de(100), de(270, 300, 2000), 400)).toBe(-1);
+  });
+
+  it('a tela começa a acompanhar o dedo depois de 10 px para o lado, se ele vai mais de lado que de pé', () => {
+    expect(eArrastoDeLado(de(300), de(292, 300))).toBe(false);
+    expect(eArrastoDeLado(de(300), de(285, 304))).toBe(true);
+    expect(eArrastoDeLado(de(300), de(280, 320))).toBe(false);
   });
 
   it('acha a aba vizinha e para nas pontas do menu', () => {

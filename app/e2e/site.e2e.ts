@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { devices, expect, test, type Page } from '@playwright/test';
 
 /*
  * O site montado, num Chrome de verdade com a tela de um celular. Os testes não dependem dos blocos de
@@ -78,6 +78,37 @@ test('a aba Blocos abre com os cartões dos blocos', async ({ page }) => {
     )
     .toBeLessThanOrEqual(2);
   expect(erros).toEqual([]);
+});
+
+test('a prévia pronta: a lista de agora aparece antes do app, igual à que o app monta', async ({ page: abaDoBloco, browser }) => {
+  // Agora (antes do carnaval, a Geral) e no começo do primeiro bloco (com o "Rolando agora").
+  const bloco = await umBloco(abaDoBloco);
+  // Sem o service worker, que nas outras visitas entrega a página vazia (e aí não tem prévia).
+  const contexto = await browser.newContext({ ...devices['Pixel 7'], baseURL: test.info().project.use.baseURL, serviceWorkers: 'block' });
+  const page = await contexto.newPage();
+  const erros = anotarErros(page);
+  /** Os títulos das seções e os nomes dos blocos, em ordem. */
+  const lista = (onde: string) =>
+    page.$$eval(`${onde} h3.secao, ${onde} app-banner-bloco .nome`, (itens) =>
+      itens.map((item) => (item.tagName === 'H3' ? '## ' : '') + item.textContent?.trim()),
+    );
+  const hora = bloco.inicio.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  for (const busca of ['', `?hoje=${bloco.dia}T${hora}`]) {
+    // Sem o app (o main bloqueado), só a prévia.
+    await page.route(/main-[^/]*\.js$/, (rota) => rota.abort());
+    await page.goto(busca);
+    await expect(page.locator('.com-previa app-banner-bloco').first()).toBeVisible();
+    const previa = await lista('.com-previa');
+    await page.unroute(/main-[^/]*\.js$/);
+    // Com o app: ele troca a prévia pela lista dele, igual.
+    await page.goto(busca);
+    await expect(page.locator('.esperando-o-dia')).toHaveCount(0);
+    await expect(page.locator('.com-previa')).toHaveCount(0);
+    await expect.poll(() => lista('.conforme-o-dia')).toEqual(previa);
+  }
+  // O main bloqueado de propósito gera um erro de carregamento: os outros não podem existir.
+  expect(erros.filter((erro) => !/main-|Failed to load resource|ERR_FAILED/.test(erro))).toEqual([]);
+  await contexto.close();
 });
 
 test('um cartão abre a página do bloco, com os dados de evento, e a seta volta', async ({ page }) => {

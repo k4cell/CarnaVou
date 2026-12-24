@@ -10,6 +10,7 @@ import {
 import { NOME_DO_SITE } from './divulgacao/endereco-do-site';
 import { PaginaBlocos } from './lista-de-blocos/pagina-blocos';
 import { PaginaLocal } from './local/pagina-local';
+import { relogioNaFatia, soNaMontagem } from './previa/rota-da-previa';
 
 // Cada página tem o título e a descrição dela (data.descricao), que vão para o Google e para a
 // prévia do link (veja divulgacao/titulo-e-descricao.ts).
@@ -103,6 +104,8 @@ export const routes: Routes = [
     title: `Termos de uso · ${NOME_DO_SITE}`,
     data: { descricao: DESCRICOES.termos },
   },
+  // As fatias da prévia pronta da aba Blocos (veja previa/fatias.ts): só na montagem do site.
+  { path: 'previa/:momento', component: PaginaBlocos, canMatch: [soNaMontagem], resolve: { relogio: relogioNaFatia } },
   // Endereços que não existem (inclusive os antigos /amigos e /favoritos) voltam para o início.
   { path: '**', redirectTo: '' },
 ];
