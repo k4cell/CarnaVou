@@ -192,11 +192,15 @@ const NADA_NA_ABA: Record<Aba, string> = {
 
     // Nos botões redondos, o contorno de foco só aparece com o teclado (:focus-visible): depois de um
     // toque, o botão continua com o foco, e um :focus-within deixaria o contorno preso nele. No campo
-    // de busca, aparece sempre, porque ali o foco é a pessoa digitando.
+    // de busca, aparece sempre, porque ali o foco é a pessoa digitando. O contorno fica por dentro (a
+    // borda escura e uma sombra por dentro): por fora, a barra das abas, logo embaixo, cobria a parte de
+    // baixo dele. O contorno transparente aparece no modo de alto contraste, que apaga as sombras.
     .campo:focus-within,
     .redondo:focus-visible {
-      outline: 3px solid var(--texto);
-      outline-offset: 2px;
+      border-color: var(--texto);
+      box-shadow: inset 0 0 0 2px var(--texto);
+      outline: 2px solid transparent;
+      outline-offset: -2px;
     }
 
     svg {

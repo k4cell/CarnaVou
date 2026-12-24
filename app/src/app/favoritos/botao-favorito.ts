@@ -3,34 +3,26 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Bloco } from '../dados/tipos';
 import { Favoritos } from './favoritos';
 
-/**
- * A estrela que marca um bloco. Com `comTexto`, vira um botão com o nome, na página do bloco. Só a estrela
- * leva o nome do bloco para o leitor de tela; com texto, ele lê o que está escrito (o nome lido tem que
- * conter o que se vê).
- */
+/** A estrela que marca um bloco, nos cartões. Para o leitor de tela, ela leva o nome do bloco. */
 @Component({
   selector: 'app-botao-favorito',
   template: `
     <button
       type="button"
       class="favorito"
-      [class.botao-claro]="comTexto()"
       [class.marcado]="marcado()"
       [attr.aria-pressed]="marcado()"
-      [attr.aria-label]="comTexto() ? null : 'Favorito: ' + bloco().nome"
+      [attr.aria-label]="'Favorito: ' + bloco().nome"
       (click)="trocar()"
     >
       <!-- Estrela: Lucide (licença ISC). -->
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
       </svg>
-      @if (comTexto()) {
-        <span>{{ marcado() ? 'Nos favoritos' : 'Favoritar' }}</span>
-      }
     </button>
   `,
   styles: `
-    .favorito:not(.botao-claro) {
+    .favorito {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -56,8 +48,7 @@ import { Favoritos } from './favoritos';
       stroke: var(--texto);
     }
 
-    // Só a estrela sozinha, dentro do cartão: o botão com texto usa o foco do .botao-claro.
-    .favorito:not(.botao-claro):focus-visible {
+    .favorito:focus-visible {
       outline: 3px solid var(--roxo);
       outline-offset: -3px;
       border-radius: 8px;
@@ -67,7 +58,6 @@ import { Favoritos } from './favoritos';
 })
 export class BotaoFavorito {
   readonly bloco = input.required<Bloco>();
-  readonly comTexto = input(false);
 
   private readonly favoritos = inject(Favoritos);
 

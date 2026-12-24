@@ -5,14 +5,15 @@
   align-items: baseline;
   margin-top: 16px;
 
-  // Folga entre as linhas do nome, para as marcas não encostarem (veja .nome-marcado).
+  // O nome grande, em destaque: é a primeira coisa que se lê na página.
   .titulo {
     margin: 0;
-    line-height: 1.4;
+    font-size: 2rem;
+    line-height: 1.15;
   }
 }
 
-.itinerario {
+.aproximado {
   margin: 6px 0 0;
   color: var(--texto-suave);
 }
@@ -20,11 +21,11 @@
 // As estações perto: cada uma num quadro, com o nome em destaque e, embaixo, a linha em marca-texto (na cor
 // dela, clarinha, para o texto escuro ler no sol) e a distância.
 .estacoes {
-  margin: 14px 0 0;
+  margin: 0;
 
-  .rotulo {
-    margin: 0 0 6px;
-    font-weight: 700;
+  // Em destaque, como os outros títulos da página: o que todo mundo pergunta antes de sair de casa.
+  .secao {
+    margin: 16px 0 8px;
   }
 
   ul {

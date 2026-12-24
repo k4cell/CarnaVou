@@ -18,7 +18,6 @@ import { dadosDoEvento, textoDoScript } from '../divulgacao/dados-do-evento';
 import { textoParaCompartilhar } from '../divulgacao/descricoes';
 import { enderecoCompleto } from '../divulgacao/endereco-do-site';
 import { LogoDoWhatsApp } from '../divulgacao/logo-do-whatsapp';
-import { BotaoFavorito } from '../favoritos/botao-favorito';
 import { tempoAPe, textoDaDistancia } from '../localizacao/distancia';
 import { Relogio } from '../relogio/relogio';
 
@@ -46,7 +45,7 @@ function atracoesPorHorario(atracoes: Atracao[]): { hora: string; nomes: string 
 
 @Component({
   selector: 'app-pagina-bloco',
-  imports: [Anuncio, BotaoFavorito, CopiarLink, DadosAtualizados, LogoDoWhatsApp, RouterLink],
+  imports: [Anuncio, CopiarLink, DadosAtualizados, LogoDoWhatsApp, RouterLink],
   templateUrl: './pagina-bloco.html',
   styleUrl: './pagina-bloco.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -132,7 +131,6 @@ export class PaginaBloco {
     const cerca = aproximado ? 'cerca de ' : '';
     return {
       aproximado,
-      itinerario: itinerarioDoBloco(bloco.id),
       atracoes: atracoesPorHorario(bloco.atracoes),
       estacoes: estacoesPertoDoBloco(bloco.id).map((estacao) => ({
         nome: estacao.nome,

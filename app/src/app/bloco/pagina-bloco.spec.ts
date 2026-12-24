@@ -43,11 +43,10 @@ describe('PaginaBloco', () => {
     expect(tela.querySelector('a.ver-no-mapa')?.getAttribute('href')).toBe('/mapa?bloco=agrada-gregos');
   });
 
-  it('mostra o itinerário oficial do bloco', async () => {
+  it('o alto da página fica só com o nome, as estações e o horário: sem o itinerário e sem o Favoritar', async () => {
     const tela = await renderizar('ipiranga-sao-joao', 'tarado-ni-voce');
-    expect(tela.querySelector('.itinerario')?.textContent).toBe(
-      'Itinerário: Av. Ipiranga, Av. São Luiz, Av. Cel. Xavier de Toledo, Teatro Municipal',
-    );
+    expect(tela.textContent).not.toContain('Itinerário');
+    expect(tela.querySelector('app-botao-favorito')).toBeNull();
   });
 
   describe('as estações perto', () => {
@@ -61,7 +60,7 @@ describe('PaginaBloco', () => {
 
     it('mostra as estações mais perto da concentração, com as linhas e o tempo a pé', async () => {
       const tela = await renderizar('ipiranga-sao-joao', 'bloco-bahia-sampa');
-      expect(tela.querySelector('.estacoes .rotulo')?.textContent).toBe('Metrô e trem perto');
+      expect(tela.querySelector('.estacoes h3')?.textContent).toBe('Metrô e trem perto');
       expect(estacoesDe(tela)).toEqual([
         ['Estação República', 'Linha 3-Vermelha e Linha 4-Amarela', '120 m, uns 2 min a pé'],
         ['Estação Anhangabaú', 'Linha 3-Vermelha', '570 m, uns 10 min a pé'],

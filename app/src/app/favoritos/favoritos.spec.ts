@@ -54,11 +54,10 @@ describe('Favoritos', () => {
 describe('BotaoFavorito', () => {
   afterEach(() => localStorage.removeItem('carnavou.favoritos'));
 
-  async function montar(comTexto = false) {
+  async function montar() {
     await TestBed.configureTestingModule({ imports: [BotaoFavorito] }).compileComponents();
     const fixture = TestBed.createComponent(BotaoFavorito);
     fixture.componentRef.setInput('bloco', BLOCOS.find((bloco) => bloco.id === 'agrada-gregos'));
-    fixture.componentRef.setInput('comTexto', comTexto);
     await fixture.whenStable();
     const botao = (fixture.nativeElement as HTMLElement).querySelector('button')!;
     return { fixture, botao };
@@ -71,13 +70,5 @@ describe('BotaoFavorito', () => {
     botao.click();
     await fixture.whenStable();
     expect(botao.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('com texto, diz se o bloco está nos favoritos', async () => {
-    const { fixture, botao } = await montar(true);
-    expect(botao.textContent).toContain('Favoritar');
-    botao.click();
-    await fixture.whenStable();
-    expect(botao.textContent).toContain('Nos favoritos');
   });
 });

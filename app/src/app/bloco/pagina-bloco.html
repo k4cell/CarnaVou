@@ -14,7 +14,7 @@
   }
   <!-- O nome e, ao lado (ou embaixo, se não couber), o aviso de que o bloco está rolando. -->
   <div class="linha-do-nome">
-    <h2 class="titulo"><span class="nome-marcado">{{ bloco.nome }}</span></h2>
+    <h2 class="titulo">{{ bloco.nome }}</h2>
     @if (situacao() === 'agora') {
       <span class="rolando">Rolando agora</span>
     }
@@ -23,17 +23,14 @@
   @if (desfileSaiu(); as hora) {
     <p class="desfile-saiu">O desfile saiu às {{ hora }}: o bloco pode não estar mais na concentração.</p>
   }
-  @if (resumo()?.itinerario; as itinerario) {
-    <p class="itinerario">Itinerário: {{ itinerario }}</p>
-  }
   @if (resumo()?.aproximado) {
-    <p class="itinerario">No mapa, o ponto da concentração é aproximado.</p>
+    <p class="aproximado">No mapa, o ponto da concentração é aproximado.</p>
   }
 
   <!-- As estações mais perto da concentração: o que todo mundo pergunta antes de sair de casa. -->
   @if (resumo()?.estacoes?.length) {
     <div class="estacoes">
-      <p class="rotulo">Metrô e trem perto</p>
+      <h3 class="secao">Metrô e trem perto</h3>
       <ul>
         @for (estacao of resumo()?.estacoes; track estacao.nome) {
           <li class="estacao">
@@ -71,7 +68,6 @@
       </a>
     }
     <app-copiar-link [texto]="paraCompartilhar()" />
-    <app-botao-favorito [bloco]="bloco" [comTexto]="true" />
   </div>
 
   <h3 class="secao">Atrações</h3>
