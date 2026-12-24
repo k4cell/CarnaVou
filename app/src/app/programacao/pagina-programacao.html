@@ -28,17 +28,43 @@
   @case ('minhas') {
     @for (salva of salvas(); track salva.id) {
       <section class="mensagem salva">
-        <p class="nome-da-programacao">{{ salva.nome }}</p>
+        <!-- O nome e o lápis, que troca o nome ali mesmo. -->
+        <div class="nome-e-lapis">
+          @if (renomeando() === salva.id) {
+            <input
+              #campoDoNome
+              class="nome-editando"
+              type="text"
+              aria-label="Nome da programação"
+              autocomplete="off"
+              enterkeyhint="done"
+              [maxLength]="tamanhoDoNome"
+              [value]="salva.nome"
+              (keydown.enter)="terminarONome(salva.id, $event)"
+              (keydown.escape)="cancelarONome(salva.id)"
+              (blur)="terminarONome(salva.id, $event)"
+            />
+          } @else {
+            <p class="nome-da-programacao">{{ salva.nome }}</p>
+            <button type="button" class="lapis" [id]="'lapis-' + salva.id" [attr.aria-label]="'Trocar o nome: ' + salva.nome" (click)="comecarONome(salva.id)">
+              <!-- Lápis: Lucide (licença ISC). -->
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+                <path d="m15 5 4 4" />
+              </svg>
+            </button>
+          }
+        </div>
         <app-lista-da-programacao [blocos]="salva.blocos" [comHora]="true" />
         <div class="acoes">
           <a class="botao whatsapp" [href]="salva.whatsApp" target="_blank" rel="noopener">
             <app-logo-do-whatsapp />
             Mandar
           </a>
-          <button type="button" class="botao" [attr.aria-label]="'Mudar: ' + salva.nome" (click)="mudar(salva.id)">Mudar</button>
+          <button type="button" class="botao mudar" [attr.aria-label]="'Mudar: ' + salva.nome" (click)="mudar(salva.id)">Mudar</button>
           <button
             type="button"
-            class="botao"
+            class="botao apagar"
             [class.confirmar]="apagando() === salva.id"
             [attr.aria-label]="(apagando() === salva.id ? 'Confirmar e apagar: ' : 'Apagar: ') + salva.nome"
             (click)="apagar(salva.id)"
@@ -48,7 +74,7 @@
         </div>
       </section>
     } @empty {
-      <p class="caixa-vazia">Nenhuma programação salva. Toque no <strong>+</strong> dos blocos em Em alta ou em Todos para montar a sua.</p>
+      <p class="caixa-vazia">Nenhuma programação ainda. Toque no <strong>+</strong> dos blocos em Em alta ou em Todos para montar a sua.</p>
     }
   }
   @case ('todos') {
@@ -123,5 +149,5 @@
 }
 
 @if (bilheteAberto()) {
-  <app-bilhete (fechar)="fecharOBilhete()" (salvou)="salvou()" />
+  <app-bilhete (fechar)="fecharOBilhete()" (verNasMinhas)="verNasMinhas()" />
 }

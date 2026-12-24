@@ -9,7 +9,7 @@ const CHAVE = 'carnavou.programacoes';
 const NOME_PADRAO = 'Minha programação';
 
 export interface Programacao {
-  /** Zero enquanto a programação ainda não foi salva. */
+  /** Zero enquanto a programação não tem nenhum bloco (e por isso ainda não está nas minhas). */
   id: number;
   nome: string;
   /** Os ids dos blocos. */
@@ -39,8 +39,10 @@ function conferir(guardada: unknown): Programacao | null {
 }
 
 /**
- * As programações de quem usa: a que está sendo montada (o bilhete) e as salvas. Ficam só neste aparelho,
- * como os favoritos, e só são lidas depois da primeira pintura (`iniciar`).
+ * As programações de quem usa: as salvas e, entre elas, a que está sendo montada (o bilhete). A que está
+ * sendo montada se salva sozinha: entra nas minhas no primeiro bloco, e cada bloco que entra ou sai (e o
+ * nome) já fica guardado. Ficam só neste aparelho, como os favoritos, e só são lidas depois da primeira
+ * pintura (`iniciar`).
  */
 @Injectable({ providedIn: 'root' })
 export class MinhasProgramacoes {
@@ -66,7 +68,6 @@ export class MinhasProgramacoes {
     this.iniciada = true;
     try {
       const guardado = JSON.parse(this.janela?.localStorage.getItem(CHAVE) ?? '{}') as Record<string, unknown> | null;
-      this.noBilhete.set(conferir(guardado?.['bilhete']) ?? NOVA);
       const salvas = guardado?.['salvas'];
       this.guardadas.set(
         (Array.isArray(salvas) ? salvas : []).flatMap((salva) => {
@@ -74,6 +75,12 @@ export class MinhasProgramacoes {
           return programacao && programacao.id > 0 && programacao.blocos.length > 0 ? [programacao] : [];
         }),
       );
+      // O bilhete guardado entra nas minhas (ou atualiza a que estava sendo mudada), como se tivesse
+      // acabado de mudar. Sem bloco, não tem o que salvar.
+      const bilhete = conferir(guardado?.['bilhete']);
+      if (bilhete && bilhete.blocos.length > 0) {
+        this.mudarOBilhete(() => bilhete);
+      }
     } catch {
       // Sem acesso ao que fica guardado (navegação privada, por exemplo), vale só enquanto o app está aberto.
     }
@@ -95,25 +102,23 @@ export class MinhasProgramacoes {
     this.mudarOBilhete((bilhete) => ({ ...bilhete, nome: nome.slice(0, TAMANHO_DO_NOME) }));
   }
 
-  /** Esvazia o bilhete. A programação salva que estava sendo mudada continua como era. */
-  limpar(): void {
-    this.mudarOBilhete(() => NOVA);
-  }
-
-  /** Salva o bilhete (uma nova ou por cima da que estava sendo mudada) e o deixa vazio, para a próxima. */
-  salvar(): void {
-    const { id, nome, blocos } = this.noBilhete();
-    if (blocos.length === 0) {
+  /** Troca o nome de uma salva (o lápis, nas minhas). Sem nome, fica o que era. */
+  renomear(id: number, nome: string): void {
+    const novo = nome.trim().slice(0, TAMANHO_DO_NOME);
+    if (!novo) {
       return;
     }
-    const salva = this.guardadas().some((outra) => outra.id === id);
-    if (salva) {
-      const comNome = nome.trim() || this.nomeLivre();
-      this.guardadas.update((salvas) => salvas.map((outra) => (outra.id === id ? { id, nome: comNome, blocos } : outra)));
-    } else {
-      this.acrescentar(nome, blocos);
+    this.guardadas.update((salvas) => salvas.map((salva) => (salva.id === id ? { ...salva, nome: novo } : salva)));
+    if (this.noBilhete().id === id) {
+      this.noBilhete.update((bilhete) => ({ ...bilhete, nome: novo }));
     }
-    this.limpar();
+    this.gravar();
+  }
+
+  /** Começa uma programação nova. A que estava sendo montada continua nas minhas, como estava. */
+  nova(): void {
+    this.noBilhete.set(NOVA);
+    this.gravar();
   }
 
   /** Guarda uma programação pronta, como a que chegou por um link. */
@@ -122,14 +127,13 @@ export class MinhasProgramacoes {
     this.gravar();
   }
 
-  /** Leva uma salva para o bilhete, para mudar. O que estava no bilhete é salvo antes, para não se perder. */
+  /** Leva uma salva para o bilhete, para mudar. A que estava no bilhete já está salva. */
   mudar(id: number): void {
     const salva = this.guardadas().find((outra) => outra.id === id);
-    if (!salva || this.noBilhete().id === id) {
-      return;
+    if (salva) {
+      this.noBilhete.set(salva);
+      this.gravar();
     }
-    this.salvar();
-    this.mudarOBilhete(() => salva);
   }
 
   apagar(id: number): void {
@@ -140,10 +144,12 @@ export class MinhasProgramacoes {
     this.gravar();
   }
 
-  private acrescentar(nome: string, blocos: string[]): void {
+  /** Põe uma programação nova nas minhas (a mais nova vem primeiro) e diz qual ficou. */
+  private acrescentar(nome: string, blocos: string[]): Programacao {
     const id = Math.max(0, ...this.guardadas().map((salva) => salva.id)) + 1;
-    // A mais nova vem primeiro.
-    this.guardadas.update((salvas) => [{ id, nome: nome.trim() || this.nomeLivre(), blocos: [...blocos] }, ...salvas]);
+    const nova = { id, nome: nome.trim() || this.nomeLivre(), blocos: [...blocos] };
+    this.guardadas.update((salvas) => [nova, ...salvas]);
+    return nova;
   }
 
   /** "Minha programação", "Minha programação 2"… */
@@ -156,8 +162,22 @@ export class MinhasProgramacoes {
     return nome;
   }
 
+  /**
+   * Muda o bilhete e já salva: no primeiro bloco ele entra nas minhas, com um nome; depois, cada mudança vai
+   * para a salva dele. Sem nenhum bloco, não tem programação, e ela sai das minhas.
+   */
   private mudarOBilhete(mudanca: (bilhete: Programacao) => Programacao): void {
-    this.noBilhete.update(mudanca);
+    const bilhete = mudanca(this.noBilhete());
+    if (bilhete.blocos.length === 0) {
+      this.guardadas.update((salvas) => salvas.filter((salva) => salva.id !== bilhete.id));
+      this.noBilhete.set(NOVA);
+    } else if (bilhete.id > 0 && this.guardadas().some((salva) => salva.id === bilhete.id)) {
+      this.noBilhete.set(bilhete);
+      const salva = { ...bilhete, nome: bilhete.nome.trim() || NOME_PADRAO };
+      this.guardadas.update((salvas) => salvas.map((outra) => (outra.id === bilhete.id ? salva : outra)));
+    } else {
+      this.noBilhete.set(this.acrescentar(bilhete.nome, bilhete.blocos));
+    }
     this.gravar();
   }
 

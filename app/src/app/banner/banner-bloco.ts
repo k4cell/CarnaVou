@@ -19,7 +19,7 @@ import { horarioDoCartao } from '../dados/formato';
 import { Bloco } from '../dados/tipos';
 import { BotaoFavorito } from '../favoritos/botao-favorito';
 import { Relogio } from '../relogio/relogio';
-import { ARTISTAS_NO_CARTAO, CorDosArtistas, artistasDoCartao, caberEmDuasLinhas } from './artistas-no-cartao';
+import { ARTISTAS_NO_CARTAO, artistasDoCartao, caberEmDuasLinhas } from './artistas-no-cartao';
 import { DataDoDia } from './data-do-dia';
 
 @Component({
@@ -35,8 +35,6 @@ export class BannerBloco {
   readonly mostrarLugar = input(false);
   /** Num cartão com os blocos de um dia, a data fica no cartão, e não em cada bloco. */
   readonly mostrarData = input(true);
-  /** A cor das etiquetas dos artistas: a tela passa uma diferente para cada bloco (veja coresDosArtistas). */
-  readonly corDosArtistas = input<CorDosArtistas>('roxo');
 
   private readonly caixaDosArtistas = viewChild<ElementRef<HTMLElement>>('artistas');
 

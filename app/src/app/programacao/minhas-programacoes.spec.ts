@@ -16,26 +16,25 @@ describe('MinhasProgramacoes', () => {
     return minhas;
   }
 
-  it('põe e tira blocos do bilhete, que continua lá quando o app abre de novo', () => {
+  it('a que está sendo montada já entra nas minhas no primeiro bloco, e cada mudança fica salva', () => {
     let minhas = abrirDeNovo();
     minhas.trocar('agrada-gregos');
+    expect(minhas.salvas()).toEqual([{ id: 1, nome: 'Minha programação', blocos: ['agrada-gregos'] }]);
     minhas.trocar('baianasystem');
     minhas.trocar('agrada-gregos');
     minhas.darNome('Pós');
     expect(minhas.tem('agrada-gregos')).toBe(false);
     minhas = abrirDeNovo();
-    expect(minhas.bilhete()).toEqual({ id: 0, nome: 'Pós', blocos: ['baianasystem'] });
+    expect(minhas.bilhete()).toEqual({ id: 1, nome: 'Pós', blocos: ['baianasystem'] });
+    expect(minhas.salvas()).toEqual([{ id: 1, nome: 'Pós', blocos: ['baianasystem'] }]);
   });
 
-  it('salva, esvazia o bilhete e dá um nome para quem não deu', () => {
+  it('sem nome, ganha um que ainda não existe; "Nova" começa outra e deixa a anterior como estava', () => {
     let minhas = abrirDeNovo();
-    minhas.salvar();
-    expect(minhas.salvas()).toEqual([]);
-    for (const id of ['agrada-gregos', 'baianasystem']) {
-      minhas.trocar(id);
-      minhas.salvar();
-    }
+    minhas.trocar('agrada-gregos');
+    minhas.nova();
     expect(minhas.bilhete().blocos).toEqual([]);
+    minhas.trocar('baianasystem');
     minhas = abrirDeNovo();
     expect(minhas.salvas()).toEqual([
       { id: 2, nome: 'Minha programação 2', blocos: ['baianasystem'] },
@@ -43,27 +42,40 @@ describe('MinhasProgramacoes', () => {
     ]);
   });
 
-  it('muda uma salva sem criar outra, e limpar o bilhete não mexe nela', () => {
+  it('tirar o último bloco tira a programação das minhas', () => {
+    const minhas = abrirDeNovo();
+    minhas.trocar('agrada-gregos');
+    minhas.trocar('agrada-gregos');
+    expect(minhas.salvas()).toEqual([]);
+    expect(minhas.bilhete()).toEqual({ id: 0, nome: '', blocos: [] });
+  });
+
+  it('muda uma salva sem criar outra', () => {
     const minhas = abrirDeNovo();
     minhas.guardar('Sábado', ['agrada-gregos']);
-    minhas.mudar(1);
-    minhas.trocar('baianasystem');
-    minhas.limpar();
-    expect(minhas.salvas()).toEqual([{ id: 1, nome: 'Sábado', blocos: ['agrada-gregos'] }]);
     minhas.mudar(1);
     minhas.trocar('baianasystem');
     minhas.darNome('Sábado e pós');
-    minhas.salvar();
     expect(minhas.salvas()).toEqual([{ id: 1, nome: 'Sábado e pós', blocos: ['agrada-gregos', 'baianasystem'] }]);
   });
 
-  it('mudar uma salva não perde o que estava no bilhete', () => {
-    const minhas = abrirDeNovo();
+  it('o lápis troca o nome; sem nome, fica o que era', () => {
+    let minhas = abrirDeNovo();
     minhas.guardar('Sábado', ['agrada-gregos']);
-    minhas.trocar('baianasystem');
     minhas.mudar(1);
-    expect(minhas.bilhete().nome).toBe('Sábado');
-    expect(minhas.salvas().map(({ blocos }) => blocos)).toEqual([['baianasystem'], ['agrada-gregos']]);
+    minhas.renomear(1, '  ');
+    minhas.renomear(1, ' Sabadão ');
+    expect(minhas.bilhete().nome).toBe('Sabadão');
+    minhas = abrirDeNovo();
+    expect(minhas.salvas()).toEqual([{ id: 1, nome: 'Sabadão', blocos: ['agrada-gregos'] }]);
+  });
+
+  it('o bilhete que ficou guardado de antes, sem salvar, entra nas minhas ao abrir', () => {
+    localStorage.setItem(CHAVE, JSON.stringify({ bilhete: { id: 0, nome: '', blocos: ['baianasystem'] }, salvas: [{ id: 1, nome: 'Sábado', blocos: ['agrada-gregos'] }] }));
+    expect(abrirDeNovo().salvas()).toEqual([
+      { id: 2, nome: 'Minha programação', blocos: ['baianasystem'] },
+      { id: 1, nome: 'Sábado', blocos: ['agrada-gregos'] },
+    ]);
   });
 
   it('apaga uma salva e, se ela estava no bilhete, esvazia ele', () => {

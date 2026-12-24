@@ -8,7 +8,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
 
 /**
  * O bilhete: a programação que está sendo montada, numa folha que sobe do pé da tela. Aqui a pessoa dá o
- * nome, tira o que não quer, salva e manda no grupo.
+ * nome, tira o que não quer e manda no grupo. Não tem botão de salvar: ela já está nas minhas.
  */
 @Component({
   selector: 'app-bilhete',
@@ -17,11 +17,12 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
     <div class="folha">
       <div class="alto">
         <h2 id="titulo-do-bilhete">Sua programação</h2>
-        <button type="button" class="limpar" (click)="limpar()">Limpar</button>
+        <button type="button" class="nova" aria-label="Nova programação" (click)="comecarOutra()">Nova</button>
         <button #botaoDeFechar type="button" class="fechar" aria-label="Fechar" (click)="fechar.emit()">
           <span aria-hidden="true">×</span>
         </button>
       </div>
+      <p class="salva-sozinha">Fica salva sozinha em Minhas.</p>
       <input
         class="nome"
         type="text"
@@ -41,7 +42,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
         (tocou)="tirar($event)"
       />
       <div class="acoes">
-        <button type="button" class="botao botao-principal" (click)="salvar()">Salvar</button>
+        <button type="button" class="botao botao-principal" (click)="verNasMinhas.emit()">Ver nas minhas</button>
         <a class="botao whatsapp" [href]="whatsApp()" target="_blank" rel="noopener">
           <app-logo-do-whatsapp />
           Mandar no WhatsApp
@@ -85,7 +86,7 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
       }
     }
 
-    .limpar,
+    .nova,
     .fechar {
       min-width: 44px;
       min-height: 44px;
@@ -110,11 +111,17 @@ import { TAMANHO_DO_NOME, whatsAppDaProgramacao } from './programacao';
       line-height: 1;
     }
 
+    .salva-sozinha {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: 0.875rem;
+    }
+
     // 16px de letra: com menos, o iPhone aproxima a tela ao tocar no campo.
     .nome {
       flex: none;
       min-height: 44px;
-      margin: 4px 0 12px;
+      margin: 8px 0 12px;
       padding: 0 14px;
       border: 1px solid var(--borda);
       border-radius: 10px;
@@ -183,7 +190,7 @@ export class Bilhete {
   protected readonly tamanhoDoNome = TAMANHO_DO_NOME;
 
   readonly fechar = output<void>();
-  readonly salvou = output<void>();
+  readonly verNasMinhas = output<void>();
 
   protected readonly whatsApp = computed(() =>
     whatsAppDaProgramacao(this.minhas.bilhete().nome.trim(), this.minhas.blocosDoBilhete(), this.relogio.agora()),
@@ -208,14 +215,10 @@ export class Bilhete {
     }
   }
 
-  protected limpar(): void {
-    this.minhas.limpar();
+  /** A que estava sendo montada fica nas minhas; o próximo "+" começa outra. */
+  protected comecarOutra(): void {
+    this.minhas.nova();
     this.fechar.emit();
-  }
-
-  protected salvar(): void {
-    this.minhas.salvar();
-    this.salvou.emit();
   }
 
   protected tocouFora(evento: Event): void {

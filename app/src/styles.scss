@@ -384,6 +384,19 @@ a:focus-visible {
   margin-top: 8px;
 }
 
+// O nome do bloco marcado com a cor do cartão, como um marca-texto (nos cartões e na página do bloco), em
+// todo bloco, com artista ou sem. Cada linha do nome ganha a sua marca, e quem usa dá folga entre as linhas
+// (line-height de 1.4) para uma não encostar na outra. A marca sai 6px para a esquerda, como as etiquetas
+// dos artistas: o texto do nome começa na mesma linha que o resto.
+.nome-marcado {
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cor-da-faixa, var(--roxo)) 20%, var(--cartao));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 // Uma cor de faixa para cada lugar, do rosa ao verde-mar (a ordem é a de FAIXAS, em consultas.ts).
 // Quem tem `data-faixa` passa a cor para tudo o que está dentro dele (`--cor-da-faixa`): o cartão
 // da lista, os banners da página do lugar e as atrações da página do bloco. A cor acompanha o lugar.

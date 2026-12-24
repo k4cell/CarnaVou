@@ -14,7 +14,7 @@
   }
   <!-- O nome e, ao lado (ou embaixo, se não couber), o aviso de que o bloco está rolando. -->
   <div class="linha-do-nome">
-    <h2 class="titulo">{{ bloco.nome }}</h2>
+    <h2 class="titulo"><span class="nome-marcado">{{ bloco.nome }}</span></h2>
     @if (situacao() === 'agora') {
       <span class="rolando">Rolando agora</span>
     }

@@ -25,6 +25,7 @@ import {
   destaqueDaVitrine,
   famososDaVitrine,
   lgbtDaVitrine,
+  megablocosDaVitrine,
   lugaresPorZona,
   naVitrine,
   proximosDaVitrine,
@@ -34,7 +35,7 @@ const DIA_DA_ABA: Record<Aba, string> = { hoje: 'de hoje', amanha: 'de amanhã',
 
 /**
  * O Descobrir: a vitrine para quem ainda não decidiu aonde ir. A aba Blocos é a lista por horário;
- * aqui vêm o destaque, os mais famosos, o que está rolando e começando, os blocos LGBTQIA+ e,
+ * aqui vêm o destaque, os mais famosos, os megablocos, o que está rolando e começando, os blocos LGBTQIA+ e,
  * embaixo, os bairros juntos por zona (cada um abre a página dele). Tudo segue a aba Hoje / Amanhã / Geral.
  *
  * Em Hoje, "Perto de mim" põe o que está rolando e começando do mais perto para o mais longe, com a
@@ -101,7 +102,7 @@ export class Destaques {
   /** Ainda não se sabe o dia de hoje (a página pronta, antes do relógio entrar). */
   protected readonly esperandoODia = computed(() => this.relogio.agora() === null);
 
-  /** O destaque, os mais famosos, o que está rolando e os LGBTQIA+ da aba. Nulo enquanto não se sabe o dia (na página pronta). */
+  /** O destaque, os mais famosos, os megablocos, o que está rolando e os LGBTQIA+ da aba. Nulo enquanto não se sabe o dia (na página pronta). */
   protected readonly vitrine = computed(() => {
     const agora = this.relogio.agora();
     if (!agora) {
@@ -120,11 +121,14 @@ export class Destaques {
         aba === 'hoje' && noDestaque?.quando.tipo === 'agora' ? 'Destaque do momento' : `Destaque ${DIA_DA_ABA[aba]}`,
       famosos: famososDaVitrine(blocos, destaque).map(mostrar),
       tituloDosFamosos: `Os mais famosos ${DIA_DA_ABA[aba]}`,
+      megablocos: megablocosDaVitrine(blocos).map(mostrar),
+      tituloDosMegablocos: `Os megablocos ${DIA_DA_ABA[aba]}`,
       // Só em Hoje: em Amanhã e na Geral, "agora" não quer dizer nada.
       proximos: aba === 'hoje' ? proximosDaVitrine(blocos, destaque, perto).map(mostrar) : [],
       lgbt: lgbtDaVitrine(blocos).map(mostrar),
-      // Em Hoje, todos são do mesmo dia: a fileira dos LGBTQIA+ destaca a hora; nas outras abas, o dia.
-      destaqueDoLgbt: aba === 'hoje' ? ('hora' as const) : ('dia' as const),
+      // Em Hoje, todos são do mesmo dia: as fileiras dos megablocos e dos LGBTQIA+ destacam a hora; nas
+      // outras abas, o dia.
+      destaqueDasFileiras: aba === 'hoje' ? ('hora' as const) : ('dia' as const),
     };
   });
 

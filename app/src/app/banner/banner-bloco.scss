@@ -39,41 +39,41 @@ app-data-do-dia {
 .nome {
   min-width: 0;
   font-size: 1.25rem;
-  line-height: 1.2;
+  // Folga entre as linhas, para a marca de uma linha do nome não encostar na da outra.
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
-// Quem toca é o que mais chama para o bloco: cada artista numa etiqueta, em negrito, sobre a cor do
-// bloco bem clarinha (cada bloco tem a sua, em rodízio). No máximo duas linhas (artistas-no-cartao.ts).
+// Quem toca é o que mais chama para o bloco: cada artista numa etiqueta, em negrito, sempre no mesmo
+// padrão, com o degradê do Instagram (é lá que os artistas estão). No máximo duas linhas
+// (artistas-no-cartao.ts). As etiquetas saem 6px para a esquerda, alinhadas com a marca do nome.
 .atracoes {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  margin-left: -6px;
   // Duas linhas de etiquetas, no máximo, mesmo antes de o navegador medir (cada etiqueta tem uma linha
   // de texto e 1px em cima e embaixo; entre as linhas, 4px).
   max-height: calc(2lh + 8px);
   overflow: hidden;
-  --cor-dos-artistas: var(--roxo);
-
-  &[data-cor='azul'] {
-    --cor-dos-artistas: var(--azul);
-  }
-
-  &[data-cor='laranja'] {
-    --cor-dos-artistas: var(--laranja);
-  }
-
-  &[data-cor='rosa'] {
-    --cor-dos-artistas: var(--rosa);
-  }
 }
 
+// O amarelo e o laranja do Instagram não aguentam texto branco: ficam só na pontinha da esquerda, antes
+// do texto; embaixo das letras vão o rosa, o roxo e o azul.
 .artista {
   max-width: 100%;
   overflow: hidden;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--cor-dos-artistas) 12%, transparent);
+  background: linear-gradient(
+    90deg,
+    var(--instagram-amarelo) 0,
+    var(--instagram-laranja) 2px,
+    var(--instagram-rosa) 6px,
+    var(--instagram-roxo) 70%,
+    var(--instagram-azul)
+  );
+  color: var(--cartao);
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -87,6 +87,7 @@ app-data-do-dia {
     display: none;
     padding: 1px 2px;
     background: none;
+    color: var(--texto);
 
     &.visivel {
       display: block;

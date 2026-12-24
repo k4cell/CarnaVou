@@ -5,8 +5,10 @@
   align-items: baseline;
   margin-top: 16px;
 
+  // Folga entre as linhas do nome, para as marcas não encostarem (veja .nome-marcado).
   .titulo {
     margin: 0;
+    line-height: 1.4;
   }
 }
 

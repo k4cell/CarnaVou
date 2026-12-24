@@ -131,7 +131,7 @@ test('"Perto de mim", no Descobrir, põe a distância e o tempo a pé em cada bl
   expect(erros).toEqual([]);
 });
 
-test('Programação: monta uma, salva, e quem recebe o link vê a mesma', async ({ page, browser }) => {
+test('Programação: monta uma, ela já fica salva, e quem recebe o link vê a mesma', async ({ page, browser }) => {
   const erros = anotarErros(page);
   await page.goto('programacao');
   await page.getByRole('button', { name: 'Todos', exact: true }).click();
@@ -145,7 +145,7 @@ test('Programação: monta uma, salva, e quem recebe o link vê a mesma', async 
   const link = folha.getByRole('link', { name: 'Mandar no WhatsApp' });
   const mensagem = new URL((await link.getAttribute('href'))!).searchParams.get('text')!;
   expect(mensagem).toContain('*Rolê & cia*');
-  await folha.getByRole('button', { name: 'Salvar' }).click();
+  await folha.getByRole('button', { name: 'Ver nas minhas' }).click();
   await expect(page.locator('.salva .nome-do-bloco')).toHaveText(nomes);
 
   // Continua salva quando o app abre de novo.

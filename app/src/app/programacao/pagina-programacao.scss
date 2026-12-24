@@ -91,6 +91,68 @@
   overflow-wrap: anywhere;
 }
 
+// Nas minhas, o nome e, ao lado, o lápis que troca o nome ali mesmo (o campo fica no lugar do nome).
+.nome-e-lapis {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+
+  .nome-da-programacao {
+    margin: 0;
+    padding-top: 8px;
+  }
+}
+
+.lapis {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--texto-suave);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: -3px;
+  }
+}
+
+// 16px de letra, no mínimo: com menos, o iPhone aproxima a tela ao tocar no campo.
+.nome-editando {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 800;
+
+  &:focus-visible {
+    outline: 3px solid var(--roxo);
+    outline-offset: -1px;
+  }
+}
+
 .acoes {
   display: flex;
   flex-wrap: wrap;
@@ -107,6 +169,18 @@
   .whatsapp {
     border-color: var(--whatsapp);
     background: var(--whatsapp);
+  }
+
+  // Mudar em azul clarinho e Apagar em vermelho clarinho, os dois com texto escuro. O "Apagar mesmo?",
+  // embaixo, fica vermelho forte.
+  .mudar {
+    border-color: color-mix(in srgb, var(--azul) 35%, var(--cartao));
+    background: color-mix(in srgb, var(--azul) 14%, var(--cartao));
+  }
+
+  .apagar {
+    border-color: color-mix(in srgb, var(--vermelho) 35%, var(--cartao));
+    background: color-mix(in srgb, var(--vermelho) 14%, var(--cartao));
   }
 
   .confirmar {

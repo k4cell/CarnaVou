@@ -90,7 +90,7 @@ describe('PaginaProgramacao', () => {
     expect(tela.querySelector('.caixa-vazia')?.textContent).toContain('Não achei nenhum bloco');
   });
 
-  it('no bilhete, dá o nome, tira, manda no WhatsApp e salva', async () => {
+  it('no bilhete, dá o nome, tira e manda no WhatsApp, e ela já está nas minhas', async () => {
     const { tela, tocar, digitar, linhas, abrirOBilhete } = await abrir();
     await tocar('Pôr na programação: Bloco da Pocah');
     await tocar('Pôr na programação: BaianaSystem');
@@ -103,9 +103,8 @@ describe('PaginaProgramacao', () => {
     expect(mensagem).toContain('*Rolê*');
     expect(mensagem).toContain('Bloco da Pocah (15/02, 13h) - Ibirapuera');
     await tocar('Tirar da programação: BaianaSystem', folha);
-    await tocar('Salvar', folha);
+    await tocar('Ver nas minhas', folha);
     expect(tela.querySelector('app-bilhete')).toBeNull();
-    expect(tela.querySelector('.barra')).toBeNull();
     expect(tela.querySelector('.aba[aria-pressed="true"]')?.textContent?.trim()).toBe('Minhas (1)');
     expect(tela.querySelector('.salva .nome-da-programacao')?.textContent).toBe('Rolê');
     expect(linhas()).toEqual(['Bloco da Pocah (15/02, 13h) - Ibirapuera']);
@@ -125,18 +124,25 @@ describe('PaginaProgramacao', () => {
     expect(tela.querySelector('app-bilhete')).toBeNull();
   });
 
-  it('nas minhas, muda e só apaga no segundo toque', async () => {
+  it('nas minhas, muda, troca o nome no lápis e só apaga no segundo toque', async () => {
     localStorage.setItem(CHAVE, JSON.stringify({ salvas: [{ id: 1, nome: 'Sábado', blocos: ['agrada-gregos'] }] }));
-    const { tela, tocar } = await abrir();
+    const { tela, tocar, estavel } = await abrir();
     await tocar('Minhas (1)');
     await tocar('Mudar: Sábado');
     expect(tela.querySelector<HTMLInputElement>('app-bilhete .nome')?.value).toBe('Sábado');
-    await tocar('Salvar');
-    await tocar('Apagar: Sábado');
+    await tocar('Fechar');
+    await tocar('Trocar o nome: Sábado');
+    const campo = tela.querySelector<HTMLInputElement>('.nome-editando')!;
+    campo.value = 'Sabadão';
+    campo.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await estavel();
+    expect(tela.querySelector('.nome-editando')).toBeNull();
+    expect(tela.querySelector('.salva .nome-da-programacao')?.textContent).toBe('Sabadão');
+    await tocar('Apagar: Sabadão');
     expect(tela.querySelectorAll('.salva').length).toBe(1);
-    await tocar('Confirmar e apagar: Sábado');
+    await tocar('Confirmar e apagar: Sabadão');
     expect(tela.querySelectorAll('.salva').length).toBe(0);
-    expect(tela.querySelector('.caixa-vazia')?.textContent).toContain('Nenhuma programação salva');
+    expect(tela.querySelector('.caixa-vazia')?.textContent).toContain('Nenhuma programação ainda');
   });
 
   it('quem abre o link vê a programação e guarda nas suas', async () => {

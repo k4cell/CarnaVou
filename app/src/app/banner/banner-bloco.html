@@ -12,14 +12,14 @@
   <span class="info">
     <!-- O aviso de que o bloco está rolando fica ao lado do nome (ou embaixo, se não couber). -->
     <span class="linha-do-nome">
-      <strong class="nome">{{ bloco().nome }}</strong>
+      <strong class="nome"><span class="nome-marcado">{{ bloco().nome }}</span></strong>
       @if (selo() === 'agora') {
         <span class="rolando">Rolando agora</span>
       }
     </span>
     <!-- Cada artista na sua etiqueta, na cor do bloco; no máximo duas linhas, e o "…" quando sobra. -->
     @if (atracoes().length > 0) {
-      <span #artistas class="atracoes" [attr.data-cor]="corDosArtistas()" [attr.aria-label]="atracoes().join(', ')">
+      <span #artistas class="atracoes" [attr.aria-label]="atracoes().join(', ')">
         @for (nome of atracoes(); track nome) {
           <span class="artista" aria-hidden="true">{{ nome }}</span>
         }

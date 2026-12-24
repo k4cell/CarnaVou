@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Injector,
   afterNextRender,
   computed,
   inject,
@@ -17,13 +18,14 @@ import { Relogio } from '../relogio/relogio';
 import { Bilhete } from './bilhete';
 import { ListaDaProgramacao } from './lista-da-programacao';
 import { AbaDaProgramacao, MinhasProgramacoes, blocosDa } from './minhas-programacoes';
-import { blocosParaEscolher, lerDoLink, whatsAppDaProgramacao } from './programacao';
+import { TAMANHO_DO_NOME, blocosParaEscolher, lerDoLink, whatsAppDaProgramacao } from './programacao';
 import { CartaoDaPronta, PROGRAMACOES_PRONTAS, cartoesDasProntas } from './prontas';
 
 /**
  * A aba Programação: os blocos em alta numa lista curta, como a que o povo manda no grupo, e a montagem da
- * própria programação. O "+" de cada linha põe o bloco no bilhete, a barra do pé da tela mostra quantos já
- * tem e abre a folha para dar o nome, salvar e mandar no WhatsApp. Quem recebe o link vê a programação aqui.
+ * própria programação. O "+" de cada linha põe o bloco no bilhete, que já fica nas minhas; a barra do pé da
+ * tela mostra quantos já tem e abre a folha para dar o nome e mandar no WhatsApp. Quem recebe o link vê a
+ * programação aqui.
  */
 @Component({
   selector: 'app-pagina-programacao',
@@ -36,6 +38,7 @@ export class PaginaProgramacao {
   protected readonly minhas = inject(MinhasProgramacoes);
   private readonly relogio = inject(Relogio);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
   private readonly fragmento = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
 
   /** Só depois da primeira pintura, para ela sair igual à página pronta. */
@@ -79,7 +82,11 @@ export class PaginaProgramacao {
   protected readonly bilheteAberto = signal(false);
   /** A salva em que a pessoa tocou em "Apagar" uma vez: o segundo toque apaga. */
   protected readonly apagando = signal(0);
+  /** A salva cujo nome está sendo trocado (o lápis). */
+  protected readonly renomeando = signal(0);
+  protected readonly tamanhoDoNome = TAMANHO_DO_NOME;
   private readonly barra = viewChild<ElementRef<HTMLButtonElement>>('barra');
+  private readonly campoDoNome = viewChild<ElementRef<HTMLInputElement>>('campoDoNome');
 
   constructor() {
     afterNextRender(() => {
@@ -102,10 +109,30 @@ export class PaginaProgramacao {
     this.barra()?.nativeElement.focus();
   }
 
-  protected salvou(): void {
+  protected verNasMinhas(): void {
     this.bilheteAberto.set(false);
     this.escolherAba('minhas');
     window.scrollTo({ top: 0 });
+  }
+
+  /** O lápis vira o campo do nome, já com o texto escolhido, para a pessoa só digitar o novo. */
+  protected comecarONome(id: number): void {
+    this.renomeando.set(id);
+    afterNextRender(() => this.campoDoNome()?.nativeElement.select(), { injector: this.injector });
+  }
+
+  /** O Enter ou o toque fora guardam o nome (vazio, fica o que era) e o foco volta para o lápis. */
+  protected terminarONome(id: number, evento: Event): void {
+    if (this.renomeando() !== id) {
+      return;
+    }
+    this.minhas.renomear(id, (evento.target as HTMLInputElement).value);
+    this.cancelarONome(id);
+  }
+
+  protected cancelarONome(id: number): void {
+    this.renomeando.set(0);
+    afterNextRender(() => document.getElementById(`lapis-${id}`)?.focus(), { injector: this.injector });
   }
 
   protected mudar(id: number): void {

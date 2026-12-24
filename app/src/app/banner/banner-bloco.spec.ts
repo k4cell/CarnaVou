@@ -92,13 +92,6 @@ describe('BannerBloco', () => {
       expect(etiquetas(cinco).length).toBe(5);
       expect(sobra(cinco)).toBeNull();
     });
-
-    it('as etiquetas levam a cor que a tela passa (roxo, se nenhuma)', async () => {
-      expect((await renderizar('forrozin', null)).querySelector('.atracoes')?.getAttribute('data-cor')).toBe('roxo');
-      TestBed.resetTestingModule();
-      const azul = await renderizar('forrozin', null, { corDosArtistas: 'azul' });
-      expect(azul.querySelector('.atracoes')?.getAttribute('data-cor')).toBe('azul');
-    });
   });
 
   describe('a data', () => {

@@ -4,30 +4,9 @@ import { Bloco } from '../dados/tipos';
 /** No máximo cinco artistas no cartão, e nunca mais de duas linhas (veja caberEmDuasLinhas). */
 export const ARTISTAS_NO_CARTAO = 5;
 
-/**
- * As cores das etiquetas dos artistas, uma por bloco, em rodízio: dois blocos seguidos nunca ficam com
- * a mesma. Sem amarelo, verde e vermelho, que já dizem o horário e o "Rolando agora".
- */
-export const CORES_DOS_ARTISTAS = ['roxo', 'azul', 'laranja', 'rosa'] as const;
-export type CorDosArtistas = (typeof CORES_DOS_ARTISTAS)[number];
-
 /** Os artistas que aparecem no cartão: sem quem já está no nome do bloco. */
 export function artistasDoCartao(bloco: Bloco): string[] {
   return bloco.atracoes.map((atracao) => atracao.nome).filter((nome) => !artistaEstaNoNome(bloco, nome));
-}
-
-/**
- * A cor das etiquetas de cada bloco, na ordem em que os cartões aparecem na tela. Só contam os blocos
- * que têm artista no cartão, para o rodízio seguir certinho entre os que mostram etiquetas.
- */
-export function coresDosArtistas(blocosNaOrdem: Bloco[]): Map<string, CorDosArtistas> {
-  const cores = new Map<string, CorDosArtistas>();
-  for (const bloco of blocosNaOrdem) {
-    if (artistasDoCartao(bloco).length > 0) {
-      cores.set(bloco.id, CORES_DOS_ARTISTAS[cores.size % CORES_DOS_ARTISTAS.length]);
-    }
-  }
-  return cores;
 }
 
 /** Em quantas linhas as etiquetas que estão à vista (e o "…", quando aparece) se espalham. */

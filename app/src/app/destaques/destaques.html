@@ -31,6 +31,12 @@
       <app-fileira-de-blocos [itens]="vitrine.famosos" destaque="dia" />
     }
 
+    <!-- Os blocos principais, com artista famoso ou não (como o Casa Comigo): a lista vem das notícias. -->
+    @if (vitrine.megablocos.length > 0) {
+      <h3 class="secao com-marca">{{ vitrine.tituloDosMegablocos }}</h3>
+      <app-fileira-de-blocos [itens]="vitrine.megablocos" [destaque]="vitrine.destaqueDasFileiras" />
+    }
+
     @if (vitrine.proximos.length > 0) {
       <div class="cabeca-da-secao">
         <h3 class="secao com-marca">Rolando e começando</h3>
@@ -58,7 +64,7 @@
 
     @if (vitrine.lgbt.length > 0) {
       <h3 class="secao com-marca orgulho">LGBTQIA+</h3>
-      <app-fileira-de-blocos [itens]="vitrine.lgbt" [destaque]="vitrine.destaqueDoLgbt" />
+      <app-fileira-de-blocos [itens]="vitrine.lgbt" [destaque]="vitrine.destaqueDasFileiras" />
     }
 
   }

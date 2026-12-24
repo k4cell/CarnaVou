@@ -8,6 +8,7 @@ import {
   famososDaVitrine,
   lgbtDaVitrine,
   lugaresPorZona,
+  megablocosDaVitrine,
   naVitrine,
   proximosDaVitrine,
 } from './vitrine';
@@ -93,6 +94,12 @@ describe('A vitrine do Descobrir', () => {
     expect(lgbtDaVitrine([...BLOCOS])).toEqual(lgbt);
     const { combina } = montarBusca('lgbt');
     expect(BLOCOS.filter(combina)).toEqual(lgbt);
+  });
+
+  it('os megablocos são os que as notícias chamam assim, com artista famoso ou não, na ordem da lista', () => {
+    const casaComigo = { ...bloco('casa-comigo', '14:00', '18:00'), megabloco: true };
+    const ivete = { ...bloco('ivete', '08:00', '13:00', 30_000_000), megabloco: true };
+    expect(megablocosDaVitrine([ivete, bloco('pequeno', '10:00', '12:00'), casaComigo])).toEqual([ivete, casaComigo]);
   });
 
   it('junta os lugares por zona, na ordem em que cada zona aparece', () => {

@@ -1,5 +1,5 @@
 import { Bloco } from '../dados/tipos';
-import { artistasDoCartao, caberEmDuasLinhas, coresDosArtistas } from './artistas-no-cartao';
+import { artistasDoCartao, caberEmDuasLinhas } from './artistas-no-cartao';
 
 const bloco = (id: string, artistas: string[], nome = `Bloco ${id}`): Bloco => ({
   id,
@@ -13,24 +13,6 @@ const bloco = (id: string, artistas: string[], nome = `Bloco ${id}`): Bloco => (
 describe('os artistas no cartão', () => {
   it('deixam de fora quem já está no nome do bloco', () => {
     expect(artistasDoCartao(bloco('b', ['Alceu Valença', 'Elba Ramalho'], 'Bicho Maluco Beleza, com Alceu Valença'))).toEqual(['Elba Ramalho']);
-  });
-
-  it('cada bloco com artista ganha a próxima cor do rodízio; quem não tem artista não conta', () => {
-    const cores = coresDosArtistas([
-      bloco('a', ['Artista A']),
-      bloco('sem', []),
-      bloco('b', ['Artista B']),
-      bloco('c', ['Artista C']),
-      bloco('d', ['Artista D']),
-      bloco('e', ['Artista E']),
-    ]);
-    expect([...cores]).toEqual([
-      ['a', 'roxo'],
-      ['b', 'azul'],
-      ['c', 'laranja'],
-      ['d', 'rosa'],
-      ['e', 'roxo'],
-    ]);
   });
 
   describe('nunca mais de duas linhas', () => {

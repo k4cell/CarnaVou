@@ -112,6 +112,14 @@ export function proximosDaVitrine(blocos: Bloco[], destaque: Bloco | null, dista
     .map(({ bloco }) => bloco);
 }
 
+/**
+ * Os megablocos da aba, por horário: os blocos principais, que as notícias chamam de megabloco ou põem
+ * entre os principais (com artista famoso ou não, como o Casa Comigo). Podem incluir o destaque.
+ */
+export function megablocosDaVitrine(blocos: Bloco[]): Bloco[] {
+  return blocos.filter((bloco) => bloco.megabloco);
+}
+
 /** Os blocos LGBTQIA+ da aba (os que uma notícia chama assim), por horário. Podem incluir o destaque. */
 export function lgbtDaVitrine(blocos: Bloco[]): Bloco[] {
   return blocos.filter((bloco) => bloco.lgbt);
