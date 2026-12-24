@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AbasDoDia } from '../abas/abas-do-dia';
@@ -19,7 +28,33 @@ import { FiltroDeDia } from '../filtro/filtro-de-dia';
 import { Relogio } from '../relogio/relogio';
 import { ZonaTag } from '../zona/zona-tag';
 import { FiltrosDaLista } from './filtros-da-lista';
+import { ListaEmPartes } from './lista-em-partes';
 import { ListaDeLugares } from './lista-de-lugares';
+
+/** Na lista em partes (veja lista-em-partes.ts): os cartões da primeira tela e quantos entram a cada parte. */
+const CARTOES_NA_PRIMEIRA_TELA = 8;
+const CARTOES_POR_PARTE = 24;
+
+/** As seções até somar `limite` blocos (um cartão de vários blocos entra inteiro). */
+export function cortarSecoes(secoes: SecaoDeBlocos[], limite: number): SecaoDeBlocos[] {
+  const cortadas: SecaoDeBlocos[] = [];
+  let quantos = 0;
+  for (const secao of secoes) {
+    if (quantos >= limite) {
+      break;
+    }
+    const grupos = [];
+    for (const grupo of secao.grupos) {
+      if (quantos >= limite) {
+        break;
+      }
+      grupos.push(grupo);
+      quantos += grupo.length;
+    }
+    cortadas.push(grupos.length === secao.grupos.length ? secao : { ...secao, grupos });
+  }
+  return cortadas;
+}
 
 const NADA_NA_ABA: Record<Aba, string> = {
   hoje: 'Nenhum bloco rolando nem mais tarde hoje. Veja a aba Amanhã ou a Geral.',
@@ -110,13 +145,17 @@ const NADA_NA_ABA: Record<Aba, string> = {
     @if (!filtros.buscando()) {
       <app-abas-do-dia />
     }
-    <!-- Na página pronta, que não sabe o dia, a lista fica invisível até o relógio entrar (veja styles.scss). -->
+    <!-- A página pronta não sabe o dia: até o relógio entrar, ela só guarda o lugar da lista (veja styles.scss). -->
     <div class="conforme-o-dia" [class.esperando-o-dia]="esperandoODia()">
+      @if (esperandoODia()) {
+        <!-- Sem os cartões, a página pronta fica leve, e o celular não monta uma lista que ia jogar fora. -->
+        <div class="lugar-da-lista"></div>
+      } @else {
       @if (!filtros.buscando()) {
         <!-- Antes do primeiro bloco e depois do último: quantos dias faltam, ou que o carnaval acabou. -->
         <app-cartao-da-fase />
       }
-      @for (secao of secoes(); track secao.titulo) {
+      @for (secao of secoesNaTela(); track secao.titulo) {
         <!-- Na Geral, o título de cada dia é só para o leitor de tela: a coluna de cada cartão já diz o dia. -->
         <h3 class="secao" [class.so-para-o-leitor]="secao.diaNoCartao">{{ secao.titulo }}</h3>
         <ul class="lista">
@@ -149,6 +188,7 @@ const NADA_NA_ABA: Record<Aba, string> = {
           <button type="button" class="botao-claro limpar" (click)="filtros.limpar()">Limpar a busca e os filtros</button>
         }
       }
+      }
     </div>
     <app-dados-atualizados />
     <app-anuncio />
@@ -164,6 +204,11 @@ const NADA_NA_ABA: Record<Aba, string> = {
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+
+    // O lugar da lista, na página pronta: a altura da tela, para o rodapé não aparecer e pular depois.
+    .lugar-da-lista {
+      min-height: 100vh;
     }
 
     // Sem o título à vista, um dia fica do anterior à mesma distância que os cartões de um dia.
@@ -343,6 +388,10 @@ export class PaginaBlocos {
   /** Ainda não se sabe o dia de hoje (a página pronta, antes do relógio entrar). */
   protected readonly esperandoODia = computed(() => this.relogio.agora() === null);
 
+  /** Quantos blocos a lista mostra: todos, menos na primeira abertura do app (veja lista-em-partes.ts). */
+  private readonly limite = signal(Infinity);
+  protected readonly secoesNaTela = computed(() => cortarSecoes(this.secoes(), this.limite()));
+
   /** O nome do lugar ou da zona do filtro, para a etiqueta que tira o filtro. */
   protected readonly lugarEscolhido = computed(() => {
     const zona = this.filtros.zona();
@@ -359,6 +408,27 @@ export class PaginaBlocos {
     const jaAconteceu = secaoDoQueJaAconteceu(agora, incluir);
     return [...secoesDosBlocos('geral', agora, incluir), ...(jaAconteceu ? [jaAconteceu] : [])];
   });
+
+  constructor() {
+    if (inject(ListaEmPartes).usarAgora()) {
+      this.limite.set(CARTOES_NA_PRIMEIRA_TELA);
+      // Depois que a tela pinta os cartões do alto, monta mais uma parte, até a lista ficar inteira.
+      afterRenderEffect((aoLimpar) => {
+        const total = this.secoes().reduce((soma, secao) => soma + secao.grupos.reduce((n, grupo) => n + grupo.length, 0), 0);
+        if (this.esperandoODia() || this.limite() >= total) {
+          return;
+        }
+        let espera: ReturnType<typeof setTimeout> | undefined;
+        const quadro = requestAnimationFrame(() => {
+          espera = setTimeout(() => this.limite.update((limite) => limite + CARTOES_POR_PARTE));
+        });
+        aoLimpar(() => {
+          cancelAnimationFrame(quadro);
+          clearTimeout(espera);
+        });
+      });
+    }
+  }
 
   protected readonly mensagemVazia = computed(() => {
     if (this.filtros.buscando()) {

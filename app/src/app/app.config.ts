@@ -14,6 +14,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 
 import { TituloEDescricao } from './divulgacao/titulo-e-descricao';
 import { RegistroDeErros } from './erros/registro-de-erros';
+import { LISTA_EM_PARTES } from './lista-de-blocos/lista-em-partes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -32,6 +33,8 @@ export const appConfig: ApplicationConfig = {
     ),
     // O título, a descrição e a prévia do link de cada página.
     { provide: TitleStrategy, useClass: TituloEDescricao },
+    // Na primeira abertura, a aba Blocos monta os cartões do alto primeiro e o resto em partes.
+    { provide: LISTA_EM_PARTES, useValue: true },
     provideClientHydration(),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

@@ -62,7 +62,7 @@ export const COMO_USAR_O_CARNAVOU: ConteudoDoArtigo = {
 
     titulo('Sua privacidade'),
     paragrafo(
-      'O CarnaVou não pede cadastro e não usa rastreadores. Os favoritos ficam só no seu celular. A sua localização só é lida quando você toca em **Onde estou** ou em **Perto de mim**, uma vez por toque, e nunca é guardada nem enviada. Os detalhes estão na página de [Privacidade](/privacidade).',
+      'O CarnaVou não pede cadastro e só conta as visitas, sem cookies e sem identificar você. Os favoritos ficam só no seu celular. A sua localização só é lida quando você toca em **Onde estou** ou em **Perto de mim**, uma vez por toque, e nunca é guardada nem enviada. Os detalhes estão na página de [Privacidade](/privacidade).',
     ),
   ],
   fontes: [],

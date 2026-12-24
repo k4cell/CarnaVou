@@ -19,13 +19,14 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
     <p class="resumo">
       @if (anuncios.ligados) {
         <strong>Em resumo:</strong> o CarnaVou não pede cadastro e não envia a sua localização para
-        ninguém. Ele mostra anúncios do Google, que funcionam como está explicado abaixo. O pouco que o
-        app guarda fica só no seu celular. Quando dá erro, ele manda um relatório técnico, sem nada que
-        identifique você.
+        ninguém. Ele mostra anúncios do Google, que funcionam como está explicado abaixo, e conta as
+        visitas, sem identificar você. O pouco que o app guarda fica só no seu celular. Quando dá erro,
+        ele manda um relatório técnico, sem nada que identifique você.
       } @else {
-        <strong>Em resumo:</strong> o CarnaVou não pede cadastro, não usa rastreadores nem propaganda e
-        não envia a sua localização para ninguém. O pouco que ele guarda fica só no seu celular. Quando
-        dá erro, ele manda um relatório técnico, sem nada que identifique você.
+        <strong>Em resumo:</strong> o CarnaVou não pede cadastro, não tem propaganda e não envia a sua
+        localização para ninguém. Ele conta as visitas, sem cookies e sem identificar você. O pouco que
+        ele guarda fica só no seu celular. Quando dá erro, ele manda um relatório técnico, sem nada que
+        identifique você.
       }
     </p>
 
@@ -79,6 +80,16 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
     <p>
       De vez em quando, o app faz um pedido bem pequeno ao próprio site, para saber se a internet está
       passando, e baixa a lista de correções. Esses pedidos não levam nenhum dado seu.
+    </p>
+    <h3 class="secao">A contagem de visitas</h3>
+    <p>
+      Para saber quantas pessoas usam o app, o site usa a contagem de visitas da Cloudflare (Cloudflare
+      Web Analytics). A cada página aberta, ela registra o endereço da página, o site de onde você veio,
+      o tipo de aparelho, o navegador, o país e quanto tempo a página levou para carregar (isso ajuda a
+      deixar o app mais rápido). O CarnaVou só vê os totais, como o número de visitas por dia e as
+      páginas mais abertas. Ela não usa cookies, não guarda nada no seu celular e não identifica você
+      nem acompanha o que você faz em outros sites, conforme a
+      <a href="https://www.cloudflare.com/pt-br/web-analytics/" target="_blank" rel="noopener">explicação da Cloudflare</a>.
     </p>
 
     @if (anuncios.ligados) {

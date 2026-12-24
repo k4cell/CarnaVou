@@ -5,7 +5,8 @@ import { BLOCOS } from '../dados/blocos';
 import { faixaDoBloco } from '../dados/cores-dos-cartoes';
 import { Favoritos } from '../favoritos/favoritos';
 import { Relogio } from '../relogio/relogio';
-import { PaginaBlocos } from './pagina-blocos';
+import { LISTA_EM_PARTES } from './lista-em-partes';
+import { PaginaBlocos, cortarSecoes } from './pagina-blocos';
 
 describe('PaginaBlocos', () => {
   afterEach(() => localStorage.removeItem('carnavou.favoritos'));
@@ -40,6 +41,43 @@ describe('PaginaBlocos', () => {
     const escolherZona = (zona: string) => escolher(`[data-zona="${zona}"]`);
     return { fixture, tela, nomes, buscar, abrirLugares, escolherLugar, escolherZona };
   }
+
+  describe('a primeira tela, no celular fraco', () => {
+    it('a página pronta (que não sabe o dia) não monta nenhum cartão: só guarda o lugar da lista', async () => {
+      await TestBed.configureTestingModule({ imports: [PaginaBlocos], providers: [provideRouter([])] }).compileComponents();
+      const fixture = TestBed.createComponent(PaginaBlocos);
+      await fixture.whenStable();
+      const tela = fixture.nativeElement as HTMLElement;
+      expect(tela.querySelector('.lugar-da-lista')).not.toBeNull();
+      expect(tela.querySelectorAll('app-banner-bloco')).toHaveLength(0);
+      expect(tela.querySelector('.vazio')).toBeNull();
+    });
+
+    it('na primeira abertura, monta só os cartões do alto e o resto logo depois, em partes', async () => {
+      TestBed.configureTestingModule({ providers: [{ provide: LISTA_EM_PARTES, useValue: true }] });
+      const { fixture, tela } = await renderizar(new Date(2026, 1, 7, 10, 0));
+      const total = BLOCOS.filter((bloco) => bloco.data >= '2026-02-07' && !bloco.cancelado).length;
+      const naPrimeiraTela = tela.querySelectorAll('app-banner-bloco').length;
+      expect(naPrimeiraTela).toBeGreaterThan(0);
+      expect(naPrimeiraTela).toBeLessThan(total);
+      for (let vez = 0; vez < 20 && tela.querySelectorAll('app-banner-bloco').length < naPrimeiraTela + 1; vez++) {
+        await new Promise((pronto) => setTimeout(pronto, 30));
+        await fixture.whenStable();
+      }
+      expect(tela.querySelectorAll('app-banner-bloco').length).toBeGreaterThan(naPrimeiraTela);
+    });
+
+    it('corta as seções no número de blocos, com o cartão de vários blocos inteiro', () => {
+      const [a, b, c, d] = BLOCOS;
+      const secoes = [
+        { titulo: 'Rolando agora', grupos: [[a, b], [c]] },
+        { titulo: 'Hoje', grupos: [[d]] },
+      ];
+      expect(cortarSecoes(secoes, 1)).toEqual([{ titulo: 'Rolando agora', grupos: [[a, b]] }]);
+      expect(cortarSecoes(secoes, 3)).toEqual([secoes[0]]);
+      expect(cortarSecoes(secoes, Infinity)).toEqual(secoes);
+    });
+  });
 
   it('põe num cartão só os blocos do mesmo dia no mesmo lugar, com o nome do lugar e a zona no alto', async () => {
     // Sábado, 07/02, meio-dia: no Ibirapuera, Quem Pede, Pede e Forrozin rolando e Bicho Maluco às 14h.

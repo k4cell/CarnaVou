@@ -54,11 +54,17 @@ describe('as páginas Sobre, Privacidade e Termos', () => {
   });
 
   describe('Privacidade', () => {
-    it('resume que não tem cadastro, rastreador nem envio da localização', async () => {
+    it('resume que não tem cadastro nem envio da localização, e que conta as visitas sem identificar ninguém', async () => {
       const resumo = (await renderizar(PaginaPrivacidade)).querySelector('.resumo')?.textContent ?? '';
       expect(resumo).toContain('não pede cadastro');
-      expect(resumo).toContain('não usa rastreadores');
       expect(resumo).toContain('não envia a sua localização');
+      expect(resumo).toContain('conta as visitas, sem cookies e sem identificar você');
+    });
+
+    it('conta como funciona a contagem de visitas da Cloudflare', async () => {
+      const texto = (await renderizar(PaginaPrivacidade)).textContent ?? '';
+      expect(texto).toContain('Cloudflare Web Analytics');
+      expect(texto).toContain('não usa cookies');
     });
 
     it('explica que a localização só é lida no toque em "Onde estou" e nunca é guardada', async () => {
