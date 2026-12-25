@@ -180,6 +180,26 @@
   "fonte": "Diário Oficial, a lista de 2027: o artista dá nome ao bloco"
  },
  {
+  "nome": "Bloco do Ne-Yo",
+  "data": "2027-02-08",
+  "atracoes": [
+   {
+    "nome": "Ne-Yo"
+   }
+  ],
+  "fonte": "Diário Oficial, a lista de 2027: o artista dá nome ao bloco"
+ },
+ {
+  "nome": "Bloco Dré Tarde",
+  "data": "2027-02-08",
+  "atracoes": [
+   {
+    "nome": "DJ Dre Guazzelli"
+   }
+  ],
+  "fonte": "Meu Bloco na Rua, megablocos do Carnaval SP 2027 (lido em 24/12/2026)"
+ },
+ {
   "nome": "Bloco da Iza",
   "data": "2027-02-09",
   "atracoes": [
@@ -248,6 +268,16 @@
    }
   ],
   "fonte": "Blocos de Rua, blocos de artistas do Carnaval SP 2027 (lido em 21/12/2026)"
+ },
+ {
+  "nome": "Bloko Conká",
+  "data": "2027-02-09",
+  "atracoes": [
+   {
+    "nome": "Karol Conká"
+   }
+  ],
+  "fonte": "Meu Bloco na Rua, megablocos do Carnaval SP 2027 (lido em 24/12/2026)"
  },
  {
   "nome": "BaianaSystem",

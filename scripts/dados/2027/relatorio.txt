@@ -1,1 +1,1 @@
-{'na rua': 5, 'entre': 5, 'volta': 6, 'numeros': 4, 'ruas': 15, 'lugar': 2, 'volta aproximado': 8, 'ruas aproximado': 12}
+{'na rua': 5, 'entre': 5, 'volta': 6, 'numeros': 4, 'ruas': 15, 'lugar': 2, 'volta aproximado': 8, 'ruas aproximado': 13}

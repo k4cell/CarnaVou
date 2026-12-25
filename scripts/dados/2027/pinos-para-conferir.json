@@ -12,7 +12,7 @@
     -23.58492
    ]
   ],
-  "fama": 36318157,
+  "fama": 36032693,
   "blocos": [
    {
     "nome": "Quem Pede, Pede",
@@ -114,7 +114,7 @@
     -23.52217
    ]
   ],
-  "fama": 29112113,
+  "fama": 28921981,
   "blocos": [
    {
     "nome": "Bloco Modo Surto",
@@ -402,7 +402,7 @@
     -23.59843
    ]
   ],
-  "fama": 9386129,
+  "fama": 9389367,
   "blocos": [
    {
     "nome": "Bloco Solteiro não Trai",
@@ -574,6 +574,33 @@
   ]
  },
  {
+  "chave": "Sé|Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
+  "subprefeitura": "Sé",
+  "itinerario": "Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
+  "lugar": "Av. Ipiranga, São João e República",
+  "jeito": "ruas",
+  "aproximado": false,
+  "linha": [
+   [
+    -46.64339,
+    -23.54482
+   ]
+  ],
+  "fama": 2776800,
+  "blocos": [
+   {
+    "nome": "Transforma Pride + PEPITA",
+    "data": "2027-02-08",
+    "inicio": "11:00"
+   },
+   {
+    "nome": "Liquidificador",
+    "data": "2027-02-08",
+    "inicio": "12:00"
+   }
+  ]
+ },
+ {
   "chave": "Sé|R. da Consolação, 2101 ao 585",
   "subprefeitura": "Sé",
   "itinerario": "R. da Consolação, 2101 ao 585",
@@ -586,7 +613,7 @@
     -23.55357
    ]
   ],
-  "fama": 1371243,
+  "fama": 1401484,
   "blocos": [
    {
     "nome": "Pipoca da Rainha",
@@ -1397,33 +1424,6 @@
   ]
  },
  {
-  "chave": "Sé|Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
-  "subprefeitura": "Sé",
-  "itinerario": "Pça da República, Av. São Luís, R. da Consolação, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
-  "lugar": "Av. Ipiranga, São João e República",
-  "jeito": "ruas",
-  "aproximado": false,
-  "linha": [
-   [
-    -46.64339,
-    -23.54482
-   ]
-  ],
-  "fama": 0,
-  "blocos": [
-   {
-    "nome": "Transforma Pride + PEPITA",
-    "data": "2027-02-08",
-    "inicio": "11:00"
-   },
-   {
-    "nome": "Liquidificador",
-    "data": "2027-02-08",
-    "inicio": "12:00"
-   }
-  ]
- },
- {
   "chave": "Sé|Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
   "subprefeitura": "Sé",
   "itinerario": "Av. Ipiranga, Av. São Luís, R. Cel. Xavier de Toledo, Pça Ramos de Azevedo",
@@ -1795,6 +1795,28 @@
     "nome": "Bloco Afro da Vovó Zulma",
     "data": "2027-02-09",
     "inicio": "14:00"
+   }
+  ]
+ },
+ {
+  "chave": "Sé|R. Augusta, 1300 x R. Matias Aires até R. Martins Fontes, 205 x R. Álvaro de Carvalho",
+  "subprefeitura": "Sé",
+  "itinerario": "R. Augusta, 1300 x R. Matias Aires até R. Martins Fontes, 205 x R. Álvaro de Carvalho",
+  "lugar": "Sé",
+  "jeito": "ruas aproximado",
+  "aproximado": true,
+  "linha": [
+   [
+    -46.6575,
+    -23.55555
+   ]
+  ],
+  "fama": 0,
+  "blocos": [
+   {
+    "nome": "Bloko Conká",
+    "data": "2027-02-09",
+    "inicio": "11:00"
    }
   ]
  }

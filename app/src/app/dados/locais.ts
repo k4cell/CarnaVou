@@ -10,8 +10,8 @@ export const LOCAIS: Local[] = [
   { id: 'ibirapuera', nome: 'Parque Ibirapuera', zona: 'sul' },
   { id: 'marques-de-sao-vicente', nome: 'Av. Marquês de São Vicente', zona: 'oeste' },
   { id: 'laguna', nome: 'Rua Laguna', zona: 'sul' },
-  { id: 'paulo-vi', nome: 'Avenida Paulo VI', zona: 'oeste' },
   { id: 'ipiranga-sao-joao', nome: 'Av. Ipiranga, São João e República', zona: 'centro' },
+  { id: 'paulo-vi', nome: 'Avenida Paulo VI', zona: 'oeste' },
   { id: 'helio-pellegrino', nome: 'Avenida Hélio Pellegrino', zona: 'sul' },
   { id: 'faria-lima', nome: 'Avenida Faria Lima', zona: 'oeste' },
   { id: 'consolacao', nome: 'Rua da Consolação e Baixo Augusta', zona: 'centro' },
@@ -24,4 +24,5 @@ export const LOCAIS: Local[] = [
   { id: 'mooca', nome: 'Mooca', zona: 'leste' },
   { id: 'perus', nome: 'Perus', zona: 'norte' },
   { id: 'sao-miguel-paulista', nome: 'São Miguel Paulista', zona: 'leste' },
+  { id: 'se', nome: 'Sé', zona: 'centro' },
 ];
