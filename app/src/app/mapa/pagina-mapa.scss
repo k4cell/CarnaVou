@@ -1,7 +1,7 @@
 // O mapa ocupa a tela toda, do alto até o menu de baixo (no mapa, o cabeçalho não aparece).
 :host {
   position: fixed;
-  top: 0;
+  top: var(--borda-do-alto);
   right: 0;
   bottom: var(--altura-menu);
   left: 0;

@@ -1,8 +1,18 @@
 import { InjectionToken } from '@angular/core';
 import type * as MapLibre from 'maplibre-gl';
 
+import { NA_LOJA } from '../loja/loja';
+
 /** O MapLibre inteiro, do jeito que o `import()` entrega. */
 export type BibliotecaDeMapa = typeof MapLibre;
+
+/**
+ * O iPhone não conhece o final .mjs nos arquivos que vão dentro do app e não rodaria o MapLibre: no
+ * app da loja, ele termina em .js (scripts/app/preparar.mjs troca o nome).
+ */
+const FINAL = NA_LOJA ? 'js' : 'mjs';
+const MAPLIBRE = `mapa/maplibre-gl.${FINAL}`;
+export const WORKER_DO_MAPA = `mapa/maplibre-gl-worker.${FINAL}`;
 
 /** O endereço de um arquivo do site, a partir da base da página (que pode não ser a raiz). */
 export function enderecoNoSite(caminho: string): string {
@@ -36,7 +46,7 @@ function carregarOEstiloDoMapLibre(): Promise<void> {
  */
 async function carregarDoSite(): Promise<BibliotecaDeMapa> {
   const [biblioteca] = await Promise.all([
-    import(/* @vite-ignore */ enderecoNoSite('mapa/maplibre-gl.mjs')) as Promise<BibliotecaDeMapa>,
+    import(/* @vite-ignore */ enderecoNoSite(MAPLIBRE)) as Promise<BibliotecaDeMapa>,
     carregarOEstiloDoMapLibre(),
   ]);
   return biblioteca;

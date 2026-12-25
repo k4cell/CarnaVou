@@ -13,6 +13,9 @@ import {
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
+import { enderecoCompleto } from '../divulgacao/endereco-do-site';
+import { NA_LOJA } from '../loja/loja';
+
 /** Para navegadores sem a área de transferência moderna (ou em páginas sem https). */
 function copiarPeloCaminhoAntigo(texto: string): boolean {
   const campo = document.createElement('textarea');
@@ -132,6 +135,10 @@ export class CopiarLink {
   /** O endereço limpo da página: sem a data de teste (`?hoje=`) nem nada depois do "?". */
   private endereco(): string {
     const caminho = this.router.url.split(/[?#]/)[0];
+    // No app da loja, a página mora dentro do celular: o link que vai para os outros é o do site.
+    if (NA_LOJA) {
+      return enderecoCompleto(caminho);
+    }
     return new URL(this.enderecos.prepareExternalUrl(caminho), document.location.origin).href;
   }
 }

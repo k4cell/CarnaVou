@@ -2,7 +2,7 @@
 // da lista que passa por baixo delas.
 :host {
   position: sticky;
-  top: 0;
+  top: var(--borda-do-alto);
   z-index: 10;
   display: block;
   padding: 12px 0 4px;

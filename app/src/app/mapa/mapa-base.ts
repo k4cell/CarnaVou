@@ -41,7 +41,7 @@ import {
 } from './desenhos';
 import { pontosParaEnquadrar } from './enquadramento';
 import { LIMITES_DA_GRANDE_SP } from './limites';
-import { BibliotecaDeMapa, CARREGAR_MAPLIBRE, enderecoNoSite } from './maplibre';
+import { BibliotecaDeMapa, CARREGAR_MAPLIBRE, WORKER_DO_MAPA, enderecoNoSite } from './maplibre';
 import { PROTOCOLO_DOS_PEDACOS, baixarPedaco } from './pedacos-do-mapa';
 
 /** Um ponto do mapa (onde um ou mais blocos se concentram): é só o que o mapa precisa saber. */
@@ -119,7 +119,6 @@ function espacoParaOTrajeto(alturaDoMapa: number) {
  * `node_modules` para `mapa/` (angular.json).
  */
 const ESTILO_DO_MAPA = 'mapa/estilo-carnavou.json';
-const WORKER_DO_MAPA = 'mapa/maplibre-gl-worker.mjs';
 
 /** O círculo de precisão em volta da pessoa é uma "fonte" de dados com duas camadas no mapa. */
 const FONTE_DA_PRECISAO = 'voce-precisao';

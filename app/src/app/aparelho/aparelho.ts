@@ -15,6 +15,8 @@ export interface Aparelho {
    * aberto: ali não dá para instalar, e a localização depende da permissão daquele app.
    */
   dentroDeOutroApp: boolean;
+  /** É o app da loja (Google Play ou App Store), e não o site: tem as permissões próprias dele. */
+  daLoja?: boolean;
 }
 
 /** Os apps que abrem o link no navegador deles, pelo que eles escrevem no nome do navegador. */

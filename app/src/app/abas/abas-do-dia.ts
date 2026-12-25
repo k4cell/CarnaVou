@@ -50,10 +50,12 @@ export class AbasDoDia {
         return;
       }
       // O CSS não sabe quando um `sticky` prendeu. A área observada começa 1px abaixo do alto da
-      // tela: as abas só ficam cortadas por ela quando encostam no alto, ou seja, quando prendem.
+      // tela (ou da barra do relógio, no app da loja): as abas só ficam cortadas por ela quando encostam
+      // ali, ou seja, quando prendem.
+      const alto = parseFloat(getComputedStyle(elemento).top) || 0;
       const observador = new IntersectionObserver(
-        ([entrada]) => this.presa.set(entrada.intersectionRatio < 1 && entrada.boundingClientRect.top < 1),
-        { threshold: 1, rootMargin: '-1px 0px 0px 0px' },
+        ([entrada]) => this.presa.set(entrada.intersectionRatio < 1 && entrada.boundingClientRect.top < alto + 1),
+        { threshold: 1, rootMargin: `-${alto + 1}px 0px 0px 0px` },
       );
       observador.observe(elemento);
       aoSair.onDestroy(() => observador.disconnect());

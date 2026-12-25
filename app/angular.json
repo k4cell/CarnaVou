@@ -67,6 +67,21 @@
             "github-pages": {
               "baseHref": "/CarnaVou/"
             },
+            "loja": {
+              "outputPath": "dist/loja",
+              "budgets": [],
+              "serviceWorker": false,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/loja/loja.ts",
+                  "with": "src/app/loja/loja-no-app.ts"
+                },
+                {
+                  "replace": "src/app/app.routes.server.ts",
+                  "with": "src/app/loja/rotas-no-app.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

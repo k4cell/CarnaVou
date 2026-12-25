@@ -1,0 +1,72 @@
+apply plugin: 'com.android.application'
+
+// A versão do app é a do package.json: 0.57.1 vira o número 5701, que a loja exige que sempre suba.
+def versaoDoApp = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def partesDaVersao = versaoDoApp.tokenize('.')*.toInteger()
+def chaveDeEnvio = System.getenv('CARNAVOU_CHAVE')
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "app.carnavou"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.carnavou"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode partesDaVersao[0] * 10000 + partesDaVersao[1] * 100 + partesDaVersao[2]
+        versionName versaoDoApp
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // A chave e a senha vêm do scripts/app/montar-android.ps1.
+    if (chaveDeEnvio) {
+        signingConfigs {
+            envio {
+                storeFile file(chaveDeEnvio)
+                storePassword System.getenv('CARNAVOU_SENHA')
+                keyAlias 'carnavou'
+                keyPassword System.getenv('CARNAVOU_SENHA')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (chaveDeEnvio) {
+                signingConfig signingConfigs.envio
+            }
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

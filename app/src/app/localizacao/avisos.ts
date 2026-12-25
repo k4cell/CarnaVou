@@ -10,6 +10,10 @@ const AVISOS = {
     'O app em que você abriu o link (Instagram, TikTok…) não deixou o CarnaVou ver onde você está. Abra o CarnaVou no Safari ou no Chrome, pelo menu ⋯ desse app, ou libere a localização dele nos ajustes do celular.',
   negadaNoAppDoIphone:
     'O iPhone não deixou o CarnaVou ver onde você está. Para liberar, vá em Ajustes › Privacidade e Segurança › Serviços de Localização › Sites do Safari e escolha "Ao Usar o App".',
+  negadaNoAppDaLoja:
+    'O celular não deixou o CarnaVou ver onde você está. Confira se a localização está ligada e libere o CarnaVou nas configurações do celular, em Apps › CarnaVou › Permissões.',
+  negadaNoAppDaLojaNoIphone:
+    'O iPhone não deixou o CarnaVou ver onde você está. Para liberar, vá em Ajustes › Privacidade e Segurança › Serviços de Localização › CarnaVou e escolha "Durante o Uso do App".',
   semSinal: 'Não consegui achar você agora. Tente de novo em um lugar aberto.',
   indisponivel: 'Este navegador não consegue dizer onde você está.',
 };
@@ -22,6 +26,9 @@ const AVISOS = {
 export function avisoDoProblema(estado: EstadoDaLocalizacao, aparelho: Aparelho): string | null {
   switch (estado) {
     case 'negada':
+      if (aparelho.daLoja) {
+        return aparelho.ehIphone ? AVISOS.negadaNoAppDaLojaNoIphone : AVISOS.negadaNoAppDaLoja;
+      }
       if (aparelho.dentroDeOutroApp) {
         return AVISOS.negadaDentroDeOutroApp;
       }

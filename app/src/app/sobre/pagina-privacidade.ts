@@ -81,6 +81,14 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
       De vez em quando, o app faz um pedido bem pequeno ao próprio site, para saber se a internet está
       passando, e baixa a lista de correções. Esses pedidos não levam nenhum dado seu.
     </p>
+    <h3 class="secao">O app da Google Play e da App Store</h3>
+    <p>
+      No app baixado da loja, as telas, os dados dos blocos e o mapa já vêm dentro dele. Ele só fala com
+      o carnavou.app para baixar as correções, saber se a internet está passando e mandar o relatório
+      quando dá erro. A contagem de visitas, explicada abaixo, é só do site. Para apagar o que fica
+      guardado, desinstale o app.
+    </p>
+
     <h3 class="secao">A contagem de visitas</h3>
     <p>
       Para saber quantas pessoas usam o app, o site usa a contagem de visitas da Cloudflare (Cloudflare

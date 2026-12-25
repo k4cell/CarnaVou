@@ -105,7 +105,8 @@ jobs:
       # sitemap.xml e robots.txt: as páginas prontas, para os buscadores.
       # _headers: os endereços .workers.dev e .pages.dev ficam fora dos buscadores (só o carnavou.app
       # entra), e os pedaços e as letras do mapa vão com o tipo de protobuf, que a Cloudflare comprime
-      # (como application/octet-stream, não comprime).
+      # (como application/octet-stream, não comprime). O correcoes.json também pode ser lido pelo app da
+      # loja, que mora dentro do celular e não no carnavou.app, com a hora do site (o Date e o Age).
       - name: Montar o site para a Cloudflare
         run: |
           npx ng build --configuration production
@@ -120,6 +121,7 @@ jobs:
             'https://:versao.:conta.workers.dev/*' '  X-Robots-Tag: noindex' \
             'https://:projeto.pages.dev/*' '  X-Robots-Tag: noindex' \
             'https://:copia.:projeto.pages.dev/*' '  X-Robots-Tag: noindex' \
+            '/correcoes.json' '  Access-Control-Allow-Origin: *' '  Access-Control-Expose-Headers: Date, Age' \
             '/mapa/pedacos/*' '  Content-Type: application/x-protobuf' \
             '/mapa/letras/*' '  Content-Type: application/x-protobuf' \
             > dist/app/browser/_headers

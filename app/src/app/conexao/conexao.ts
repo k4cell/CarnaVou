@@ -10,13 +10,19 @@ const VOLTAS_COM_INTERNET_BOA = 3;
 
 /**
  * Pede um arquivo bem pequeno do site, sem baixar o conteúdo. O `ngsw-bypass` faz o service worker
- * deixar o pedido passar: a resposta tem que vir da internet, e não do que o celular guardou.
+ * deixar o pedido passar: a resposta tem que vir da internet, e não do que o celular guardou. O app da
+ * loja diz o endereço do site (`site`): só importa se o pedido chegou, então a resposta pode vir fechada.
  */
-async function pedirUmArquivoPequeno(): Promise<boolean> {
+export async function pedirUmArquivoPequeno(site = ''): Promise<boolean> {
   const controle = new AbortController();
   const limite = setTimeout(() => controle.abort(), TEMPO_LIMITE);
   try {
-    await fetch('favicon.ico?ngsw-bypass=1', { method: 'HEAD', cache: 'no-store', signal: controle.signal });
+    await fetch(`${site}favicon.ico?ngsw-bypass=1`, {
+      method: 'HEAD',
+      mode: site ? 'no-cors' : 'same-origin',
+      cache: 'no-store',
+      signal: controle.signal,
+    });
     return true;
   } catch {
     return false;
@@ -28,7 +34,7 @@ async function pedirUmArquivoPequeno(): Promise<boolean> {
 /** Confere se os dados estão passando. Só no site publicado; nos testes, é trocado por um falso. */
 export const TESTAR_INTERNET = new InjectionToken<() => Promise<boolean>>('TESTAR_INTERNET', {
   providedIn: 'root',
-  factory: () => (isDevMode() ? () => Promise.resolve(true) : pedirUmArquivoPequeno),
+  factory: () => (isDevMode() ? () => Promise.resolve(true) : () => pedirUmArquivoPequeno()),
 });
 
 /**

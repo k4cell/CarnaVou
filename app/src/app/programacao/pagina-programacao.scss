@@ -1,7 +1,7 @@
 // As abas de dentro da tela, com o mesmo desenho das do dia (veja abas-do-dia.scss).
 .abas {
   position: sticky;
-  top: 0;
+  top: var(--borda-do-alto);
   z-index: 5;
   display: flex;
   gap: 8px;

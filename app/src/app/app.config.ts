@@ -15,6 +15,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { TituloEDescricao } from './divulgacao/titulo-e-descricao';
 import { RegistroDeErros } from './erros/registro-de-erros';
 import { LISTA_EM_PARTES } from './lista-de-blocos/lista-em-partes';
+import { NA_LOJA, PROVEDORES_DA_LOJA } from './loja/loja';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -37,8 +38,10 @@ export const appConfig: ApplicationConfig = {
     { provide: LISTA_EM_PARTES, useValue: true },
     provideClientHydration(),
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
+      // O app da loja já tem tudo dentro do pacote: não precisa guardar nada.
+      enabled: !isDevMode() && !NA_LOJA,
       registrationStrategy: 'registerWhenStable:30000',
     }),
+    ...PROVEDORES_DA_LOJA,
   ],
 };

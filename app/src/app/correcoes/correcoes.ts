@@ -14,13 +14,16 @@ const TEMPO_LIMITE = 10_000;
  * Baixa o arquivo de correções. O `no-cache` só confere se ele mudou: quando não mudou, o servidor
  * responde sem mandar o arquivo de novo. O `ngsw-bypass` faz o service worker deixar o pedido passar.
  * A resposta traz a hora do site (o cabeçalho Date), que vai para `aoSaberAHora`: assim o relógio confere
- * a hora do celular sem pedido a mais.
+ * a hora do celular sem pedido a mais. O app da loja diz o endereço do site (`site`).
  */
-async function baixarDoSite(aoSaberAHora: (horaDoSite: Date, chegouEm: number) => void): Promise<string | null> {
+export async function baixarDoSite(
+  aoSaberAHora: (horaDoSite: Date, chegouEm: number) => void,
+  site = '',
+): Promise<string | null> {
   const controle = new AbortController();
   const limite = setTimeout(() => controle.abort(), TEMPO_LIMITE);
   try {
-    const resposta = await fetch('correcoes.json?ngsw-bypass=1', { cache: 'no-cache', signal: controle.signal });
+    const resposta = await fetch(`${site}correcoes.json?ngsw-bypass=1`, { cache: 'no-cache', signal: controle.signal });
     const horaDoSite = Date.parse(resposta.headers.get('Date') ?? '');
     if (!Number.isNaN(horaDoSite)) {
       // Uma cópia guardada no caminho diz, no Age, há quantos segundos foi feita.

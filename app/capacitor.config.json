@@ -1,0 +1,14 @@
+{
+  "appId": "app.carnavou",
+  "appName": "CarnaVou",
+  "webDir": "dist/loja/browser",
+  "backgroundColor": "#130a29",
+  "loggingBehavior": "debug",
+  "zoomEnabled": false,
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

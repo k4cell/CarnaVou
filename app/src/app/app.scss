@@ -125,8 +125,8 @@
 .corpo {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--altura-topo));
-  min-height: calc(100dvh - var(--altura-topo));
+  min-height: calc(100vh - var(--altura-topo) - var(--borda-do-alto));
+  min-height: calc(100dvh - var(--altura-topo) - var(--borda-do-alto));
   padding-top: 8px;
   padding-bottom: calc(var(--altura-menu) + 20px);
 

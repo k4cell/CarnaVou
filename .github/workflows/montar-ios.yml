@@ -1,0 +1,51 @@
+# Monta o app do iPhone (app/ios) num Mac do GitHub, porque o Xcode só existe no Mac. Só na mão: aba
+# Actions → "Montar o app do iPhone" → Run workflow.
+# Por enquanto, monta para o simulador, sem assinar: confere que o projeto compila e guarda o app. Para
+# mandar para a App Store, faltam a conta de desenvolvedor da Apple e as chaves dela.
+name: Montar o app do iPhone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+
+      - name: Montar as telas e pôr dentro do projeto
+        run: |
+          npm run app
+          npx cap sync ios
+
+      # A versão é a do package.json, com o mesmo número do Android (0.57.1 vira 5701).
+      - name: Montar o app para o simulador
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          NUMERO=$(node -p "const [a, b, c] = '$VERSAO'.split('.').map(Number); a * 10000 + b * 100 + c")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ios/DerivedData \
+            MARKETING_VERSION="$VERSAO" CURRENT_PROJECT_VERSION="$NUMERO" \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carnavou-ios-simulador
+          path: app/ios/DerivedData/Build/Products/Release-iphonesimulator/App.app
+          retention-days: 7
