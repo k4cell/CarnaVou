@@ -42,6 +42,8 @@ describe('os dados do site no app da loja', () => {
     document.head.append(pacote);
   });
   afterEach(() => {
+    // Os outros testes usam o mesmo localStorage: a lista daqui não pode ficar lá.
+    localStorage.clear();
     pacote.remove();
     vi.unstubAllGlobals();
   });

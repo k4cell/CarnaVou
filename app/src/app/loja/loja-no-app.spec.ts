@@ -19,6 +19,7 @@ import { PROVEDORES_DA_LOJA } from './loja-no-app';
 describe('o app da loja', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    localStorage.clear();
     // Os dados do site têm o teste deles (dados-do-site.spec.ts): aqui, sem internet.
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Sem internet')));
     TestBed.configureTestingModule({ providers: [provideRouter([]), ...PROVEDORES_DA_LOJA] });
