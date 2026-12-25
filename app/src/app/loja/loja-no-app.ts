@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { EnvironmentProviders, PLATFORM_ID, Provider, inject, provideAppInitializer } from '@angular/core';
+import { DestroyRef, EnvironmentProviders, PLATFORM_ID, Provider, inject, provideAppInitializer } from '@angular/core';
 import { Router } from '@angular/router';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
@@ -15,10 +15,11 @@ import { ENVIAR_RELATORIO } from '../erros/registro-de-erros';
 import { CONSULTAR_PERMISSAO, GEOLOCALIZACAO, PermissaoDoCelular } from '../localizacao/localizacao';
 import { Relogio } from '../relogio/relogio';
 import { caminhoDoLink } from './caminho-do-link';
+import { manterOsDadosEmDia, usarOsDadosGuardados } from './dados-do-site';
 
 /**
- * O app da loja: as telas, os dados e o mapa vão dentro do pacote, e só as correções, o teste da
- * internet e os relatórios de erro vão até o carnavou.app. Este arquivo entra no lugar do loja.ts no
+ * O app da loja: as telas, os dados e o mapa vão dentro do pacote, e só a lista de blocos mais nova, as
+ * correções, o teste da internet e os relatórios de erro vão até o carnavou.app. Este arquivo entra no lugar do loja.ts no
  * build do app.
  */
 export const NA_LOJA: boolean = true;
@@ -64,12 +65,14 @@ async function compartilharPeloCelular({ title, text, url }: ShareData): Promise
   }
 }
 
-/** O botão de voltar do Android e os links do carnavou.app que abrem o app. */
+/** Os dados do site, o botão de voltar do Android e os links do carnavou.app que abrem o app. */
 function ligarAoCelular(): void {
   // O build também abre o app fora do celular, para montar a casca.
   if (!isPlatformBrowser(inject(PLATFORM_ID))) {
     return;
   }
+  usarOsDadosGuardados();
+  inject(DestroyRef).onDestroy(manterOsDadosEmDia(() => document.location.reload()));
   const router = inject(Router);
   void App.addListener('backButton', ({ canGoBack }) => {
     if (canGoBack) {

@@ -16,8 +16,7 @@ const PESO_DO_MESMO_DIA = 0.01;
 /** E um pouco mais para os cartões do mesmo lugar em dias que não são vizinhos (veja a página do lugar). */
 const PESO_DO_MESMO_LUGAR = 0.05;
 
-const porId = new Map(BLOCOS.map((bloco) => [bloco.id, bloco]));
-const dias = [...new Set(BLOCOS.map((bloco) => bloco.data))].sort();
+const diasDosBlocos = () => [...new Set(BLOCOS.map((bloco) => bloco.data))].sort();
 const blocosDoDia = (dia: string) => BLOCOS.filter((bloco) => bloco.data === dia);
 /** Os cartões, na ordem da lista: cada cartão fica onde aparece o primeiro bloco dele. */
 const cartoes = (blocos: Bloco[]) => [...new Set(blocos.map(cartaoDoBloco))];
@@ -28,7 +27,7 @@ const cartoes = (blocos: Bloco[]) => [...new Set(blocos.map(cartaoDoBloco))];
  * começa ou acaba), o Hoje (os que estão rolando, pela fama, e depois os que vêm, pelo horário) e a
  * Geral daquela hora. O fim de um dia encosta no começo do próximo.
  */
-function ordensDosCartoes(): string[][] {
+function ordensDosCartoes(dias: string[]): string[][] {
   // Cada dia é ordenado uma vez só, pela fama e pelo horário; a cada hora, só se filtra.
   const fama = new Map(BLOCOS.map((bloco) => [bloco, famaDoBloco(bloco)]));
   const pelaFama = dias.map((dia) =>
@@ -71,7 +70,8 @@ function escolherAsCores(): Map<string, string> {
       somarDeUmLado(b, a, quanto);
     }
   };
-  const ordens = ordensDosCartoes();
+  const dias = diasDosBlocos();
+  const ordens = ordensDosCartoes(dias);
   for (const ordem of ordens) {
     ordem.slice(1).forEach((cartao, i) => somar(cartao, ordem[i], 1));
   }
@@ -112,6 +112,7 @@ function escolherAsCores(): Map<string, string> {
 }
 
 let coresDosCartoes: Map<string, string> | undefined;
+let porId: Map<string, Bloco> | undefined;
 
 /**
  * A cor do bloco: a do cartão dele na aba Blocos. É a mesma no cartão, na página do bloco, na do
@@ -119,5 +120,6 @@ let coresDosCartoes: Map<string, string> | undefined;
  */
 export function faixaDoBloco(bloco: Bloco): string {
   coresDosCartoes ??= escolherAsCores();
+  porId ??= new Map(BLOCOS.map((daLista) => [daLista.id, daLista]));
   return coresDosCartoes.get(cartaoDoBloco(porId.get(bloco.id) ?? bloco)) ?? faixaDoLocal(bloco.localId);
 }

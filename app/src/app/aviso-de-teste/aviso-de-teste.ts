@@ -6,9 +6,6 @@ import { BLOCOS } from '../dados/blocos';
 import { dataPorExtenso, formatarHora } from '../dados/formato';
 import { Relogio } from '../relogio/relogio';
 
-/** O ano dos blocos, tirado dos próprios dados. */
-const ANO_DOS_DADOS = BLOCOS[0]?.data.slice(0, 4) ?? '';
-
 /**
  * O aviso de que "hoje" não vem do relógio do celular (o `?hoje=` do endereço ou a data de demonstração):
  * "Carnaval 2027 como se hoje fosse sáb, 6/2, 14h", numa linha fina no cabeçalho, em todas as páginas. Com
@@ -70,7 +67,8 @@ export class AvisoDeTeste {
   private readonly relogio = inject(Relogio);
   private readonly router = inject(Router);
 
-  protected readonly ano = ANO_DOS_DADOS;
+  /** O ano dos blocos, tirado dos próprios dados. */
+  protected readonly ano = BLOCOS[0]?.data.slice(0, 4) ?? '';
 
   /**
    * "sáb, 7/2, 12h": só aparece quando a data não vem do relógio do celular. O ano fica à vista no

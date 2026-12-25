@@ -19,8 +19,12 @@ import { PROVEDORES_DA_LOJA } from './loja-no-app';
 describe('o app da loja', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    // Os dados do site têm o teste deles (dados-do-site.spec.ts): aqui, sem internet.
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Sem internet')));
     TestBed.configureTestingModule({ providers: [provideRouter([]), ...PROVEDORES_DA_LOJA] });
   });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it('acha a pessoa pela localização do celular', async () => {
     celular.posicao.mockResolvedValue({ coords: { latitude: -23.5, longitude: -46.6, accuracy: 20 } });

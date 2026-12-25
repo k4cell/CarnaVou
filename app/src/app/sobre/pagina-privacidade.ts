@@ -84,9 +84,9 @@ import { EMAIL_DE_CONTATO, ESTILO_DAS_PAGINAS_DE_TEXTO, TEXTOS_ATUALIZADOS_EM } 
     <h3 class="secao">O app da Google Play e da App Store</h3>
     <p>
       No app baixado da loja, as telas, os dados dos blocos e o mapa já vêm dentro dele. Ele só fala com
-      o carnavou.app para baixar as correções, saber se a internet está passando e mandar o relatório
-      quando dá erro. A contagem de visitas, explicada abaixo, é só do site. Para apagar o que fica
-      guardado, desinstale o app.
+      o carnavou.app para baixar a lista de blocos mais nova e as correções, saber se a internet está passando e mandar o relatório
+      quando dá erro. A contagem de visitas, explicada abaixo, é só do site. A lista baixada fica
+      guardada no celular, para valer sem internet. Para apagar o que fica guardado, desinstale o app.
     </p>
 
     <h3 class="secao">A contagem de visitas</h3>

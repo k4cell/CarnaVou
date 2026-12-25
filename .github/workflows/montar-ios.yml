@@ -18,7 +18,10 @@ jobs:
       run:
         working-directory: app
     steps:
+      # O histórico diz de quando são os dados que vão no pacote.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
